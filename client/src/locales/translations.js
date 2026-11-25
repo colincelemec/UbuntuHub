@@ -8,29 +8,19 @@ export const translations = {
   landing: {
     hero: {
       eyebrow: {
-        en: "The African community in Italy",
-        fr: "La communauté africaine en Italie",
-        it: "La comunità africana in Italia"
+        en: "Free directory · Italy",
+        fr: "Annuaire gratuit · Italie",
+        it: "Catalogo gratuito · Italia"
       },
       title: {
-        en: "Discover and Support African Entrepreneurs in Italy",
-        fr: "Découvrez et Soutenez les Entrepreneurs Africains en Italie",
-        it: "Scopri e Sostieni gli Imprenditori Africani in Italia"
+        en: "Find African diaspora businesses in Italy",
+        fr: "Trouvez les activités de la diaspora africaine en Italie",
+        it: "Trova le attività della diaspora africana in Italia"
       },
       description: {
-        en: "UbuntuHub catalogs all African diaspora businesses across Italy. Find restaurants, hair salons, services, and much more.",
-        fr: "UbuntuHub recense toutes les entreprises de la diaspora africaine en Italie. Trouvez des restaurants, salons de coiffure, services et bien plus encore.",
-        it: "UbuntuHub raccoglie tutte le attività della diaspora africana in Italia. Trova ristoranti, parrucchieri, servizi e molto altro."
-      },
-      ctaGetStarted: {
-        en: "Get Started",
-        fr: "Commencer",
-        it: "Inizia Ora"
-      },
-      ctaSignIn: {
-        en: "Sign In",
-        fr: "Se Connecter",
-        it: "Accedi"
+        en: "Restaurants, hairdressers, shops and services, city by city: address, opening hours, contact details and reviews from people who have been there.",
+        fr: "Restaurants, coiffeurs, boutiques et services, ville par ville : adresse, horaires, coordonnées et avis de ceux qui y sont allés.",
+        it: "Ristoranti, parrucchieri, negozi e servizi, città per città: indirizzo, orari, contatti e recensioni di chi ci è stato."
       }
     },
     // ── Search, straight from the home page ──
@@ -50,60 +40,77 @@ export const translations = {
       },
       seeAllResults: { en: "See all results for", fr: "Voir tous les résultats pour", it: "Vedi tutti i risultati per" }
     },
+    categories: {
+      title: { en: "Browse by category", fr: "Explorer par catégorie", it: "Esplora per categoria" }
+    },
+    // ── Real figures and the latest listings (data from the API) ──
+    latest: {
+      title: { en: "Top rated", fr: "Les mieux notées", it: "Le più apprezzate" },
+      subtitle: {
+        en: "Ordered by visitors' ratings only. Nobody pays to appear here.",
+        fr: "Classées uniquement selon les notes des visiteurs. Personne ne paie pour apparaître ici.",
+        it: "Ordinate solo in base alle valutazioni dei visitatori. Nessuno paga per comparire qui."
+      },
+      seeAll: { en: "See all businesses", fr: "Voir toutes les activités", it: "Vedi tutte le attività" },
+      inCatalog: { en: "businesses in the directory", fr: "activités dans l'annuaire", it: "attività nel catalogo" },
+      verified: { en: "Verified by our team", fr: "Vérifiée par notre équipe", it: "Verificata dal nostro team" }
+    },
     mission: {
+      eyebrow: { en: "Our principles", fr: "Nos principes", it: "I nostri principi" },
       title: {
-        en: "Our Mission",
-        fr: "Notre Mission",
-        it: "La Nostra Missione"
+        en: "Why UbuntuHub",
+        fr: "Pourquoi UbuntuHub",
+        it: "Perché UbuntuHub"
       },
       card1: {
         title: {
-          en: "Building Bridges",
-          fr: "Construire des Ponts",
-          it: "Costruire Ponti"
+          en: "Making businesses visible",
+          fr: "Rendre visible",
+          it: "Rendere visibile"
         },
         description: {
-          en: "We connect the African diaspora community in Italy, creating a vibrant network of entrepreneurs, professionals, and customers who share values of excellence and cultural diversity.",
-          fr: "Nous connectons la communauté de la diaspora africaine en Italie, créant un réseau dynamique d'entrepreneurs, de professionnels et de clients qui partagent des valeurs d'excellence et de diversité culturelle.",
-          it: "Colleghiamo la comunità della diaspora africana in Italia, creando una rete vivace di imprenditori, professionisti e clienti che condividono valori di eccellenza e diversità culturale."
+          en: "Many diaspora businesses are only known by word of mouth. UbuntuHub puts them on a map, with everything you need to reach them.",
+          fr: "Beaucoup d'activités de la diaspora ne sont connues que par le bouche-à-oreille. UbuntuHub les place sur une carte, avec tout ce qu'il faut pour s'y rendre.",
+          it: "Molte attività della diaspora si conoscono solo col passaparola. UbuntuHub le mette su una mappa, con tutte le informazioni per raggiungerle."
         }
       },
       card2: {
         title: {
-          en: "Empowering Businesses",
-          fr: "Valoriser les Entreprises",
-          it: "Valorizzare le Imprese"
+          en: "Information you can trust",
+          fr: "Des informations fiables",
+          it: "Informazioni affidabili"
         },
         description: {
-          en: "We provide visibility and growth opportunities for African-owned businesses, helping them thrive in the Italian market while preserving their unique identity.",
-          fr: "Nous offrons de la visibilité et des opportunités de croissance aux entreprises africaines, les aidant à prospérer sur le marché italien tout en préservant leur identité unique.",
-          it: "Forniamo visibilità e opportunità di crescita alle imprese di proprietà africana, aiutandole a prosperare nel mercato italiano preservando la loro identità unica."
+          en: "Every review is tied to a real account, one per business. The \"Verified\" badge is only given after our team has checked the listing.",
+          fr: "Chaque avis est lié à un vrai compte, un seul par activité. Le badge « Vérifiée » n'arrive qu'après le contrôle de notre équipe.",
+          it: "Ogni recensione è legata a un account reale, una sola per attività. Il badge «Verificata» arriva solo dopo il controllo del nostro team."
         }
       },
       card3: {
         title: {
-          en: "Celebrating Culture",
-          fr: "Célébrer la Culture",
-          it: "Celebrare la Cultura"
+          en: "The same for everyone",
+          fr: "Égal pour tous",
+          it: "Uguale per tutti"
         },
         description: {
-          en: "We celebrate African culture and heritage in Italy, promoting understanding, appreciation, and economic opportunities for our community.",
-          fr: "Nous célébrons la culture et le patrimoine africains en Italie, en favorisant la compréhension, l'appréciation et les opportunités économiques pour notre communauté.",
-          it: "Celebriamo la cultura e il patrimonio africano in Italia, promuovendo la comprensione, l'apprezzamento e le opportunità economiche per la nostra comunità."
+          en: "Publishing is free and no position can be bought: results are ordered only by real ratings.",
+          fr: "Publier est gratuit et aucune position ne s'achète : l'ordre des résultats dépend uniquement des vraies notes.",
+          it: "Pubblicare è gratuito e nessuna posizione si compra: l'ordine dei risultati dipende solo dalle valutazioni reali."
         }
       }
     },
     howItWorks: {
+      eyebrow: { en: "In three steps", fr: "En trois étapes", it: "In tre passi" },
       title: {
-        en: "How It Works",
-        fr: "Comment Ça Marche",
-        it: "Come Funziona"
+        en: "How it works",
+        fr: "Comment ça marche",
+        it: "Come funziona"
       },
       step1: {
         title: {
-          en: "Explore Freely",
-          fr: "Explorez Librement",
-          it: "Esplora Liberamente"
+          en: "Explore freely",
+          fr: "Explorez librement",
+          it: "Esplora liberamente"
         },
         description: {
           en: "Browse the whole directory without an account: search by city, category or name. No sign-up, no barrier.",
@@ -113,9 +120,9 @@ export const translations = {
       },
       step2: {
         title: {
-          en: "Discover a Business",
-          fr: "Découvrez une Activité",
-          it: "Scopri un'Attività"
+          en: "Discover a business",
+          fr: "Découvrez une activité",
+          it: "Scopri un'attività"
         },
         description: {
           en: "Open any page: address on the map, opening hours, contact details and what other visitors have written.",
@@ -125,164 +132,14 @@ export const translations = {
       },
       step3: {
         title: {
-          en: "Create an Account to Contribute",
-          fr: "Créez un Compte pour Contribuer",
-          it: "Crea un Account per Contribuire"
+          en: "Contribute with an account",
+          fr: "Contribuez avec un compte",
+          it: "Contribuisci con un account"
         },
         description: {
-          en: "An account is only needed to write a review, save favourites, or publish your own business.",
-          fr: "Le compte ne sert qu'à laisser un avis, enregistrer des favoris ou publier votre propre activité.",
-          it: "L'account serve solo per lasciare una recensione, salvare i preferiti o pubblicare la tua attività."
-        }
-      }
-    },
-    features: {
-      title: {
-        en: "Platform Features",
-        fr: "Fonctionnalités de la Plateforme",
-        it: "Funzionalità della Piattaforma"
-      },
-      businessDirectory: {
-        title: {
-          en: "Business Directory",
-          fr: "Répertoire d'Entreprises",
-          it: "Directory delle Attività"
-        },
-        description: {
-          en: "Comprehensive listing of African-owned businesses with detailed profiles, contact information, and location maps.",
-          fr: "Liste complète des entreprises africaines avec profils détaillés, coordonnées et cartes de localisation.",
-          it: "Elenco completo delle attività di proprietà africana con profili dettagliati, informazioni di contatto e mappe."
-        }
-      },
-      reviews: {
-        title: {
-          en: "Reviews & Ratings",
-          fr: "Avis et Évaluations",
-          it: "Recensioni e Valutazioni"
-        },
-        description: {
-          en: "Authentic customer reviews help you discover the best businesses and services in your area.",
-          fr: "Les avis authentiques des clients vous aident à découvrir les meilleures entreprises et services de votre région.",
-          it: "Recensioni autentiche dei clienti ti aiutano a scoprire le migliori attività e servizi nella tua zona."
-        }
-      },
-      events: {
-        title: {
-          en: "Events & Activities",
-          fr: "Événements et Activités",
-          it: "Eventi e Attività"
-        },
-        description: {
-          en: "Stay updated on community events, cultural celebrations, and networking opportunities.",
-          fr: "Restez informé des événements communautaires, célébrations culturelles et opportunités de réseautage.",
-          it: "Rimani aggiornato su eventi della comunità, celebrazioni culturali e opportunità di networking."
-        }
-      },
-      location: {
-        title: {
-          en: "Location Search",
-          fr: "Recherche par Localisation",
-          it: "Ricerca per Posizione"
-        },
-        description: {
-          en: "Find businesses near you with our integrated map feature and location-based search.",
-          fr: "Trouvez des entreprises près de chez vous avec notre fonction de carte intégrée et recherche par localisation.",
-          it: "Trova attività vicino a te con la nostra funzione mappa integrata e ricerca basata sulla posizione."
-        }
-      },
-      dashboard: {
-        title: {
-          en: "Business Dashboard",
-          fr: "Tableau de Bord Entreprise",
-          it: "Dashboard per Imprese"
-        },
-        description: {
-          en: "Business owners get access to analytics, customer engagement tools, and profile management.",
-          fr: "Les propriétaires d'entreprise ont accès aux analyses, outils d'engagement client et gestion de profil.",
-          it: "I proprietari di attività ottengono l'accesso ad analisi, strumenti di coinvolgimento dei clienti e gestione del profilo."
-        }
-      },
-      community: {
-        title: {
-          en: "Community Support",
-          fr: "Soutien Communautaire",
-          it: "Supporto della Comunità"
-        },
-        description: {
-          en: "Join a thriving community that supports African entrepreneurship and cultural exchange in Italy.",
-          fr: "Rejoignez une communauté florissante qui soutient l'entrepreneuriat africain et l'échange culturel en Italie.",
-          it: "Unisciti a una comunità fiorente che sostiene l'imprenditorialità africana e lo scambio culturale in Italia."
-        }
-      }
-    },
-    benefits: {
-      title: {
-        en: "Benefits",
-        fr: "Avantages",
-        it: "Vantaggi"
-      },
-      forCustomers: {
-        title: {
-          en: "For Customers",
-          fr: "Pour les Clients",
-          it: "Per i Clienti"
-        },
-        benefit1: {
-          en: "Discover authentic African businesses and services",
-          fr: "Découvrez des entreprises et services africains authentiques",
-          it: "Scopri autentiche attività e servizi africani"
-        },
-        benefit2: {
-          en: "Support your community's economic growth",
-          fr: "Soutenez la croissance économique de votre communauté",
-          it: "Sostieni la crescita economica della tua comunità"
-        },
-        benefit3: {
-          en: "Access exclusive deals and promotions",
-          fr: "Accédez à des offres et promotions exclusives",
-          it: "Accedi a offerte e promozioni esclusive"
-        },
-        benefit4: {
-          en: "Connect with your cultural roots",
-          fr: "Connectez-vous à vos racines culturelles",
-          it: "Connettiti con le tue radici culturali"
-        },
-        benefit5: {
-          en: "Participate in community events",
-          fr: "Participez aux événements communautaires",
-          it: "Partecipa agli eventi della comunità"
-        }
-      },
-      forBusinesses: {
-        title: {
-          en: "For Business Owners",
-          fr: "Pour les Propriétaires d'Entreprise",
-          it: "Per i Proprietari"
-        },
-        benefit1: {
-          en: "Increase your visibility to targeted customers",
-          fr: "Augmentez votre visibilité auprès des clients ciblés",
-          it: "Aumenta la tua visibilità verso clienti mirati"
-        },
-        benefit2: {
-          en: "Manage your online presence effectively",
-          fr: "Gérez efficacement votre présence en ligne",
-          it: "Gestisci efficacemente la tua presenza online"
-        },
-        benefit3: {
-          en: "Receive customer feedback and reviews",
-          fr: "Recevez des commentaires et avis de clients",
-          it: "Ricevi feedback e recensioni dai clienti"
-        },
-        benefit4: {
-          en: "Network with other entrepreneurs",
-          fr: "Réseautez avec d'autres entrepreneurs",
-          it: "Fai networking con altri imprenditori"
-        },
-        benefit5: {
-          en: "Grow your business with community support",
-          fr: "Développez votre entreprise avec le soutien communautaire",
-          it: "Fai crescere la tua attività con il supporto della comunità"
+          en: "An account is only needed to review, save favourites or publish your business. Your listing goes live right away; the badge comes after review.",
+          fr: "Le compte ne sert qu'à laisser un avis, enregistrer des favoris ou publier votre activité. La fiche est visible tout de suite ; le badge arrive après contrôle.",
+          it: "L'account serve solo per recensire, salvare i preferiti o pubblicare la tua attività. La scheda è visibile subito; il badge arriva dopo il controllo."
         }
       }
     },
@@ -526,21 +383,7 @@ export const translations = {
 
   // FOOTER
   footer: {
-    description: {
-      en: "Connecting the African diaspora community in Italy. Celebrating culture, empowering businesses, and building bridges.",
-      fr: "Connecter la communauté de la diaspora africaine en Italie. Célébrer la culture, valoriser les entreprises et construire des ponts.",
-      it: "Collegare la comunità della diaspora africana in Italia. Celebrare la cultura, valorizzare le imprese e costruire ponti."
-    },
-    quickLinks: {
-      en: "Quick Links",
-      fr: "Liens Rapides",
-      it: "Link Rapidi"
-    },
-    home: {
-      en: "Home",
-      fr: "Accueil",
-      it: "Inizio"
-    },
+    // Used by the header's sign-in / sign-up buttons
     signIn: {
       en: "Sign In",
       fr: "Se Connecter",
@@ -551,31 +394,33 @@ export const translations = {
       fr: "S'inscrire",
       it: "Registrati"
     },
-    about: {
-      en: "About",
-      fr: "À Propos",
-      it: "Chi Siamo"
+    privacy: { en: "Privacy", fr: "Confidentialité", it: "Privacy" },
+    terms: { en: "Terms of use", fr: "Conditions d'utilisation", it: "Termini d'uso" },
+    contact: { en: "Contact", fr: "Contact", it: "Contatti" }
+  },
+
+  // LEGAL PAGES (content still to be written)
+  legal: {
+    privacyTitle: { en: "Privacy policy", fr: "Politique de confidentialité", it: "Informativa sulla privacy" },
+    termsTitle: { en: "Terms of use", fr: "Conditions d'utilisation", it: "Termini d'uso" },
+    italianOnly: {
+      en: "This page is currently available in Italian only.",
+      fr: "Cette page n'est pour l'instant disponible qu'en italien.",
+      it: ""
     },
-    features: {
-      en: "Features",
-      fr: "Fonctionnalités",
-      it: "Funzionalità"
+    signupNotice: {
+      en: "By signing up you accept the",
+      fr: "En vous inscrivant, vous acceptez les",
+      it: "Registrandoti accetti i"
     },
-    contact: {
-      en: "Contact",
-      fr: "Contact",
-      it: "Contatti"
+    signupNoticeAnd: {
+      en: "and confirm you have read the",
+      fr: "et confirmez avoir lu la",
+      it: "e confermi di aver letto l'"
     },
-    copyright: {
-      en: "All rights reserved.",
-      fr: "Tous droits réservés.",
-      it: "Tutti i diritti riservati."
-    },
-    tagline: {
-      en: "Proudly connecting Africa and Italy",
-      fr: "Fièrement connecter l'Afrique et l'Italie",
-      it: "Orgogliosamente colleghiamo Africa e Italia"
-    }
+    back: { en: "Back to home", fr: "Retour à l'accueil", it: "Torna alla home" },
+    privacyLink: { en: "Privacy policy", fr: "politique de confidentialité", it: "Informativa sulla privacy" },
+    termsLink: { en: "Terms of use", fr: "conditions d'utilisation", it: "Termini d'uso" }
   },
 
   // COMMON
@@ -622,13 +467,13 @@ export const translations = {
       activities: { en: "Activities", fr: "Activités", it: "Attività" },
       profile: { en: "Profile", fr: "Profil", it: "Profilo" },
       logout: { en: "Logout", fr: "Déconnexion", it: "Esci" },
-      logoutTitle: { en: "Log out?", fr: "Se déconnecter ?", it: "Vuoi uscire?" },
+      logoutTitle: { en: "Log out of UbuntuHub?", fr: "Se déconnecter d'UbuntuHub ?", it: "Uscire da UbuntuHub?" },
       logoutMessage: {
-        en: "Are you sure you want to log out of UbuntuHub?",
-        fr: "Êtes-vous sûr de vouloir vous déconnecter d'UbuntuHub ?",
-        it: "Sei sicuro di voler uscire da UbuntuHub?"
+        en: "You can sign back in at any time.",
+        fr: "Vous pourrez vous reconnecter à tout moment.",
+        it: "Potrai accedere di nuovo in qualsiasi momento."
       },
-      logoutYes: { en: "Yes, log out", fr: "Oui, déconnexion", it: "Sì, esci" },
+      logoutYes: { en: "Log out", fr: "Se déconnecter", it: "Esci" },
       logoutCancel: { en: "Cancel", fr: "Annuler", it: "Annulla" },
       login: { en: "Login", fr: "Connexion", it: "Accedi" },
       signup: { en: "Sign Up", fr: "S'inscrire", it: "Registrati" },
@@ -666,7 +511,8 @@ export const translations = {
       searchUser: { en: "Search a user…", fr: "Rechercher un utilisateur…", it: "Cerca un utente…" },
       statusAll: { en: "All", fr: "Toutes", it: "Tutte" },
       status_PENDING: { en: "Pending", fr: "En attente", it: "In attesa" },
-      status_VERIFIED: { en: "Verified", fr: "Vérifiée", it: "Verificata" },
+      // VERIFIED in the database means "published" — the badge is separate (isVerified)
+      status_VERIFIED: { en: "Published", fr: "Publiée", it: "Pubblicata" },
       status_REJECTED: { en: "Rejected", fr: "Rejetée", it: "Rifiutata" },
       status_SUSPENDED: { en: "Suspended", fr: "Suspendue", it: "Sospesa" },
 
@@ -682,7 +528,18 @@ export const translations = {
       colActivity: { en: "Activity", fr: "Activité", it: "Attività" },
 
       // Actions
-      actVerify: { en: "Verify", fr: "Vérifier", it: "Verifica" },
+      actVerify: { en: "Publish", fr: "Publier", it: "Pubblica" },
+      actGrantBadge: { en: "Give badge", fr: "Attribuer le badge", it: "Assegna badge" },
+      actRevokeBadge: { en: "Remove badge", fr: "Retirer le badge", it: "Rimuovi badge" },
+      badgeOn: { en: "Verified", fr: "Vérifiée", it: "Verificata" },
+      badgeGranted: { en: "Badge given.", fr: "Badge attribué.", it: "Badge assegnato." },
+      badgeRevoked: { en: "Badge removed.", fr: "Badge retiré.", it: "Badge rimosso." },
+      confirmRevokeBadgeTitle: { en: "Remove the badge?", fr: "Retirer le badge ?", it: "Rimuovere il badge?" },
+      confirmRevokeBadgeMsg: {
+        en: "The listing stays published, but no longer shows as verified:",
+        fr: "La fiche reste publiée, mais n'apparaît plus comme vérifiée :",
+        it: "La scheda resta pubblicata, ma non risulta più verificata:"
+      },
       actReject: { en: "Reject", fr: "Rejeter", it: "Rifiuta" },
       actSuspend: { en: "Suspend", fr: "Suspendre", it: "Sospendi" },
       actPending: { en: "Set pending", fr: "Mettre en attente", it: "In attesa" },
@@ -723,9 +580,9 @@ export const translations = {
     addService: {
       title: { en: "Publish a service", fr: "Publier un service", it: "Pubblica un servizio" },
       subtitle: {
-        en: "Add your business or service to UbuntuHub. It will be reviewed before going live.",
-        fr: "Ajoutez votre activité ou service à UbuntuHub. Il sera vérifié avant publication.",
-        it: "Aggiungi la tua attività o servizio ad UbuntuHub. Verrà verificato prima della pubblicazione."
+        en: "Add your business or service to UbuntuHub. It goes live right away; the verified badge comes after our team has reviewed it.",
+        fr: "Ajoutez votre activité ou service à UbuntuHub. Il est visible tout de suite ; le badge vérifié arrive après le contrôle de notre équipe.",
+        it: "Aggiungi la tua attività o servizio a UbuntuHub. Sarà visibile subito; il badge di verifica arriverà dopo il controllo del nostro team."
       },
       editTitle: { en: "Edit service", fr: "Modifier le service", it: "Modifica servizio" },
       editSubtitle: {
@@ -866,11 +723,11 @@ export const translations = {
       errUrl: { en: "Invalid URL (start with http)", fr: "URL invalide (commencez par http)", it: "URL non valido (inizia con http)" },
       errEmail: { en: "Invalid email", fr: "Email invalide", it: "Email non valida" },
 
-      successTitle: { en: "Service submitted!", fr: "Service envoyé !", it: "Servizio inviato!" },
+      successTitle: { en: "Service published!", fr: "Service publié !", it: "Servizio pubblicato!" },
       successMsg: {
-        en: "Your service is awaiting admin approval. Redirecting to your dashboard…",
-        fr: "Votre service attend l'approbation d'un admin. Redirection vers votre tableau de bord…",
-        it: "Il tuo servizio è in attesa di approvazione. Reindirizzamento alla dashboard…"
+        en: "It is already visible in the directory; the verified badge will come after our team's review. Redirecting to your dashboard…",
+        fr: "Il est déjà visible dans l'annuaire ; le badge vérifié arrivera après le contrôle de notre équipe. Redirection vers votre tableau de bord…",
+        it: "È già visibile nel catalogo; il badge di verifica arriverà dopo il controllo del nostro team. Reindirizzamento alla dashboard…"
       },
       successEditTitle: { en: "Changes saved!", fr: "Modifications enregistrées !", it: "Modifiche salvate!" },
       successEditMsg: {
@@ -988,6 +845,13 @@ export const translations = {
         it: "Impossibile caricare le attività."
       },
       emptyTitle: { en: "No business found", fr: "Aucune activité trouvée", it: "Nessuna attività trovata" },
+      emptyHint: {
+        en: "Do you know one that is missing? Anyone with an account can add it, for free.",
+        fr: "Vous en connaissez une qui manque ? Toute personne ayant un compte peut l'ajouter, gratuitement.",
+        it: "Ne conosci una che manca? Chiunque abbia un account può aggiungerla, gratis."
+      },
+      emptyAdd: { en: "Add a business", fr: "Ajouter une activité", it: "Aggiungi un'attività" },
+      verifiedTooltip: { en: "Verified by our team", fr: "Vérifiée par notre équipe", it: "Verificata dal nostro team" },
       emptyFor: { en: "for", fr: "pour", it: "per" },
       loadMore: { en: "Load more businesses", fr: "Charger plus d'activités", it: "Carica altre attività" },
       loading: { en: "Loading…", fr: "Chargement…", it: "Caricamento…" },
@@ -1015,10 +879,23 @@ export const translations = {
       loading: { en: "Loading business…", fr: "Chargement de l'activité…", it: "Caricamento attività…" },
       notFound: { en: "Business not found.", fr: "Activité introuvable.", it: "Attività non trovata." },
       backToDirectory: { en: "← Back to directory", fr: "← Retour à l'annuaire", it: "← Torna alla directory" },
-      directory: { en: "Directory", fr: "Annuaire", it: "Directory" },
+      directory: { en: "Directory", fr: "Annuaire", it: "Catalogo" },
 
       // Actions
       call: { en: "Call", fr: "Appeler", it: "Chiama" },
+      directions: { en: "Directions", fr: "Itinéraire", it: "Indicazioni" },
+      verifiedBadge: { en: "Verified", fr: "Vérifiée", it: "Verificata" },
+      verifiedExplain: {
+        en: "Our team has checked this listing.",
+        fr: "Notre équipe a contrôlé cette fiche.",
+        it: "Il nostro team ha controllato questa scheda."
+      },
+      notVerifiedBadge: { en: "Not yet verified", fr: "Pas encore vérifiée", it: "Non ancora verificata" },
+      notVerifiedExplain: {
+        en: "Published by a user, not yet checked by our team.",
+        fr: "Publiée par un utilisateur, pas encore contrôlée par notre équipe.",
+        it: "Pubblicata da un utente, non ancora controllata dal nostro team."
+      },
       addFavorite: { en: "Add to favorites", fr: "Ajouter aux favoris", it: "Aggiungi ai preferiti" },
       removeFavorite: { en: "Remove from favorites", fr: "Retirer des favoris", it: "Rimuovi dai preferiti" },
       favoriteAdded: { en: "Added to favorites!", fr: "Ajouté aux favoris !", it: "Aggiunto ai preferiti!" },
@@ -1029,13 +906,15 @@ export const translations = {
         it: "Impossibile aggiornare i preferiti. Riprova."
       },
 
-      // Tabs
-      tabInfo: { en: "Information", fr: "Informations", it: "Informazioni" },
+      // Sections
       tabReviews: { en: "Reviews", fr: "Avis", it: "Recensioni" },
-      tabMap: { en: "Map", fr: "Carte", it: "Mappa" },
+      location: { en: "Location", fr: "Adresse", it: "Dove si trova" },
+      saveFavorite: { en: "Save", fr: "Enregistrer", it: "Salva" },
+      savedFavorite: { en: "Saved", fr: "Enregistrée", it: "Salvata" },
+      noRatingYet: { en: "No reviews yet", fr: "Pas encore d'avis", it: "Nessuna recensione" },
 
       // Information
-      about: { en: "About us", fr: "Qui sommes-nous", it: "Chi siamo" },
+      about: { en: "About", fr: "Présentation", it: "Presentazione" },
       followUs: { en: "Follow us", fr: "Suivez-nous", it: "Seguici" },
       websiteLink: { en: "Website", fr: "Site web", it: "Sito web" },
       contacts: { en: "Contact", fr: "Contacts", it: "Contatti" },

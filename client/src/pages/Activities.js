@@ -16,6 +16,8 @@ import usePageMeta from '../hooks/usePageMeta';
 import { getCategoryLabel } from '../utils/categoryLabel';
 import Icon from '../components/common/Icon';
 import SafeImage from '../components/common/SafeImage';
+import CategoryImage from '../components/common/CategoryImage';
+import { CATEGORIES } from '../utils/categories';
 import '../styles/Activities.css';
 
 // ── Leaflet icon fix ──
@@ -28,16 +30,7 @@ L.Icon.Default.mergeOptions({
 
 const ITALY_CENTER = [42.5, 12.5];
 
-// Slugs identical to the database categories (seed)
-const CATEGORIES = [
-  { slug: 'all',        labelKey: 'app.activities.catAll',         icon: 'all' },
-  { slug: 'restaurant', labelKey: 'app.activities.catRestaurants', icon: 'ristorante' },
-  { slug: 'coiffeur',   labelKey: 'app.activities.catHair',        icon: 'bellezza' },
-  { slug: 'epicerie',   labelKey: 'app.activities.catGrocery',     icon: 'negozio' },
-  { slug: 'mode',       labelKey: 'app.activities.catFashion',     icon: 'moda' },
-  { slug: 'beaute',     labelKey: 'app.activities.catBeauty',      icon: 'cosmetici' },
-  { slug: 'service',    labelKey: 'app.activities.catServices',    icon: 'servizi' },
-];
+// The category list (slugs, labels, 3D images) is shared: utils/categories.js
 
 // Cities come from the database (/api/meta/cities): every provincial capital.
 const ALL_CITIES = 'ALL';
@@ -180,6 +173,28 @@ const Activities = () => {
 
   useEffect(() => { fetchPage(1); }, [fetchPage]);
 
+  // ── Map view: every matching business, not just the loaded page ──
+  // The grid loads 12 listings at a time; the map used to show only those,
+  // hence « 54 attività · 12 sulla mappa ». The map now asks for up to
+  // 100 listings (the server's upper bound) with the same filters.
+  const [mapBusinesses, setMapBusinesses] = useState([]);
+  useEffect(() => {
+    if (view !== 'map' || search) return;
+    let active = true;
+    (async () => {
+      try {
+        const params = { page: 1, limit: 100 };
+        if (category !== 'all') params.category = category;
+        if (city !== ALL_CITIES) params.city = city;
+        const res = await api.get('/businesses', params);
+        if (active) setMapBusinesses(res.data || []);
+      } catch {
+        if (active) setMapBusinesses([]);
+      }
+    })();
+    return () => { active = false; };
+  }, [view, search, category, city]);
+
   // ── Filtering and sorting ──
   // With a query: results come from the server (case-insensitive, whole DB).
   // Without a query: the paginated page already loaded.
@@ -192,18 +207,25 @@ const Activities = () => {
     return sorted;
   }, [businesses, searchResults, search, sort]);
 
-  // ── Autocomplete suggestions (best matches by name) ──
-  const suggestions = useMemo(() => {
-    if (!search) return [];
-    const q = search.toLowerCase();
-    // names starting with the query come first, then the rest
-    const ranked = [...searchResults].sort((a, b) => {
-      const an = (a.name || '').toLowerCase().startsWith(q) ? 0 : 1;
-      const bn = (b.name || '').toLowerCase().startsWith(q) ? 0 : 1;
-      return an - bn;
-    });
-    return ranked.slice(0, 6);
-  }, [searchResults, search]);
+  // ── Autocomplete suggestions ──
+  // Every business whose name STARTS with the typed text (case-insensitive),
+  // all categories together, in alphabetical order. Separate from the
+  // grid results, which still search the descriptions as well.
+  const [suggestions, setSuggestions] = useState([]);
+  useEffect(() => {
+    const q = searchInput.trim();
+    if (!q) { setSuggestions([]); return; }
+    let active = true;
+    const timer = setTimeout(async () => {
+      try {
+        const res = await api.get('/businesses/search', { q, mode: 'prefix' });
+        if (active) setSuggestions(res.data || []);
+      } catch {
+        if (active) setSuggestions([]);
+      }
+    }, 200);
+    return () => { active = false; clearTimeout(timer); };
+  }, [searchInput]);
 
   // ── Featured: real rating only, no purchased placement ──
   const featured = useMemo(() => {
@@ -212,7 +234,10 @@ const Activities = () => {
       .slice(0, 10);
   }, [businesses]);
 
-  const mappable = useMemo(() => visible.filter(b => b.latitude && b.longitude), [visible]);
+  const mappable = useMemo(
+    () => (search ? visible : mapBusinesses).filter(b => b.latitude && b.longitude),
+    [search, visible, mapBusinesses]
+  );
 
   // Readable name of the selected city (state holds the slug)
   const cityName = useMemo(
@@ -296,7 +321,7 @@ const Activities = () => {
             )}
 
             {/* ── Suggestions dropdown ── */}
-            {showSuggest && searchInput && (
+            {showSuggest && searchInput.trim() && (
               <div className="act-suggest" id="act-suggest-list" role="listbox">
                 {searchLoading && suggestions.length === 0 ? (
                   <div className="act-suggest__empty">{t('app.activities.searching')}</div>
@@ -313,7 +338,7 @@ const Activities = () => {
                       onMouseDown={(e) => { e.preventDefault(); selectSuggestion(b); }}
                       onMouseEnter={() => setActiveSuggest(i)}
                     >
-                      <Icon name={CATEGORIES.find(c => c.slug === b.category?.slug)?.icon || 'store'} size={16} className="act-suggest__icon" />
+                      <CategoryImage slug={b.category?.slug} size={22} className="act-suggest__icon" />
                       <span className="act-suggest__name">{b.name}</span>
                       <span className="act-suggest__meta">{b.city?.name}</span>
                     </button>
@@ -358,7 +383,7 @@ const Activities = () => {
                       src={b.coverImage || b.logo}
                       alt={b.name}
                       loading="lazy"
-                      fallback={<Icon name={CATEGORIES.find(c => c.slug === b.category?.slug)?.icon || 'store'} size={42} className="act-slide__fallback" />}
+                      fallback={<CategoryImage slug={b.category?.slug} size={72} className="act-slide__fallback" />}
                     />
                     <div className="act-slide__overlay">
                       <h3>{b.name}</h3>
@@ -418,7 +443,7 @@ const Activities = () => {
                 className={`act-catnav__item ${category === c.slug ? 'is-active' : ''}`}
                 onClick={() => { setCategory(c.slug); setSidebarOpen(false); }}
               >
-                <span className="act-catnav__icon"><Icon name={c.icon} size={17} /></span>
+                <span className="act-catnav__icon"><CategoryImage slug={c.slug} size={28} /></span>
                 <span className="act-catnav__label">{t(c.labelKey)}</span>
                 {category === c.slug && <Icon name="check" size={15} className="act-catnav__check" />}
               </button>
@@ -536,7 +561,13 @@ const Activities = () => {
           <div className="act-state">
             <Icon name="search" size={38} className="act-state__svg" />
             <p>{t('app.activities.emptyTitle')}{search && <> {t('app.activities.emptyFor')} «{searchInput}»</>}.</p>
-            <button className="act-btn" onClick={resetFilters}>{t('app.activities.removeFilters')}</button>
+            <p className="act-state__hint">{t('app.activities.emptyHint')}</p>
+            <div className="act-state__actions">
+              {hasActiveFilters && (
+                <button className="act-btn act-btn--outline" onClick={resetFilters}>{t('app.activities.removeFilters')}</button>
+              )}
+              <Link to="/add-service" className="act-btn">{t('app.activities.emptyAdd')}</Link>
+            </div>
           </div>
         ) : (
 
@@ -560,14 +591,19 @@ const Activities = () => {
                       src={b.coverImage || b.logo}
                       alt={b.name}
                       loading="lazy"
-                      fallback={<Icon name={CATEGORIES.find(c => c.slug === b.category?.slug)?.icon || 'store'} size={46} className="act-card__fallback" />}
+                      fallback={<CategoryImage slug={b.category?.slug} size={120} className="act-card__fallback" />}
                     />
                   </div>
 
                   <div className="act-card__body">
                     <h3 className="act-card__title">
                       {b.name}
-                      {b.isVerified && <Icon name="check" size={16} className="act-verified" />}
+                      {b.isVerified && (
+                        <span className="act-verified" title={t('app.activities.verifiedTooltip')}>
+                          <Icon name="check" size={12} />
+                          <span className="sr-only">{t('app.activities.verifiedTooltip')}</span>
+                        </span>
+                      )}
                     </h3>
                     <p className="act-card__desc">
                       {b.shortDesc || (b.description ? b.description.substring(0, 100) + '…' : '')}

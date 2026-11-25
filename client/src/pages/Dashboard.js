@@ -294,6 +294,7 @@ const Dashboard = () => {
 
       <ConfirmDialog
         open={!!deleteTarget}
+        tone="danger"
         title={t('app.dashboard.deleteTitle')}
         message={`${t('app.dashboard.deleteMessage')} ${deleteTarget?.name || ''}`}
         yesLabel={deleting ? t('app.dashboard.deleting') : t('app.dashboard.deleteYes')}

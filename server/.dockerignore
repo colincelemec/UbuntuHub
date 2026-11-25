@@ -55,5 +55,8 @@ temp/
 dist/
 build/
 
-# Prisma
-prisma/migrations/
+# Prisma: the migrations MUST stay in the image — `npm start` runs
+# `prisma migrate deploy`, which creates the tables in production.
+
+# Local database dumps: never inside an image
+backups/

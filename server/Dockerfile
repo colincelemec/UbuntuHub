@@ -1,5 +1,7 @@
-# Dockerfile pour UbuntuHub API (Development)
-FROM node:18-alpine
+# Dockerfile for the UbuntuHub API
+# Used by docker-compose (development, which overrides the command)
+# and by Railway (production, which runs the default command below).
+FROM node:20-alpine
 
 # Installer dumb-init pour gérer les signaux correctement
 RUN apk add --no-cache dumb-init openssl
@@ -35,5 +37,6 @@ USER nodejs
 # Utiliser dumb-init pour gérer les processus
 ENTRYPOINT ["dumb-init", "--"]
 
-# Commande de démarrage (peut être overridée dans docker-compose)
-CMD ["node", "src/server.js"]
+# Start: apply pending migrations, then boot the server (`npm start`).
+# docker-compose overrides this with its own command for development.
+CMD ["npm", "start"]

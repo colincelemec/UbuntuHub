@@ -70,6 +70,33 @@ describe('GET /api/businesses', () => {
     expect(args.take).toBe(10);
     expect(res.body.pagination.totalPages).toBe(3);
   });
+
+  it('ignore ?status : seules les fiches publiées sont listées', async () => {
+    mockPrisma.business.findMany.mockResolvedValue([]);
+    mockPrisma.business.count.mockResolvedValue(0);
+
+    const res = await request(app)
+      .get('/api/businesses')
+      .query({ status: 'PENDING' });
+
+    expect(res.status).toBe(200);
+    const whereArg = mockPrisma.business.findMany.mock.calls[0][0].where;
+    expect(whereArg.status).toBe('VERIFIED');
+  });
+
+  it('plafonne limit à 100 et corrige une page invalide', async () => {
+    mockPrisma.business.findMany.mockResolvedValue([]);
+    mockPrisma.business.count.mockResolvedValue(0);
+
+    const res = await request(app)
+      .get('/api/businesses')
+      .query({ page: -3, limit: 100000 });
+
+    expect(res.status).toBe(200);
+    const args = mockPrisma.business.findMany.mock.calls[0][0];
+    expect(args.take).toBe(100);
+    expect(args.skip).toBe(0);
+  });
 });
 
 describe('GET /api/businesses/:slug', () => {
@@ -158,5 +185,67 @@ describe('Visibilité publique', () => {
 
     const where = mockPrisma.business.findMany.mock.calls[0][0].where;
     expect(where.isVerified).toBeUndefined();
+  });
+
+  it('mode=prefix : uniquement les noms qui commencent par le texte, sans tenir compte de la casse', async () => {
+    mockPrisma.business.findMany.mockResolvedValue([]);
+
+    await request(app).get('/api/businesses/search').query({ q: ' A ', mode: 'prefix' });
+
+    const args = mockPrisma.business.findMany.mock.calls[0][0];
+    expect(args.where.name).toEqual({ startsWith: 'A', mode: 'insensitive' });
+    expect(args.where.OR).toBeUndefined();
+    expect(args.where.category).toBeUndefined();
+    expect(args.orderBy).toEqual({ name: 'asc' });
+  });
+});
+
+// ── Verification badge (admin) ──
+// Publishing is not verifying: the badge is a separate, reversible
+// decision that only an administrator can take.
+describe('PATCH /api/businesses/:id/verify', () => {
+  const jwt = require('jsonwebtoken');
+  const tokenFor = (id) => jwt.sign({ id }, process.env.JWT_SECRET);
+  const admin = { id: 'admin_1', email: 'admin@example.com', role: 'ADMIN', isVerified: true };
+  const user = { id: 'user_1', email: 'user@example.com', role: 'USER', isVerified: true };
+  const updated = { ...sampleBusiness, owner: { email: 'owner@example.com', firstName: 'Awa' } };
+
+  it('un amministratore assegna il badge (200)', async () => {
+    mockPrisma.user.findUnique.mockResolvedValue(admin);
+    mockPrisma.business.update.mockResolvedValue(updated);
+
+    const res = await request(app)
+      .patch('/api/businesses/biz_1/verify')
+      .set('Authorization', `Bearer ${tokenFor('admin_1')}`);
+
+    expect(res.status).toBe(200);
+    const { data } = mockPrisma.business.update.mock.calls[0][0];
+    expect(data).toMatchObject({ status: 'VERIFIED', isVerified: true });
+    expect(data.verifiedAt).toBeInstanceOf(Date);
+  });
+
+  it('un amministratore rimuove il badge senza nascondere la scheda (200)', async () => {
+    mockPrisma.user.findUnique.mockResolvedValue(admin);
+    mockPrisma.business.update.mockResolvedValue({ ...updated, isVerified: false });
+
+    const res = await request(app)
+      .patch('/api/businesses/biz_1/verify')
+      .set('Authorization', `Bearer ${tokenFor('admin_1')}`)
+      .send({ isVerified: false });
+
+    expect(res.status).toBe(200);
+    const { data } = mockPrisma.business.update.mock.calls[0][0];
+    expect(data).toEqual({ isVerified: false, verifiedAt: null });
+  });
+
+  it('un utente normale non può assegnare il badge (403)', async () => {
+    mockPrisma.user.findUnique.mockResolvedValue(user);
+
+    const res = await request(app)
+      .patch('/api/businesses/biz_1/verify')
+      .set('Authorization', `Bearer ${tokenFor('user_1')}`);
+
+    expect(res.status).toBe(403);
+    expect(mockPrisma.business.update).not.toHaveBeenCalled();
   });
 });

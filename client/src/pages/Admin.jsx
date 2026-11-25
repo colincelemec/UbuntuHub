@@ -8,6 +8,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import adminService from '../services/adminService';
 import useAuthStore from '../stores/authStore';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useToast } from '../contexts/ToastContext';
 import { getTranslation } from '../locales/translations';
 import usePageMeta from '../hooks/usePageMeta';
 import { getCategoryLabel } from '../utils/categoryLabel';
@@ -32,6 +33,7 @@ const ROLE_META = {
 const Admin = () => {
   const { user } = useAuthStore();
   const { language } = useLanguage();
+  const toast = useToast();
   const t = (path) => getTranslation(path, language);
 
   usePageMeta({ title: t('app.nav.admin'), noIndex: true });
@@ -63,7 +65,9 @@ const Admin = () => {
   const loadBusinesses = useCallback(async () => {
     try {
       const params = {};
-      if (bizStatus) params.status = bizStatus;
+      // 'TOCHECK' = published listings still waiting for the badge
+      if (bizStatus === 'TOCHECK') params.badge = 'missing';
+      else if (bizStatus) params.status = bizStatus;
       if (bizSearch) params.search = bizSearch;
       const res = await adminService.getBusinesses(params);
       setBusinesses(res.data?.businesses || []);
@@ -107,6 +111,24 @@ const Admin = () => {
       await Promise.all([loadBusinesses(), loadStats()]);
     } catch (e) { setError(e.message); }
   };
+
+  // ── Verification badge: separate from publication, reversible ──
+  const setBadge = async (b, grant) => {
+    try {
+      await adminService.setBadge(b.id, grant);
+      toast.success(grant ? t('app.admin.badgeGranted') : t('app.admin.badgeRevoked'));
+      await Promise.all([loadBusinesses(), loadStats()]);
+    } catch (e) { setError(e.message); }
+  };
+
+  const askRevokeBadge = (b) => setDialog({
+    title: t('app.admin.confirmRevokeBadgeTitle'),
+    message: `${t('app.admin.confirmRevokeBadgeMsg')} ${b.name}`,
+    onConfirm: async () => {
+      setDialog(null);
+      await setBadge(b, false);
+    },
+  });
 
   // ── User actions ──
   const changeUserRole = async (id, role) => {
@@ -201,13 +223,14 @@ const Admin = () => {
           />
         </div>
         <div className="ad-filters">
-          {['', 'PENDING', 'VERIFIED', 'REJECTED', 'SUSPENDED'].map(s => (
+          {['', 'TOCHECK', 'PENDING', 'VERIFIED', 'REJECTED', 'SUSPENDED'].map(s => (
             <button
               key={s || 'ALL'}
               className={`ad-chip ${bizStatus === s ? 'ad-chip--on' : ''}`}
               onClick={() => setBizStatus(s)}
             >
-              {s ? t(`app.admin.status_${s}`) : t('app.admin.statusAll')}
+              {s === 'TOCHECK' ? t('app.admin.toCheck')
+                : s ? t(`app.admin.status_${s}`) : t('app.admin.statusAll')}
             </button>
           ))}
         </div>
@@ -248,14 +271,28 @@ const Admin = () => {
                       </span>
                       {/* Published but not yet checked: it is publicly
                           visible and merely awaits the badge. */}
-                      {b.status === 'VERIFIED' && !b.isVerified && (
+                      {b.status === 'VERIFIED' && (b.isVerified ? (
+                        <span className="ad-badge ad-badge--badge">
+                          <Icon name="shield" size={12} /> {t('app.admin.badgeOn')}
+                        </span>
+                      ) : (
                         <span className="ad-badge ad-badge--tocheck">
                           <Icon name="clock" size={12} /> {t('app.admin.toCheck')}
                         </span>
-                      )}
+                      ))}
                     </td>
                     <td data-label={t('app.admin.colCreated')}>{fmtDate(b.createdAt)}</td>
                     <td data-label={t('app.admin.colActions')} className="ad-actions">
+                      {/* The badge: the team has checked this listing */}
+                      {b.isVerified ? (
+                        <button className="ad-btn ad-btn--text" onClick={() => askRevokeBadge(b)}>
+                          <Icon name="shield" size={14} /> {t('app.admin.actRevokeBadge')}
+                        </button>
+                      ) : (b.status === 'VERIFIED' || b.status === 'PENDING') && (
+                        <button className="ad-btn ad-btn--text ad-btn--badge" onClick={() => setBadge(b, true)}>
+                          <Icon name="shield" size={14} /> {t('app.admin.actGrantBadge')}
+                        </button>
+                      )}
                       {b.status !== 'VERIFIED' && (
                         <button className="ad-btn ad-btn--ok" title={t('app.admin.actVerify')}
                           onClick={() => changeBusinessStatus(b.id, 'VERIFIED')}>
@@ -445,6 +482,7 @@ const Admin = () => {
 
       <ConfirmDialog
         open={!!dialog}
+        tone="danger"
         title={dialog?.title}
         message={dialog?.message}
         yesLabel={t('app.admin.confirmYes')}

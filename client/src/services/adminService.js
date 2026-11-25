@@ -22,6 +22,12 @@ const adminService = {
    * Change a business status
    * status: 'PENDING' | 'VERIFIED' | 'REJECTED' | 'SUSPENDED'
    */
+  /**
+   * Grant (true) or withdraw (false) the verification badge
+   */
+  setBadge: (id, isVerified) =>
+    api.patch(`/businesses/${id}/verify`, { isVerified }),
+
   updateBusinessStatus: (id, status) =>
     api.patch(`/businesses/${id}/status`, { status }),
 

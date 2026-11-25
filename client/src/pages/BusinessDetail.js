@@ -82,7 +82,6 @@ const BusinessDetail = () => {
   const [reviewToDelete, setReviewToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('info');
   const [activeImage, setActiveImage] = useState(0);
 
   const fetchBusiness = useCallback(async () => {
@@ -117,6 +116,23 @@ const BusinessDetail = () => {
     }
   }, [business, fetchReviews]);
 
+  // The heart must reflect reality: when signed in, check whether this
+  // business is already among the user's favourites.
+  useEffect(() => {
+    if (!isAuthenticated || !business?.id) { setIsFavorite(false); return; }
+    let active = true;
+    (async () => {
+      try {
+        const res = await api.get('/users/favorites');
+        const favs = res.data?.favorites || [];
+        if (active) setIsFavorite(favs.some(f => (f.businessId || f.business?.id) === business.id));
+      } catch {
+        /* not blocking: the heart simply stays empty */
+      }
+    })();
+    return () => { active = false; };
+  }, [isAuthenticated, business?.id]);
+
   // The visitor is never kicked off the page: we invite them to sign in
   // while remembering where they were, so they come back here.
   const goToLogin = () => navigate('/login', { state: { from: location.pathname } });
@@ -126,11 +142,12 @@ const BusinessDetail = () => {
       toast.info(t('signInToFavorite'));
       return;
     }
-    const wasFavorite = isFavorite;
     try {
-      await api.post(`/businesses/${business.id}/favorite`);
-      setIsFavorite(prev => !prev);
-      toast.success(wasFavorite ? t('favoriteRemoved') : t('favoriteAdded'));
+      // The server answers with the new state: trust it rather than guessing
+      const res = await api.post(`/businesses/${business.id}/favorite`);
+      const nowFavorite = typeof res?.isFavorite === 'boolean' ? res.isFavorite : !isFavorite;
+      setIsFavorite(nowFavorite);
+      toast.success(nowFavorite ? t('favoriteAdded') : t('favoriteRemoved'));
     } catch (err) {
       toast.error(err.message || t('favoriteError'));
     }
@@ -250,401 +267,377 @@ const BusinessDetail = () => {
   }
 
   const hasCoords = business.latitude && business.longitude;
+  const categoryLabel = getCategoryLabel(business.category, language);
+  const reviewCount = business.reviewCount || 0;
+  const hasContacts = business.phone || business.email || business.website
+    || business.instagram || business.facebook || business.tiktok;
+  const hasHours = business.hours && Object.keys(business.hours).length > 0;
 
   return (
     <div className="bd-page">
-      {/* Back nav */}
-      <div className="bd-nav">
-        <button onClick={() => navigate('/activities')} className="bd-back-link">
-          {t('directory')}
-        </button>
-        <span className="bd-breadcrumb">{getCategoryLabel(business.category, language)} / {business.city?.name}</span>
-      </div>
+      <div className="bd-container">
 
-      {/* Cover + gallery */}
-      <div className="bd-cover-wrap">
-        {allImages.length > 0 ? (
-          <>
-            <div className="bd-cover-main">
-              <SafeImage
-                src={allImages[activeImage]}
-                alt={business.name}
-                fallback={<Icon name="store" size={56} className="bd-cover-fallback" />}
-              />
+        {/* ── Back to the catalogue ── */}
+        <button onClick={() => navigate('/activities')} className="bd-back-link">
+          <Icon name="arrowL" size={14} /> {t('directory')}
+        </button>
+
+        {/* ── Photos: shown only when the business has some ── */}
+        {allImages.length > 0 && (
+          <div className="bd-gallery">
+            <div className="bd-gallery__main">
+              <SafeImage src={allImages[activeImage]} alt={business.name} fallback={null} />
             </div>
             {allImages.length > 1 && (
               <div className="bd-thumbs">
                 {allImages.map((img, i) => (
-                  <img
+                  <button
+                    type="button"
                     key={i}
-                    src={img}
-                    alt=""
                     className={`bd-thumb ${i === activeImage ? 'active' : ''}`}
                     onClick={() => setActiveImage(i)}
-                  />
+                    aria-label={`${i + 1} / ${allImages.length}`}
+                  >
+                    <img src={img} alt="" />
+                  </button>
                 ))}
               </div>
             )}
-          </>
-        ) : (
-          <div className="bd-cover-placeholder">
-            <Icon name="store" size={56} className="bd-cover-fallback" />
           </div>
         )}
-      </div>
 
-      {/* Header */}
-      <div className="bd-header">
-        <div className="bd-header-inner">
-          <div className="bd-header-left">
-            <SafeImage src={business.logo} alt="" className="bd-logo" fallback={null} />
-            <div>
-              <div className="bd-title-row">
-                <h1 className="bd-title">{business.name}</h1>
-              </div>
-              <div className="bd-meta-row">
-                <span className="bd-cat-badge">{getCategoryLabel(business.category, language)}</span>
-                <span className="bd-city"><Icon name="pin" size={14} /> {business.address}, {business.city?.name}</span>
-                <div className="bd-rating-summary">
+        {/* ── Identity: name, badge, one line of key facts ── */}
+        <header className="bd-head">
+          <SafeImage src={business.logo} alt="" className="bd-logo" fallback={null} />
+          <div className="bd-head__text">
+            <div className="bd-title-row">
+              <h1 className="bd-title">{business.name}</h1>
+              {/* Publishing is not verifying: the badge says whether a
+                  person on the team has checked the listing. */}
+              {business.isVerified ? (
+                <span className="bd-badge bd-badge--ok" title={t('verifiedExplain')}>
+                  <Icon name="check" size={12} /> {t('verifiedBadge')}
+                </span>
+              ) : (
+                <span className="bd-badge" title={t('notVerifiedExplain')}>
+                  {t('notVerifiedBadge')}
+                </span>
+              )}
+            </div>
+            <p className="bd-facts">
+              <span>{categoryLabel}</span>
+              {business.city?.name && <span>{business.city.name}</span>}
+              {reviewCount > 0 ? (
+                <a href="#recensioni" className="bd-facts__rating">
                   <StarRating rating={business.averageRating || 0} size="sm" />
-                  <span className="bd-rating-num">{(business.averageRating || 0).toFixed(1)}</span>
-                  <span className="bd-rating-count">({business.reviewCount || 0} {t('reviewsCount')})</span>
-                </div>
-              </div>
-            </div>
+                  <strong>{(business.averageRating || 0).toFixed(1)}</strong>
+                  ({reviewCount} {t('reviewsCount')})
+                </a>
+              ) : (
+                <span className="bd-facts__muted">{t('noRatingYet')}</span>
+              )}
+            </p>
           </div>
-          <div className="bd-header-actions">
-            <button
-              className={`bd-fav-btn ${isFavorite ? 'active' : ''}`}
-              onClick={handleFavorite}
-              title={isFavorite ? t('removeFavorite') : t('addFavorite')}
+        </header>
+
+        {/* ── Actions: what a visitor actually does ── */}
+        <div className="bd-actions">
+          {business.phone && (
+            <a href={`tel:${business.phone}`} className="bd-btn bd-btn--primary">
+              <Icon name="phone" size={15} /> {t('call')}
+            </a>
+          )}
+          {business.whatsapp && (
+            <a
+              href={`https://wa.me/${business.whatsapp.replace(/\D/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bd-btn"
             >
-              <Icon name="heart" size={20} />
-            </button>
-            {business.phone && (
-              <a href={`tel:${business.phone}`} className="bd-contact-btn bd-phone">
-                <Icon name="phone" size={15} /> {t('call')}
-              </a>
-            )}
-            {business.whatsapp && (
-              <a
-                href={`https://wa.me/${business.whatsapp.replace(/\D/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bd-contact-btn bd-whatsapp"
-              >
-                WhatsApp
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="bd-tabs">
-        <div className="bd-tabs-inner">
-          {['info', 'recensioni', 'mappa'].map(tab => (
-            <button
-              key={tab}
-              className={`bd-tab ${activeTab === tab ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab)}
+              <Icon name="chat" size={15} /> WhatsApp
+            </a>
+          )}
+          {hasCoords && (
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${business.latitude},${business.longitude}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`bd-btn ${!business.phone ? 'bd-btn--primary' : ''}`}
             >
-              {tab === 'info' && t('tabInfo')}
-              {tab === 'recensioni' && `${t('tabReviews')} (${business.reviewCount || 0})`}
-              {tab === 'mappa' && t('tabMap')}
-            </button>
-          ))}
+              <Icon name="pin" size={15} /> {t('directions')}
+            </a>
+          )}
+          <ShareButtons business={business} />
+          <button
+            type="button"
+            className={`bd-btn bd-btn--fav ${isFavorite ? 'active' : ''}`}
+            onClick={handleFavorite}
+            aria-pressed={isFavorite}
+            title={isFavorite ? t('removeFavorite') : t('addFavorite')}
+          >
+            <Icon name="heart" size={15} /> {isFavorite ? t('savedFavorite') : t('saveFavorite')}
+          </button>
         </div>
-      </div>
 
-      {/* Tab content */}
-      <div className="bd-content">
+        <div className="bd-grid">
+          {/* ════════ MAIN COLUMN ════════ */}
+          <div className="bd-main">
+            {business.description && (
+              <section className="bd-section">
+                <h2>{t('about')}</h2>
+                <p className="bd-description">{business.description}</p>
+              </section>
+            )}
 
-        {/* INFO TAB */}
-        {activeTab === 'info' && (
-          <div className="bd-tab-content">
-            <div className="bd-info-grid">
-              <div className="bd-info-main">
-                <section className="bd-section">
-                  <h2>{t('about')}</h2>
-                  <p className="bd-description">{business.description}</p>
-                  {/* Sharing: essential for word-of-mouth reach */}
-                  <ShareButtons business={business} />
-                </section>
-
-                {/* Social */}
-                {(business.facebook || business.instagram || business.twitter || business.tiktok || business.website) && (
-                  <section className="bd-section">
-                    <h2>{t('followUs')}</h2>
-                    <div className="bd-socials">
-                      {business.website && (
-                        <a href={business.website} target="_blank" rel="noopener noreferrer" className="bd-social-link web">
-                          <Icon name="globe" size={15} /> {t('websiteLink')}
-                        </a>
-                      )}
-                      {business.instagram && (
-                        <a href={`https://instagram.com/${business.instagram}`} target="_blank" rel="noopener noreferrer" className="bd-social-link insta">
-                          Instagram
-                        </a>
-                      )}
-                      {business.facebook && (
-                        <a href={business.facebook} target="_blank" rel="noopener noreferrer" className="bd-social-link fb">
-                          Facebook
-                        </a>
-                      )}
-                      {business.tiktok && (
-                        <a href={`https://tiktok.com/@${business.tiktok}`} target="_blank" rel="noopener noreferrer" className="bd-social-link tiktok">
-                          TikTok
-                        </a>
-                      )}
-                    </div>
-                  </section>
-                )}
-              </div>
-
-              <div className="bd-info-sidebar">
-                {/* Contact card */}
-                <div className="bd-sidebar-card">
-                  <h3>{t('contacts')}</h3>
-                  {business.phone && (
-                    <div className="bd-contact-row">
-                      <span><Icon name="phone" size={16} /></span>
-                      <a href={`tel:${business.phone}`}>{business.phone}</a>
-                    </div>
-                  )}
-                  {business.email && (
-                    <div className="bd-contact-row">
-                      <span><Icon name="mail" size={16} /></span>
-                      <a href={`mailto:${business.email}`}>{business.email}</a>
-                    </div>
-                  )}
-                  {business.address && (
-                    <div className="bd-contact-row">
-                      <span><Icon name="pin" size={16} /></span>
-                      <span>{business.address}, {business.city?.name}</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Hours */}
-                {business.hours && (
-                  <div className="bd-sidebar-card">
-                    <h3>{t('hours')}</h3>
-                    <div className="bd-hours">
-                      {Object.entries(business.hours).map(([day, times]) => (
-                        <div key={day} className="bd-hours-row">
-                          <span className="bd-hours-day">{DAY_KEYS.includes(day) ? t(day) : day}</span>
-                          <span className="bd-hours-time">
-                            {times?.open && times?.close
-                              ? `${times.open} – ${times.close}`
-                              : <em className="bd-closed">{t('closed')}</em>
-                            }
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* REVIEWS TAB */}
-        {activeTab === 'recensioni' && (
-          <div className="bd-tab-content">
-            {/* Rating summary */}
-            <div className="bd-reviews-summary">
-              <div className="bd-avg-score">{(business.averageRating || 0).toFixed(1)}</div>
-              <div>
-                <StarRating rating={business.averageRating || 0} size="lg" />
-                <p className="bd-review-total">{business.reviewCount || 0} {t('reviewsCount')}</p>
-              </div>
-            </div>
-
-            {/* Write review */}
-            {isAuthenticated && !userHasReviewed && (
-              <div className="bd-write-review">
-                {!showReviewForm ? (
-                  <button className="bd-write-btn" onClick={() => setShowReviewForm(true)}>
-                    <Icon name="pen" size={15} /> {t('writeReview')}
+            {/* ── Reviews ── */}
+            <section className="bd-section" id="recensioni">
+              <div className="bd-section__head">
+                <h2>{t('tabReviews')} {reviewCount > 0 && <span className="bd-count">({reviewCount})</span>}</h2>
+                {isAuthenticated && !userHasReviewed && !showReviewForm && (
+                  <button className="bd-btn" onClick={() => setShowReviewForm(true)}>
+                    <Icon name="pen" size={14} /> {t('writeReview')}
                   </button>
-                ) : (
-                  <form className="bd-review-form" onSubmit={handleSubmitReview}>
-                    <h3>{t('yourReview')}</h3>
-                    <div className="bd-review-form-rating">
-                      <label>{t('rating')}</label>
-                      <StarPicker value={reviewRating} onChange={setReviewRating} />
-                    </div>
-                    <textarea
-                      className="bd-review-textarea"
-                      placeholder={t('reviewPlaceholder')}
-                      value={reviewComment}
-                      onChange={e => setReviewComment(e.target.value)}
-                      rows={4}
-                      required
-                    />
-                    {reviewError && <p className="bd-form-error">{reviewError}</p>}
-                    {reviewSuccess && <p className="bd-form-success">{reviewSuccess}</p>}
-                    <div className="bd-review-form-actions">
-                      <button type="button" className="bd-cancel-btn" onClick={() => setShowReviewForm(false)}>
-                        {t('cancel')}
-                      </button>
-                      <button type="submit" className="bd-submit-btn" disabled={submittingReview}>
-                        {submittingReview ? t('publishing') : t('publish')}
-                      </button>
-                    </div>
-                  </form>
                 )}
               </div>
-            )}
 
-            {!isAuthenticated && (
-              <div className="bd-login-prompt">
-                <p>
-                  <button className="bd-login-link" onClick={goToLogin}>{t('login')}</button>
-                  {' '}{t('loginToReview')}
+              {reviewCount > 0 && (
+                <div className="bd-reviews-summary">
+                  <span className="bd-avg-score">{(business.averageRating || 0).toFixed(1)}</span>
+                  <div>
+                    <StarRating rating={business.averageRating || 0} size="lg" />
+                    <p className="bd-review-total">{reviewCount} {t('reviewsCount')}</p>
+                  </div>
+                </div>
+              )}
+
+              {isAuthenticated && !userHasReviewed && showReviewForm && (
+                <form className="bd-review-form" onSubmit={handleSubmitReview}>
+                  <div className="bd-review-form-rating">
+                    <label>{t('rating')}</label>
+                    <StarPicker value={reviewRating} onChange={setReviewRating} />
+                  </div>
+                  <textarea
+                    className="bd-review-textarea"
+                    placeholder={t('reviewPlaceholder')}
+                    value={reviewComment}
+                    onChange={e => setReviewComment(e.target.value)}
+                    rows={4}
+                    required
+                  />
+                  {reviewError && <p className="bd-form-error">{reviewError}</p>}
+                  <div className="bd-review-form-actions">
+                    <button type="button" className="bd-cancel-btn" onClick={() => setShowReviewForm(false)}>
+                      {t('cancel')}
+                    </button>
+                    <button type="submit" className="bd-submit-btn" disabled={submittingReview}>
+                      {submittingReview ? t('publishing') : t('publish')}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {reviewSuccess && <p className="bd-form-success">{reviewSuccess}</p>}
+
+              {reviews.length === 0 ? (
+                <p className="bd-no-reviews">
+                  {t('noReviews')}
+                  {!isAuthenticated && (
+                    <>
+                      {' '}
+                      <button className="bd-login-link" onClick={goToLogin}>{t('login')}</button>
+                      {' '}{t('loginToReview')}
+                    </>
+                  )}
                 </p>
-              </div>
-            )}
+              ) : (
+                <>
+                  {!isAuthenticated && (
+                    <p className="bd-login-prompt">
+                      <button className="bd-login-link" onClick={goToLogin}>{t('login')}</button>
+                      {' '}{t('loginToReview')}
+                    </p>
+                  )}
+                  <div className="bd-reviews-list">
+                    {reviews.map(review => {
+                      const isMine = isAuthenticated && review.user?.id === user?.id;
+                      const isEditing = editingId === review.id;
 
-            {reviewSuccess && <p className="bd-form-success bd-success-top">{reviewSuccess}</p>}
-
-            {/* Reviews list */}
-            {reviews.length === 0 ? (
-              <div className="bd-no-reviews">
-                <p>{t('noReviews')}</p>
-              </div>
-            ) : (
-              <div className="bd-reviews-list">
-                {reviews.map(review => {
-                  const isMine = isAuthenticated && review.user?.id === user?.id;
-                  const isEditing = editingId === review.id;
-
-                  return (
-                    <div key={review.id} className={`bd-review-card ${isEditing ? 'is-editing' : ''}`}>
-                      <div className="bd-review-header">
-                        <div className="bd-reviewer-avatar">
-                          {review.user?.avatar
-                            ? <img src={review.user.avatar} alt="" />
-                            : <span>{(review.user?.firstName?.[0] || '?').toUpperCase()}</span>
-                          }
-                        </div>
-                        <div className="bd-reviewer-info">
-                          <strong>{review.user?.firstName} {review.user?.lastName}</strong>
-                          <span className="bd-review-date">
-                            {new Date(review.createdAt).toLocaleDateString('it-IT', {
-                              day: 'numeric', month: 'long', year: 'numeric'
-                            })}
-                            {review.updatedAt && review.updatedAt !== review.createdAt && (
-                              <> · {t('reviewEdited')}</>
+                      return (
+                        <article key={review.id} className={`bd-review-card ${isEditing ? 'is-editing' : ''}`}>
+                          <div className="bd-review-header">
+                            <div className="bd-reviewer-avatar">
+                              {review.user?.avatar
+                                ? <img src={review.user.avatar} alt="" />
+                                : <span>{(review.user?.firstName?.[0] || '?').toUpperCase()}</span>
+                              }
+                            </div>
+                            <div className="bd-reviewer-info">
+                              <strong>{review.user?.firstName} {review.user?.lastName}</strong>
+                              <span className="bd-review-date">
+                                {new Date(review.createdAt).toLocaleDateString('it-IT', {
+                                  day: 'numeric', month: 'long', year: 'numeric'
+                                })}
+                                {review.updatedAt && review.updatedAt !== review.createdAt && (
+                                  <> · {t('reviewEdited')}</>
+                                )}
+                              </span>
+                            </div>
+                            {!isEditing && (
+                              <div className="bd-review-stars">
+                                <StarRating rating={review.rating} size="sm" />
+                              </div>
                             )}
-                          </span>
-                        </div>
-                        {/* While editing, the stars become the picker below */}
-                        {!isEditing && (
-                          <div className="bd-review-stars">
-                            <StarRating rating={review.rating} size="sm" />
                           </div>
-                        )}
-                      </div>
 
-                      {isEditing ? (
-                        <form className="bd-review-edit" onSubmit={handleUpdateReview}>
-                          <div className="bd-review-form-rating">
-                            <label>{t('rating')}</label>
-                            <StarPicker value={editRating} onChange={setEditRating} />
-                          </div>
-                          <textarea
-                            className="bd-review-textarea"
-                            value={editComment}
-                            onChange={e => setEditComment(e.target.value)}
-                            rows={3}
-                            required
-                          />
-                          {editError && <p className="bd-form-error">{editError}</p>}
-                          <div className="bd-review-form-actions">
-                            <button type="button" className="bd-cancel-btn" onClick={cancelEdit}>
-                              {t('cancel')}
-                            </button>
-                            <button type="submit" className="bd-submit-btn" disabled={savingEdit}>
-                              {savingEdit ? t('saving') : t('save')}
-                            </button>
-                          </div>
-                        </form>
-                      ) : (
-                        <>
-                          <p className="bd-review-comment">{review.comment}</p>
-                          {isMine && (
-                            <div className="bd-review-actions">
-                              <button type="button" className="bd-review-action" onClick={() => startEdit(review)}>
-                                <Icon name="pen" size={14} /> {t('editReview')}
-                              </button>
-                              <button
-                                type="button"
-                                className="bd-review-action bd-review-action--danger"
-                                onClick={() => setReviewToDelete(review)}
-                              >
-                                <Icon name="trash" size={14} /> {t('deleteReview')}
-                              </button>
+                          {isEditing ? (
+                            <form className="bd-review-edit" onSubmit={handleUpdateReview}>
+                              <div className="bd-review-form-rating">
+                                <label>{t('rating')}</label>
+                                <StarPicker value={editRating} onChange={setEditRating} />
+                              </div>
+                              <textarea
+                                className="bd-review-textarea"
+                                value={editComment}
+                                onChange={e => setEditComment(e.target.value)}
+                                rows={3}
+                                required
+                              />
+                              {editError && <p className="bd-form-error">{editError}</p>}
+                              <div className="bd-review-form-actions">
+                                <button type="button" className="bd-cancel-btn" onClick={cancelEdit}>
+                                  {t('cancel')}
+                                </button>
+                                <button type="submit" className="bd-submit-btn" disabled={savingEdit}>
+                                  {savingEdit ? t('saving') : t('save')}
+                                </button>
+                              </div>
+                            </form>
+                          ) : (
+                            <>
+                              <p className="bd-review-comment">{review.comment}</p>
+                              {isMine && (
+                                <div className="bd-review-actions">
+                                  <button type="button" className="bd-review-action" onClick={() => startEdit(review)}>
+                                    <Icon name="pen" size={14} /> {t('editReview')}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="bd-review-action bd-review-action--danger"
+                                    onClick={() => setReviewToDelete(review)}
+                                  >
+                                    <Icon name="trash" size={14} /> {t('deleteReview')}
+                                  </button>
+                                </div>
+                              )}
+                            </>
+                          )}
+
+                          {review.response && (
+                            <div className="bd-owner-response">
+                              <strong>{t('ownerResponse')}</strong>
+                              <p>{review.response}</p>
                             </div>
                           )}
-                        </>
-                      )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </section>
+          </div>
 
-                      {review.response && (
-                        <div className="bd-owner-response">
-                          <strong>{t('ownerResponse')}</strong>
-                          <p>{review.response}</p>
-                        </div>
-                      )}
+          {/* ════════ SIDEBAR: practical information ════════ */}
+          <aside className="bd-aside">
+            <section className="bd-card">
+              <h3>{t('location')}</h3>
+              {hasCoords && (
+                <div className="bd-minimap">
+                  <MapContainer
+                    center={[business.latitude, business.longitude]}
+                    zoom={15}
+                    style={{ width: '100%', height: '100%' }}
+                    scrollWheelZoom={false}
+                  >
+                    <TileLayer
+                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    />
+                    <Marker position={[business.latitude, business.longitude]}>
+                      <Popup><strong>{business.name}</strong></Popup>
+                    </Marker>
+                  </MapContainer>
+                </div>
+              )}
+              <p className="bd-address">
+                {business.address}{business.city?.name ? `, ${business.city.name}` : ''}
+              </p>
+            </section>
+
+            {hasContacts && (
+              <section className="bd-card">
+                <h3>{t('contacts')}</h3>
+                <ul className="bd-contact-list">
+                  {business.phone && (
+                    <li><Icon name="phone" size={15} /><a href={`tel:${business.phone}`}>{business.phone}</a></li>
+                  )}
+                  {business.email && (
+                    <li><Icon name="mail" size={15} /><a href={`mailto:${business.email}`}>{business.email}</a></li>
+                  )}
+                  {business.website && (
+                    <li>
+                      <Icon name="globe" size={15} />
+                      <a href={business.website} target="_blank" rel="noopener noreferrer">{t('websiteLink')}</a>
+                    </li>
+                  )}
+                  {business.instagram && (
+                    <li>
+                      <Icon name="globe" size={15} />
+                      <a href={`https://instagram.com/${business.instagram}`} target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </li>
+                  )}
+                  {business.facebook && (
+                    <li>
+                      <Icon name="globe" size={15} />
+                      <a href={business.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+                    </li>
+                  )}
+                  {business.tiktok && (
+                    <li>
+                      <Icon name="globe" size={15} />
+                      <a href={`https://tiktok.com/@${business.tiktok}`} target="_blank" rel="noopener noreferrer">TikTok</a>
+                    </li>
+                  )}
+                </ul>
+              </section>
+            )}
+
+            {hasHours && (
+              <section className="bd-card">
+                <h3>{t('hours')}</h3>
+                <div className="bd-hours">
+                  {Object.entries(business.hours).map(([day, times]) => (
+                    <div key={day} className="bd-hours-row">
+                      <span className="bd-hours-day">{DAY_KEYS.includes(day) ? t(day) : day}</span>
+                      <span className="bd-hours-time">
+                        {times?.open && times?.close
+                          ? `${times.open} – ${times.close}`
+                          : <em className="bd-closed">{t('closed')}</em>
+                        }
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
+                  ))}
+                </div>
+              </section>
             )}
-          </div>
-        )}
-
-        {/* MAP TAB */}
-        {activeTab === 'mappa' && (
-          <div className="bd-tab-content">
-            <div className="bd-map-info">
-              <p><Icon name="pin" size={15} /> <strong>{business.address}</strong>, {business.city?.name}</p>
-            </div>
-            {hasCoords ? (
-              <div className="bd-map-container">
-                <MapContainer
-                  center={[business.latitude, business.longitude]}
-                  zoom={15}
-                  style={{ width: '100%', height: '450px', borderRadius: '12px' }}
-                  scrollWheelZoom={false}
-                >
-                  <TileLayer
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                  />
-                  <Marker position={[business.latitude, business.longitude]}>
-                    <Popup>
-                      <strong>{business.name}</strong><br />
-                      {business.address}<br />
-                      {business.city?.name}
-                    </Popup>
-                  </Marker>
-                </MapContainer>
-              </div>
-            ) : (
-              <div className="bd-no-map">
-                <p><Icon name="map" size={16} /> {t('noCoords')}</p>
-              </div>
-            )}
-          </div>
-        )}
+          </aside>
+        </div>
       </div>
 
       {/* Deleting a review is irreversible: always ask first */}
       <ConfirmDialog
         open={Boolean(reviewToDelete)}
+        tone="danger"
         icon="trash"
         title={t('deleteReviewTitle')}
         message={t('deleteReviewMessage')}

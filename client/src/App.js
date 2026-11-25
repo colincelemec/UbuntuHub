@@ -21,6 +21,7 @@ import BusinessDetail from './pages/BusinessDetail';
 import Admin from './pages/Admin';
 import AddService from './pages/AddService';
 import NotFound from './pages/NotFound';
+import LegalPage from './pages/LegalPage';
 
 // Context
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -30,7 +31,7 @@ import { ToastProvider } from './contexts/ToastContext';
 import useAuthStore from './stores/authStore';
 
 function App() {
-  const { checkAuth, isAuthenticated } = useAuthStore();
+  const { checkAuth } = useAuthStore();
 
   // Check the authentication state on start-up
   useEffect(() => {
@@ -102,12 +103,16 @@ function App() {
                 }
               />
 
+              {/* Legal pages: reachable from the footer on every page */}
+              <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+              <Route path="/termini" element={<LegalPage kind="terms" />} />
+
               {/* Any other address */}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
-          {/* The footer is only shown to visitors who are not signed in */}
-          {!isAuthenticated && <Footer />}
+          {/* Shown on every page, signed in or not: it holds the legal links */}
+          <Footer />
         </div>
       </Router>
     </ToastProvider>

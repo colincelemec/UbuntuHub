@@ -30,7 +30,6 @@
 .lang-trigger:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.4);
-  transform: translateY(-1px);
 }
 
 .lang-trigger__code { display: none; }

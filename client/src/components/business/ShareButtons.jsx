@@ -1,107 +1,107 @@
 // ============================================
-// ShareButtons — share a business listing
-// On mobile it uses the system share sheet (navigator.share);
-// otherwise it shows WhatsApp, email and "copy link".
+// ShareButtons — one "Share" button for a business listing
+// On phones it opens the system share sheet (navigator.share).
+// Elsewhere it opens a small menu: WhatsApp, email, copy link.
+// One button instead of four keeps the page header readable.
 // ============================================
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { getTranslation } from '../../locales/translations';
 import { useToast } from '../../contexts/ToastContext';
 import Icon from '../common/Icon';
 import './ShareButtons.css';
 
-const ShareButtons = ({ business }) => {
+const ShareButtons = ({ business, className = '' }) => {
   const { language } = useLanguage();
   const t = useCallback(
     (key) => getTranslation(`app.businessDetail.${key}`, language),
     [language]
   );
   const toast = useToast();
-  const [copied, setCopied] = useState(false);
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
 
   const url = typeof window !== 'undefined' ? window.location.href : '';
   const title = business?.name || 'UbuntuHub';
   const text = `${t('shareText')} ${title}`;
+  const canShareNatively = typeof navigator !== 'undefined' && !!navigator.share;
 
-  // Native sharing (mobile): one tap opens the system share sheet
-  const nativeShare = async () => {
-    try {
-      await navigator.share({ title, text, url });
-    } catch {
-      /* the user cancelled: nothing to do */
+  // Close the menu on an outside click or with Escape
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const onShareClick = async () => {
+    if (canShareNatively) {
+      try {
+        await navigator.share({ title, text, url });
+      } catch {
+        /* the user cancelled: nothing to do */
+      }
+      return;
     }
+    setOpen(o => !o);
   };
 
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
       toast.success(t('linkCopied'));
-      setTimeout(() => setCopied(false), 2000);
     } catch {
       // Browser without clipboard access: fall back to manual selection
       window.prompt(t('copyLink'), url);
     }
+    setOpen(false);
   };
 
-  const links = [
-    {
-      key: 'whatsapp',
-      label: t('shareWhatsapp'),
-      icon: 'chat',
-      className: 'sb-btn--whatsapp',
-      href: `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`,
-    },
-    {
-      key: 'email',
-      label: t('shareEmail'),
-      icon: 'mail',
-      className: 'sb-btn--email',
-      href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${text}\n${url}`)}`,
-    },
-  ];
-
-  const canShareNatively = typeof navigator !== 'undefined' && !!navigator.share;
-
   return (
-    <div className="sb">
-      <span className="sb__label"><Icon name="arrowR" size={14} /> {t('share')}</span>
+    <div className={`sb ${className}`} ref={rootRef}>
+      <button
+        type="button"
+        className="sb-trigger"
+        onClick={onShareClick}
+        aria-haspopup={canShareNatively ? undefined : 'menu'}
+        aria-expanded={canShareNatively ? undefined : open}
+      >
+        <Icon name="send" size={15} /> {t('share')}
+      </button>
 
-      <div className="sb__buttons">
-        {/* Mobile: system share sheet */}
-        {canShareNatively && (
-          <button type="button" className="sb-btn sb-btn--native" onClick={nativeShare}>
-            <Icon name="arrowR" size={15} /> {t('share')}
-          </button>
-        )}
-
-        {links.map(l => (
+      {open && (
+        <div className="sb-menu" role="menu">
           <a
-            key={l.key}
-            href={l.href}
+            role="menuitem"
+            className="sb-item"
+            href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`sb-btn ${l.className}`}
-            aria-label={l.label}
-            title={l.label}
+            onClick={() => setOpen(false)}
           >
-            <Icon name={l.icon} size={15} />
-            <span className="sb-btn__text">{l.key === 'whatsapp' ? 'WhatsApp' : 'Email'}</span>
+            <Icon name="chat" size={15} /> WhatsApp
           </a>
-        ))}
-
-        <button
-          type="button"
-          className={`sb-btn sb-btn--copy ${copied ? 'is-copied' : ''}`}
-          onClick={copyLink}
-          aria-label={t('copyLink')}
-          title={t('copyLink')}
-        >
-          <Icon name={copied ? 'check' : 'grid'} size={15} />
-          <span className="sb-btn__text">{copied ? t('linkCopied') : t('copyLink')}</span>
-        </button>
-      </div>
+          <a
+            role="menuitem"
+            className="sb-item"
+            href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${text}\n${url}`)}`}
+            onClick={() => setOpen(false)}
+          >
+            <Icon name="mail" size={15} /> Email
+          </a>
+          <button role="menuitem" type="button" className="sb-item" onClick={copyLink}>
+            <Icon name="grid" size={15} /> {t('copyLink')}
+          </button>
+        </div>
+      )}
     </div>
   );
 };

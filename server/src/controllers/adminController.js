@@ -96,12 +96,17 @@ exports.getStats = async (req, res) => {
  */
 exports.getAllBusinesses = async (req, res) => {
   try {
-    const { page = 1, limit = 20, status, cityId, categoryId, search } = req.query;
+    const { page = 1, limit = 20, status, cityId, categoryId, search, badge } = req.query;
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
     // Build the filters
     const where = {};
-    if (status) where.status = status;
+    if (['PENDING', 'VERIFIED', 'REJECTED', 'SUSPENDED'].includes(status)) where.status = status;
+    // badge=missing → published listings still waiting for the team's check
+    if (badge === 'missing') {
+      where.status = 'VERIFIED';
+      where.isVerified = false;
+    }
     if (cityId) where.cityId = cityId;
     if (categoryId) where.categoryId = categoryId;
     if (search) {

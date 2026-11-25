@@ -99,7 +99,6 @@
 
 .edit-button:hover {
   background-color: var(--color-primary-dark);
-  transform: translateY(-2px);
 }
 
 .success-message {
@@ -192,12 +191,11 @@
 }
 
 .save-button {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: var(--color-primary);
   color: var(--color-on-primary);
 }
 
 .save-button:hover:not(:disabled) {
-  transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(232, 163, 61, 0.3);
 }
 

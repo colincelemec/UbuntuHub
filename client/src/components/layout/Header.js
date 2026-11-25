@@ -22,8 +22,6 @@ const Header = () => {
 
   // Determine if we're on the landing page (public view)
   const isLandingPage = location.pathname === '/' || location.pathname === '/login' || location.pathname === '/register';
-  // Home page gets the transparent header laid over the photo
-  const isHome = location.pathname === '/';
 
   // The button opens the confirmation popup; signing out only happens on "Yes"
   const handleLogout = () => setLogoutDialogOpen(true);
@@ -38,15 +36,13 @@ const Header = () => {
     setMobileMenuOpen(!mobileMenuOpen);
   };
 
-  // `header-over-hero` = transparent header laid over the photo:
-  // home page only. Elsewhere (login, register…) the background is
-  // light and the text must stay dark.
   return (
-    <header className={`header ${isLandingPage ? 'header-landing' : 'header-app'} ${isHome ? 'header-over-hero' : ''}`}>
+    <header className={`header ${isLandingPage ? 'header-landing' : 'header-app'}`}>
       <div className="header-container">
         <div className="header-logo">
           <Link to={isAuthenticated ? "/dashboard" : "/"}>
-            <h1>
+            {/* Not an <h1>: each page already has its own main heading */}
+            <span className="brand">
               <img
                 src="/logo_UH.png"
                 alt=""
@@ -54,8 +50,10 @@ const Header = () => {
                 width="40"
                 height="40"
               />
-              UbuntuHub
-            </h1>
+              <span className="brand-name">
+                <span className="brand-name__a">Ubuntu</span><span className="brand-name__b">Hub</span>
+              </span>
+            </span>
           </Link>
         </div>
 
@@ -145,13 +143,29 @@ const Header = () => {
       {/* Sign-out confirmation popup */}
       <ConfirmDialog
         open={logoutDialogOpen}
+        icon="logout"
         title={t('app.nav.logoutTitle')}
         message={t('app.nav.logoutMessage')}
         yesLabel={t('app.nav.logoutYes')}
         cancelLabel={t('app.nav.logoutCancel')}
         onConfirm={confirmLogout}
         onCancel={() => setLogoutDialogOpen(false)}
-      />
+      >
+        {/* Which account is being signed out */}
+        {user && (
+          <div className="logout-account">
+            <span className="logout-account__avatar" aria-hidden="true">
+              {user.avatar
+                ? <img src={user.avatar} alt="" />
+                : (user.firstName?.[0] || user.email?.[0] || '?').toUpperCase()}
+            </span>
+            <span className="logout-account__text">
+              <strong>{[user.firstName, user.lastName].filter(Boolean).join(' ')}</strong>
+              {user.email && <small>{user.email}</small>}
+            </span>
+          </div>
+        )}
+      </ConfirmDialog>
     </header>
   );
 };

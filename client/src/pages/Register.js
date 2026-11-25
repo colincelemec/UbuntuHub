@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getTranslation } from '../locales/translations';
 import PasswordInput from '../components/common/PasswordInput';
+import SignupNotice from '../components/common/SignupNotice';
 import useAuthStore from '../stores/authStore';
 import '../styles/Auth.css';
 
@@ -198,6 +199,7 @@ const Register = () => {
           >
             {isLoading ? t('register.registering') : t('register.registerButton')}
           </button>
+          <SignupNotice />
         </form>
 
         <div className="auth-switch">

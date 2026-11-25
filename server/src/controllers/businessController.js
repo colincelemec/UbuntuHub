@@ -14,23 +14,25 @@ const { devDetails } = require('../utils/errorResponse');
  */
 exports.getAllBusinesses = async (req, res) => {
   try {
-    const {
-      page = 1,
-      limit = 12,
-      city,
-      category,
-      status = 'VERIFIED'
-    } = req.query;
+    const { city, category } = req.query;
 
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    // Pagination bounds: a public route must not let a visitor ask for
+    // the whole table in one request (or for a negative page).
+    const MAX_LIMIT = 100;
+    const pageNum = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limitNum = Math.min(Math.max(parseInt(req.query.limit, 10) || 12, 1), MAX_LIMIT);
+    const skip = (pageNum - 1) * limitNum;
 
     // Two distinct notions, not to be confused:
     //   • `status`     → is the listing published? (VERIFIED = yes)
     //   • `isVerified` → has the team checked the listing? (badge)
     // We therefore filter on publication alone: a listing that is visible
     // but not yet checked still shows, simply without a badge.
+    // The status is fixed on the server: this public route used to accept
+    // `?status=PENDING` or `?status=REJECTED` and so exposed listings that
+    // were hidden. Admins have their own routes for those.
     const where = {
-      status: status
+      status: 'VERIFIED'
     };
 
     if (city) {
@@ -46,7 +48,7 @@ exports.getAllBusinesses = async (req, res) => {
       prisma.business.findMany({
         where,
         skip,
-        take: parseInt(limit),
+        take: limitNum,
         include: {
           city: {
             select: { name: true, slug: true }
@@ -72,10 +74,10 @@ exports.getAllBusinesses = async (req, res) => {
       success: true,
       data: businesses,
       pagination: {
-        page: parseInt(page),
-        limit: parseInt(limit),
+        page: pageNum,
+        limit: limitNum,
         total,
-        totalPages: Math.ceil(total / parseInt(limit))
+        totalPages: Math.ceil(total / limitNum)
       }
     });
 
@@ -96,7 +98,14 @@ exports.getAllBusinesses = async (req, res) => {
  */
 exports.searchBusinesses = async (req, res) => {
   try {
-    const { q, city, category, lat, lng, radius = 10 } = req.query;
+    const { city, category, lat, lng, radius = 10 } = req.query;
+    const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+
+    // `mode=prefix` → autocomplete: only the names that START with the
+    // typed text, case-insensitive ("a" matches "Afro Shop" and
+    // "atelier"), across every category, in alphabetical order.
+    // Without it → free-text search in the name and the descriptions.
+    const prefixMode = req.query.mode === 'prefix';
 
     // As above: we search among the published listings, whether or
     // not they have been checked.
@@ -104,8 +113,9 @@ exports.searchBusinesses = async (req, res) => {
       status: 'VERIFIED'
     };
 
-    // Free-text search
-    if (q) {
+    if (q && prefixMode) {
+      where.name = { startsWith: q, mode: 'insensitive' };
+    } else if (q) {
       where.OR = [
         { name: { contains: q, mode: 'insensitive' } },
         { description: { contains: q, mode: 'insensitive' } },
@@ -127,7 +137,8 @@ exports.searchBusinesses = async (req, res) => {
         city: { select: { name: true, slug: true } },
         category: { select: { name: true, slug: true, icon: true } }
       },
-      take: 50
+      ...(prefixMode && { orderBy: { name: 'asc' } }),
+      take: prefixMode ? 100 : 50
     });
 
     // When lat/lng are supplied, filter by distance
@@ -294,7 +305,7 @@ exports.createBusiness = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Entreprise créée avec succès. En attente de vérification.',
+      message: 'Attività pubblicata. Il badge di verifica arriverà dopo il controllo.',
       data: business
     });
 
@@ -525,25 +536,29 @@ exports.getMyBusinesses = async (req, res) => {
 exports.verifyBusiness = async (req, res) => {
   try {
     const { id } = req.params;
+    // Body { isVerified: false } withdraws the badge; anything else grants it.
+    const grant = req.body?.isVerified !== false;
 
     const business = await prisma.business.update({
       where: { id },
-      data: {
-        status: 'VERIFIED',
-        isVerified: true,
-        verifiedAt: new Date()
-      },
+      data: grant
+        // Granting the badge also publishes the listing if it was not yet
+        ? { status: 'VERIFIED', isVerified: true, verifiedAt: new Date() }
+        // Withdrawing it leaves the listing published, just without the badge
+        : { isVerified: false, verifiedAt: null },
       include: { owner: { select: { email: true, firstName: true } } }
     });
 
-    // Notify the owner by email (non-blocking)
-    emailService
-      .sendBusinessStatusEmail(business.owner, business, 'VERIFIED')
-      .catch(err => console.error('Email approvazione non inviata:', err.message));
+    // Notify the owner by email when the badge is granted (non-blocking)
+    if (grant) {
+      emailService
+        .sendBusinessStatusEmail(business.owner, business, 'VERIFIED')
+        .catch(err => console.error('Email approvazione non inviata:', err.message));
+    }
 
     res.status(200).json({
       success: true,
-      message: 'Entreprise vérifiée',
+      message: grant ? 'Badge di verifica assegnato' : 'Badge di verifica rimosso',
       data: business
     });
 
@@ -604,9 +619,10 @@ exports.updateBusinessStatus = async (req, res) => {
 exports.getBusinessReviews = async (req, res) => {
   try {
     const { id } = req.params;
-    const { page = 1, limit = 10 } = req.query;
-
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    // Same bounds as the business list
+    const pageNum = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limitNum = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 50);
+    const skip = (pageNum - 1) * limitNum;
 
     const [reviews, total] = await Promise.all([
       prisma.review.findMany({
@@ -624,7 +640,7 @@ exports.getBusinessReviews = async (req, res) => {
           }
         },
         skip,
-        take: parseInt(limit),
+        take: limitNum,
         orderBy: { createdAt: 'desc' }
       }),
       prisma.review.count({
@@ -639,10 +655,10 @@ exports.getBusinessReviews = async (req, res) => {
       success: true,
       data: reviews,
       pagination: {
-        page: parseInt(page),
-        limit: parseInt(limit),
+        page: pageNum,
+        limit: limitNum,
         total,
-        totalPages: Math.ceil(total / parseInt(limit))
+        totalPages: Math.ceil(total / limitNum)
       }
     });
 

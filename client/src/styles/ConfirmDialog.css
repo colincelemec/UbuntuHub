@@ -1,5 +1,6 @@
 /* ============================================
    ConfirmDialog — popup di conferma
+   Light veil, compact card, left-aligned text, buttons on the right.
    ============================================ */
 
 .cdialog-overlay {
@@ -10,89 +11,127 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(4px);
-  animation: cdialog-fade 0.18s ease;
+  background: rgba(29, 19, 11, 0.32);
+  backdrop-filter: blur(2px);
+  animation: cdialog-fade 0.15s ease;
 }
 
 .cdialog {
+  position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 420px;
+  padding: 22px 22px 18px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 28px 24px 22px;
-  text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  animation: cdialog-pop 0.22s cubic-bezier(0.22, 1.2, 0.36, 1);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+  animation: cdialog-in 0.18s ease;
 }
 
-.cdialog__icon {
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 14px;
+.cdialog__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.cdialog__close:hover { background: var(--color-surface-alt); color: var(--color-text); }
+
+.cdialog__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-right: 24px; /* room for the close button */
+}
+
+.cdialog__icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.cdialog--danger .cdialog__icon {
+  background: var(--color-error-soft);
+  color: var(--color-error);
 }
 
 .cdialog__title {
+  margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: var(--color-text-bright, var(--color-text));
-  margin: 0 0 8px;
+  color: var(--color-text-bright);
 }
 
 .cdialog__message {
+  margin: 0;
   color: var(--color-muted);
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   line-height: 1.5;
-  margin: 0 0 22px;
 }
+
+.cdialog__extra { margin-top: 16px; }
 
 .cdialog__actions {
   display: flex;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
 }
 
 .cdialog__btn {
-  flex: 1;
-  padding: 11px 16px;
-  border-radius: 10px;
+  padding: 9px 18px;
+  border-radius: 8px;
   font: inherit;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .cdialog__btn--cancel {
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text);
-  border: 1.5px solid var(--color-border);
+  border: 1px solid var(--color-border);
 }
 
-.cdialog__btn--cancel:hover {
-  border-color: var(--color-muted);
-  background: var(--color-primary-soft);
-}
+.cdialog__btn--cancel:hover { border-color: var(--color-muted); }
 
+/* Neutral confirm: dark, calm — leaving is not a dangerous act */
 .cdialog__btn--yes {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  border: 1.5px solid var(--color-primary);
+  background: var(--color-text-bright);
+  color: #fff;
+  border: 1px solid var(--color-text-bright);
 }
 
-.cdialog__btn--yes:hover {
-  background: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
-  transform: translateY(-1px);
+.cdialog__btn--yes:hover { background: var(--color-text); }
+
+/* Danger confirm: red, for deletions */
+.cdialog--danger .cdialog__btn--yes {
+  background: var(--color-error);
+  border-color: var(--color-error);
 }
 
-.cdialog__btn:focus-visible {
+.cdialog--danger .cdialog__btn--yes:hover { filter: brightness(0.92); }
+
+.cdialog__btn:focus-visible,
+.cdialog__close:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -102,9 +141,15 @@
   to   { opacity: 1; }
 }
 
-@keyframes cdialog-pop {
-  from { opacity: 0; transform: scale(0.92) translateY(10px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes cdialog-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .cdialog-overlay { align-items: flex-end; padding: 12px; }
+  .cdialog__actions { flex-direction: column-reverse; }
+  .cdialog__btn { width: 100%; padding: 11px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
