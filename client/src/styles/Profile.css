@@ -14,8 +14,8 @@
 }
 
 .profile-header h1 {
-  font-size: 2.2rem;
-  color: var(--color-text);
+  font-size: 1.7rem;
+  color: var(--color-text-bright);
 }
 
 .profile-content {
@@ -29,7 +29,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 2rem;
-  box-shadow: var(--shadow);
 }
 
 /* ── Avatar ── */
@@ -157,7 +156,7 @@
 .form-group textarea:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.18);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 .form-group input:disabled,
@@ -187,7 +186,7 @@
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .save-button {
@@ -196,7 +195,7 @@
 }
 
 .save-button:hover:not(:disabled) {
-  box-shadow: 0 5px 15px rgba(232, 163, 61, 0.3);
+  background: var(--color-primary-dark);
 }
 
 .save-button:disabled {
@@ -205,12 +204,13 @@
 }
 
 .cancel-button {
-  background-color: #6c757d;
-  color: white;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 .cancel-button:hover:not(:disabled) {
-  background-color: #5a6268;
+  border-color: var(--color-muted);
 }
 
 /* ── Quick links ── */
@@ -219,12 +219,11 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 2rem;
-  box-shadow: var(--shadow);
   height: fit-content;
 }
 
 .profile-links h2 {
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   color: var(--color-text);
   margin-bottom: 1.5rem;
 }
@@ -302,3 +301,42 @@
     flex-direction: column;
   }
 }
+
+/* ── Delete the account ── */
+.profile-danger {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-danger h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--color-text-bright);
+}
+
+.profile-danger p {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.profile-danger__error { color: var(--color-error) !important; }
+
+.profile-danger__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-error);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-danger__btn:hover { border-color: var(--color-error); background: var(--color-error-soft); }

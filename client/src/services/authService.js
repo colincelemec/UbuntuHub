@@ -16,6 +16,17 @@ const normalizeAuthResponse = (response) => {
 
 const authService = {
   /**
+   * "Forgot password": ask for a one-time link by email.
+   * The server answers the same way whether or not the address exists.
+   */
+  forgotPassword: (email, lang) => api.post('/auth/forgot-password', { email, lang }),
+
+  /**
+   * Choose a new password with the token from the emailed link
+   */
+  resetPassword: (token, password) => api.post('/auth/reset-password', { token, password }),
+
+  /**
    * Register a new user
    * @param {Object} userData - User registration data
    * @returns {Promise} User data with token

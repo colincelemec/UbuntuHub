@@ -17,7 +17,12 @@ const Login = () => {
   const location = useLocation();
   // The origin page remembered by ProtectedRoute or by a sign-in
   // invitation: we return there once authenticated.
-  const redirectTo = location.state?.from || '/dashboard';
+  // Only internal paths are accepted ("/something", never "//host" or "/\host"):
+  // guards against open redirects, including the React Router backslash issue.
+  const rawFrom = location.state?.from;
+  const redirectTo = typeof rawFrom === 'string' && /^\/(?![/\\])/.test(rawFrom)
+    ? rawFrom
+    : '/dashboard';
   const { language } = useLanguage();
   const { login, googleLogin, isLoading, error, clearError } = useAuthStore();
   const t = (path) => getTranslation(path, language);
@@ -109,7 +114,7 @@ const Login = () => {
         <SignupNotice />
 
         <div className="auth-divider">
-          <span>oppure</span>
+          <span>{t('login.or')}</span>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
@@ -151,6 +156,9 @@ const Login = () => {
             {formErrors.password && (
               <span className="field-error">{formErrors.password}</span>
             )}
+            <div className="form-footer">
+              <Link to="/forgot-password" className="forgot-link">{t('login.forgotPassword')}</Link>
+            </div>
           </div>
 
           <button

@@ -19,8 +19,9 @@
 
 /* ──────── HERO ──────── */
 .ad-hero {
-  background: var(--color-primary);
-  color: var(--color-on-primary, #fff);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
   padding: 2.5rem 0 2rem;
   margin-bottom: 1.75rem;
 }
@@ -32,7 +33,9 @@
   font-family: var(--font-display, var(--font-base));
   font-size: 1.9rem;
 }
-.ad-hero p { margin: 0; opacity: .9; font-size: 1rem; }
+.ad-hero h1 { color: var(--color-text-bright); }
+.ad-hero h1 .ai-icon { color: var(--color-primary); }
+.ad-hero p { margin: 0; color: var(--color-muted); font-size: 1rem; }
 
 /* ──────── ALERT ──────── */
 .ad-alert {

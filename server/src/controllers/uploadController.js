@@ -48,7 +48,7 @@ exports.getUploadSignature = (req, res) => {
   if (!isConfigured) {
     return res.status(503).json({
       success: false,
-      message: 'Upload d\'images non configuré sur ce serveur.',
+      message: 'Il caricamento delle immagini non è configurato su questo server.',
       configured: false,
     });
   }

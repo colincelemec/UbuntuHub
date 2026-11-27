@@ -9,7 +9,7 @@ const errorHandler = (err, req, res, next) => {
   if (err.code === 'P2002') {
     return res.status(400).json({
       success: false,
-      message: 'Une ressource avec ces informations existe déjà',
+      message: 'Esiste già un elemento con questi dati',
       field: err.meta?.target
     });
   }
@@ -18,7 +18,7 @@ const errorHandler = (err, req, res, next) => {
   if (err.code === 'P2025') {
     return res.status(404).json({
       success: false,
-      message: 'Ressource non trouvée'
+      message: 'Risorsa non trovata'
     });
   }
 
@@ -26,14 +26,14 @@ const errorHandler = (err, req, res, next) => {
   if (err.name === 'JsonWebTokenError') {
     return res.status(401).json({
       success: false,
-      message: 'Token invalide'
+      message: 'Sessione non valida, accedi di nuovo'
     });
   }
 
   if (err.name === 'TokenExpiredError') {
     return res.status(401).json({
       success: false,
-      message: 'Token expiré'
+      message: 'Sessione scaduta, accedi di nuovo'
     });
   }
 
@@ -41,7 +41,7 @@ const errorHandler = (err, req, res, next) => {
   if (err.name === 'ValidationError') {
     return res.status(400).json({
       success: false,
-      message: 'Erreur de validation',
+      message: 'Dati non validi',
       errors: err.errors
     });
   }

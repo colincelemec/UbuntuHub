@@ -5,6 +5,7 @@
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 const { OAuth2Client } = require('google-auth-library');
 const emailService = require('../services/emailService');
 const { devDetails } = require('../utils/errorResponse');
@@ -40,7 +41,7 @@ exports.register = async (req, res) => {
     if (existingUser) {
       return res.status(400).json({
         success: false,
-        message: 'Un utilisateur avec cet email existe déjà',
+        message: 'Esiste già un account con questa email',
       });
     }
 
@@ -79,7 +80,7 @@ exports.register = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Inscription réussie',
+      message: 'Registrazione completata',
       data: {
         user,
         token,
@@ -89,7 +90,7 @@ exports.register = async (req, res) => {
     console.error('Erreur lors de l\'inscription:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de l\'inscription',
+      message: 'Errore durante la registrazione',
       ...devDetails(error),
     });
   }
@@ -111,7 +112,7 @@ exports.login = async (req, res) => {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: 'Email ou mot de passe incorrect',
+        message: 'Email o password non corretti',
       });
     }
 
@@ -121,7 +122,7 @@ exports.login = async (req, res) => {
     if (!isPasswordValid) {
       return res.status(401).json({
         success: false,
-        message: 'Email ou mot de passe incorrect',
+        message: 'Email o password non corretti',
       });
     }
 
@@ -133,7 +134,7 @@ exports.login = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Connexion réussie',
+      message: 'Accesso effettuato',
       data: {
         user: userWithoutPassword,
         token,
@@ -143,7 +144,7 @@ exports.login = async (req, res) => {
     console.error('Erreur lors de la connexion:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la connexion',
+      message: 'Errore durante l\'accesso',
       ...devDetails(error),
     });
   }
@@ -160,13 +161,13 @@ exports.logout = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Déconnexion réussie',
+      message: 'Disconnessione effettuata',
     });
   } catch (error) {
     console.error('Erreur lors de la déconnexion:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la déconnexion',
+      message: 'Errore durante la disconnessione',
       ...devDetails(error),
     });
   }
@@ -197,7 +198,7 @@ exports.getMe = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'Utente non trovato',
       });
     }
 
@@ -209,7 +210,7 @@ exports.getMe = async (req, res) => {
     console.error('Erreur lors de la récupération du profil:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération du profil',
+      message: 'Errore durante il caricamento del profilo',
       ...devDetails(error),
     });
   }
@@ -231,7 +232,7 @@ exports.updatePassword = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'Utente non trovato',
       });
     }
 
@@ -241,7 +242,7 @@ exports.updatePassword = async (req, res) => {
     if (!isPasswordValid) {
       return res.status(401).json({
         success: false,
-        message: 'Mot de passe actuel incorrect',
+        message: 'La password attuale non è corretta',
       });
     }
 
@@ -256,13 +257,13 @@ exports.updatePassword = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Mot de passe mis à jour avec succès',
+      message: 'Password aggiornata',
     });
   } catch (error) {
     console.error('Erreur lors de la mise à jour du mot de passe:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la mise à jour du mot de passe',
+      message: 'Errore durante l\'aggiornamento della password',
       ...devDetails(error),
     });
   }
@@ -365,6 +366,97 @@ exports.googleAuth = async (req, res) => {
       success: false,
       message: "Errore durante l'accesso con Google",
       ...devDetails(error),
+    });
+  }
+};
+
+
+// ============================================
+// FORGOT PASSWORD
+// A random token is emailed; only its SHA-256 hash is stored.
+// The link is valid for one hour and can be used once.
+// ============================================
+
+const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
+const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
+
+// Same answer whether or not the address exists: the form must not
+// reveal who has an account on UbuntuHub.
+const FORGOT_OK_MESSAGE =
+  'Se l\'indirizzo è registrato, riceverai a breve un\'email con il link per scegliere una nuova password.';
+
+/**
+ * POST /api/auth/forgot-password
+ */
+exports.forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+    const user = await prisma.user.findUnique({ where: { email } });
+
+    if (user) {
+      // Any previous unused link stops working
+      await prisma.passwordResetToken.deleteMany({ where: { userId: user.id } });
+
+      const token = crypto.randomBytes(32).toString('hex');
+      await prisma.passwordResetToken.create({
+        data: {
+          userId: user.id,
+          tokenHash: hashToken(token),
+          expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS)
+        }
+      });
+
+      // Non-blocking: the answer must not depend on the mail server
+      emailService
+        .sendPasswordResetEmail(user, token, pickLang(req.body.lang))
+        .catch(err => console.error('Email reimpostazione password non inviata:', err.message));
+    }
+
+    res.status(200).json({ success: true, message: FORGOT_OK_MESSAGE });
+  } catch (error) {
+    console.error('Erreur forgotPassword:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Errore durante la richiesta. Riprova più tardi.',
+      ...devDetails(error)
+    });
+  }
+};
+
+/**
+ * POST /api/auth/reset-password
+ */
+exports.resetPassword = async (req, res) => {
+  try {
+    const { token, password } = req.body;
+    const record = await prisma.passwordResetToken.findUnique({
+      where: { tokenHash: hashToken(token) }
+    });
+
+    if (!record || record.usedAt || record.expiresAt < new Date()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Link non valido o scaduto. Richiedine uno nuovo.'
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+    await prisma.$transaction([
+      prisma.user.update({ where: { id: record.userId }, data: { passwordHash } }),
+      // Single use: every link of this user is invalidated
+      prisma.passwordResetToken.deleteMany({ where: { userId: record.userId } })
+    ]);
+
+    res.status(200).json({
+      success: true,
+      message: 'Password aggiornata. Ora puoi accedere con la nuova password.'
+    });
+  } catch (error) {
+    console.error('Erreur resetPassword:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Errore durante l\'aggiornamento della password',
+      ...devDetails(error)
     });
   }
 };

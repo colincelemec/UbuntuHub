@@ -23,7 +23,7 @@ const limiter = rateLimit({
   skip: () => isDev, // never block in development
   message: {
     success: false,
-    message: 'Trop de requêtes. Veuillez réessayer plus tard.'
+    message: 'Troppe richieste. Riprova più tardi.'
   },
   standardHeaders: true, // Report rate-limit state in the `RateLimit-*` headers
   legacyHeaders: false, // Disable the legacy `X-RateLimit-*` headers
@@ -37,7 +37,19 @@ const authLimiter = rateLimit({
   skip: () => isDev, // never block in development
   message: {
     success: false,
-    message: 'Trop de tentatives de connexion. Veuillez réessayer dans 15 minutes.'
+    message: 'Troppi tentativi di accesso. Riprova tra 15 minuti.'
+  }
+});
+
+// "Forgot password": a few requests per hour, counted even when they
+// succeed — otherwise the form could be used to flood a mailbox.
+const passwordResetLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  max: 5,
+  skip: () => isDev,
+  message: {
+    success: false,
+    message: 'Troppe richieste di reimpostazione. Riprova tra un\'ora.'
   }
 });
 
@@ -47,12 +59,13 @@ const createLimiter = rateLimit({
   max: 10, // at most 10 creations per hour
   message: {
     success: false,
-    message: 'Trop de créations. Veuillez réessayer plus tard.'
+    message: 'Troppe pubblicazioni ravvicinate. Riprova più tardi.'
   }
 });
 
 module.exports = {
   limiter,
   authLimiter,
+  passwordResetLimiter,
   createLimiter
 };

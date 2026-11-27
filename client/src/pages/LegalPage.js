@@ -122,8 +122,8 @@ const Privacy = () => (
     <p>
       Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il
       trattamento, riceverli in un formato leggibile (portabilità) od opporti al trattamento basato
-      sul legittimo interesse. Molti dati puoi modificarli direttamente dal tuo profilo; per tutto il
-      resto, compresa la cancellazione dell'account, scrivi a <Email />. Rispondiamo entro un mese.
+      sul legittimo interesse. Puoi modificare i tuoi dati ed eliminare l'account direttamente dal tuo
+      profilo («Elimina account»); per tutto il resto scrivi a <Email />. Rispondiamo entro un mese.
     </p>
     <p>
       Hai anche il diritto di presentare un reclamo al Garante per la protezione dei dati personali

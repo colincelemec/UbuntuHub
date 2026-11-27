@@ -1,0 +1,274 @@
+{
+  "warsa-milano": {
+    "lat": 45.4736744,
+    "lng": 9.2094748,
+    "query": "Via Melzo 16, Milano, Italia",
+    "displayName": "Warsa, 16, Via Melzo, Buenos Aires - Venezia, Municipio 3, Milano, Rodano, Milano, Lombardia, 20219, Italia"
+  },
+  "ristorante-awash-milano": {
+    "lat": 45.4768121,
+    "lng": 9.2049593,
+    "query": "Via Palazzi 10, Milano, Italia",
+    "displayName": "Via Lazzaro Palazzi, Buenos Aires - Venezia, Municipio 3, Milano, Rodano, Milano, Lombardia, 20219, Italia"
+  },
+  "mosobna-milano": {
+    "lat": 45.4768589,
+    "lng": 9.2056478,
+    "query": "Via Alessandro Tadino 9B, Milano, Italia",
+    "displayName": "Via Alessandro Tadino, Buenos Aires - Venezia, Municipio 3, Milano, Rodano, Milano, Lombardia, 20219, Italia"
+  },
+  "injera-milano": {
+    "lat": 45.4772438,
+    "lng": 9.2020838,
+    "query": "Via Panfilo Castaldi 19, Milano, Italia",
+    "displayName": "19, Via Panfilo Castaldi, Buenos Aires - Venezia, Municipio 3, Milano, Rodano, Milano, Lombardia, 20124, Italia"
+  },
+  "savana-milano": {
+    "lat": 45.4793518,
+    "lng": 9.173502,
+    "query": "Via Luigi Canonica, Milano, Italia",
+    "displayName": "Via Luigi Canonica, Borgo Ortolani, Sarpi, Municipio 1, Milano, Rodano, Milano, Lombardia, 20154, Italia"
+  },
+  "balafon-milano": {
+    "lat": 45.4831394,
+    "lng": 9.2301618,
+    "query": "Via Teodosio 6, Milano, Italia",
+    "displayName": "Ceccaroni Parrucchieri, 6, Via Teodosio, Vallazze, Città Studi, Municipio 3, Milano, Rodano, Milano, Lombardia, 20131, Italia"
+  },
+  "dibi-221-milano": {
+    "lat": 45.5033338,
+    "lng": 9.2449151,
+    "query": "Via Palmanova 143, Milano, Italia",
+    "displayName": "143, Via Palmanova, Corte Regina, Padova, Municipio 2, Milano, Rodano, Milano, Lombardia, 20132, Italia"
+  },
+  "culture-connect-milano": {
+    "lat": 45.5289694,
+    "lng": 9.2298599,
+    "query": "Via Felice Cavallotti 96, Sesto San Giovanni, Italia",
+    "displayName": "Via Felice Cavallotti, Isola del Bosco, Sesto San Giovanni, Zona Omogenea Milano Nord, Milano, Lombardia, 20099, Italia"
+  },
+  "sahara-roma": {
+    "lat": 41.9085708,
+    "lng": 12.5200825,
+    "query": "Viale Ippocrate 43, Roma, Italia",
+    "displayName": "Euronics, 43, Viale Ippocrate, Nomentano, Municipio Roma II, Roma, Roma Capitale, Lazio, 00161, Italia"
+  },
+  "africa-roma": {
+    "lat": 41.9054131,
+    "lng": 12.5018468,
+    "query": "Via Gaeta 26, Roma, Italia",
+    "displayName": "26, Via Gaeta, Castro Pretorio, Municipio Roma I, Roma, Roma Capitale, Lazio, 00185, Italia"
+  },
+  "ristorante-eritrea-roma": {
+    "lat": 41.8701798,
+    "lng": 12.4795611,
+    "query": "Piazza del Gazometro 1, Roma, Italia",
+    "displayName": "Piazza del Gazometro, Garbatella, Municipio Roma VIII, Roma, Roma Capitale, Lazio, 00154, Italia"
+  },
+  "corno-d-africa-roma": {
+    "lat": 41.8683425,
+    "lng": 12.450402,
+    "query": "Via Folco Portinari 7, Roma, Italia",
+    "displayName": "Corno d'Africa, 7, Via Folco Portinari, Municipio Roma XII, Roma, Roma Capitale, Lazio, 00151, Italia"
+  },
+  "enqutatash-roma": {
+    "lat": 41.8946397,
+    "lng": 12.5462514,
+    "query": "Viale della Stazione Prenestina 55, Roma, Italia",
+    "displayName": "Enqutatash, 55, Viale della Stazione Prenestina, Municipio Roma V, Roma, Roma Capitale, Lazio, 00177, Italia"
+  },
+  "da-asmara-roma": {
+    "lat": 41.9071229,
+    "lng": 12.501002,
+    "query": "Via Cernaia 36, Roma, Italia",
+    "displayName": "Asmara, 36, Via Cernaia, Castro Pretorio, Municipio Roma I, Roma, Roma Capitale, Lazio, 00185, Italia"
+  },
+  "mar-rosso-afro-restaurant-cafe-torino": {
+    "lat": 45.0578446,
+    "lng": 7.6827012,
+    "query": "Via Silvio Pellico 13/E, Torino, Italia",
+    "displayName": "13e, Via Silvio Pellico, San Salvario, Circoscrizione 8, Torino, Piemonte, 10125, Italia"
+  },
+  "jigeenyi-torino": {
+    "lat": 45.0812652,
+    "lng": 7.6834097,
+    "query": "Borgo Dora, Torino, Italia",
+    "displayName": "Borgo Dora, Aurora, Circoscrizione 7, Torino, Piemonte, 10152, Italia"
+  },
+  "ristorante-africano-adal-bologna": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Bologna»)"
+  },
+  "corno-d-africa-firenze-firenze": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Firenze»)"
+  },
+  "habesha-firenze": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Zona Santa Maria Novella»)"
+  },
+  "lalibela-firenze": {
+    "lat": 43.7781768,
+    "lng": 11.2508076,
+    "query": "Via Faenza 87, Firenze, Italia",
+    "displayName": "87, Via Faenza, Quartiere 1, Firenze, Toscana, 50100, Italia"
+  },
+  "loty-napoli": {
+    "lat": 40.8536362,
+    "lng": 14.2704645,
+    "query": "Via Bologna 45, Napoli, Italia",
+    "displayName": "Via Bologna, Rione Vasto, Vicaria, Municipalità 4, Napoli, Campania, 80142, Italia"
+  },
+  "ciwara-palermo": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Quartiere Vucciria»)"
+  },
+  "moltivolti-palermo": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Quartiere Ballarò»)"
+  },
+  "hama-palermo": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Palermo»)"
+  },
+  "eritrea-huwnet-genova": {
+    "lat": null,
+    "reason": "indirizzo non trovato («Via Macelli di Soziglia 32R, Genova, Italia»)"
+  },
+  "maddalena-36-takeaway-genova": {
+    "lat": 44.4104683,
+    "lng": 8.9319883,
+    "query": "Via della Maddalena 36R, Genova, Italia",
+    "displayName": "Via della Maddalena, Sottoripa, Maddalena, Centro Est, Genova, Liguria, 16100, Italia"
+  },
+  "zigni-verona": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Verona»)"
+  },
+  "massawa-padova": {
+    "lat": 45.3904808,
+    "lng": 11.8711303,
+    "query": "Via Andrea Costa 12, Padova, Italia",
+    "displayName": "Via Andrea Costa, Sacra Famiglia, Padova, Veneto, 35100, Italia"
+  },
+  "dahlak-bergamo": {
+    "lat": 45.6956197,
+    "lng": 9.6849442,
+    "query": "Via Borgo Palazzo 82/I, Bergamo, Italia",
+    "displayName": "82i, Via Borgo Palazzo, San Tomaso de' Calvi, Borgo Palazzo, Bergamo, Lombardia, 24125, Italia"
+  },
+  "afr-eat-bergamo": {
+    "lat": 45.6855845,
+    "lng": 9.6743107,
+    "query": "Via S. Giovanni Bosco 25/A, Bergamo, Italia",
+    "displayName": "25a, Via San Giovanni Bosco, Malpensata, Bergamo, Lombardia, 24126, Italia"
+  },
+  "africa-experience-venezia": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Dorsoduro, zona Accademia»)"
+  },
+  "orient-experience-4-catania": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Catania»)"
+  },
+  "hakuna-matata-bari": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Bari»)"
+  },
+  "africa-2-parma": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Centro storico»)"
+  },
+  "mosob-ristorante-etiope-parma": {
+    "lat": 44.7967114,
+    "lng": 10.3049342,
+    "query": "Via Volturno 55A, Parma, Italia",
+    "displayName": "55a, Via Volturno, Molinetto, Valera, Parma, Emilia-Romagna, 43125, Italia"
+  },
+  "cucina-di-mariam-cagliari": {
+    "lat": 39.2159119,
+    "lng": 9.1195724,
+    "query": "Via Oristano 25, Cagliari, Italia",
+    "displayName": "25, Via Oristano, Biddanoa/Villanova, Casteddu/Cagliari, Sardigna/Sardegna, 09125, Italia"
+  },
+  "kilimangiaro-cagliari": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Cagliari»)"
+  },
+  "rella-s-eden-milano": {
+    "lat": 45.4785114,
+    "lng": 9.2065942,
+    "query": "Via San Gregorio 18, Milano, Italia",
+    "displayName": "Via San Gregorio, Buenos Aires - Venezia, Municipio 3, Milano, Rodano, Milano, Lombardia, 20124, Italia"
+  },
+  "glamour-style-torino": {
+    "lat": 45.0738914,
+    "lng": 7.7195552,
+    "query": "Corso Belgio 110, Torino, Italia",
+    "displayName": "110, Corso Belgio, Vanchiglietta, Circoscrizione 7, Sassi, Torino, Piemonte, 10153, Italia"
+  },
+  "fade-company-roma": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Zona Torpignattara»)"
+  },
+  "afro-image-barber-hair-saloon-bologna": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Bologna»)"
+  },
+  "treccine-afro-bologna-extension-bologna": {
+    "lat": 44.5060851,
+    "lng": 11.3693152,
+    "query": "Via Piana 2, Bologna, Italia",
+    "displayName": "2, Via Piana, San Donato, San Donato-San Vitale, San Nicolò di Villola, Bologna, Emilia-Romagna, 40127, Italia"
+  },
+  "salone-ricci-crespi-padova": {
+    "lat": 45.4213711,
+    "lng": 11.8957475,
+    "query": "Via Riccardo Wagner 5, Padova, Italia",
+    "displayName": "Via Riccardo Wagner, Arcella, Padova, Veneto, 35100, Italia"
+  },
+  "parrucchiera-africana-napoli": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Napoli e Campania (servizio a domicilio)»)"
+  },
+  "emporio-officinale-ex-afro-world-bologna": {
+    "lat": null,
+    "reason": "indirizzo non trovato («Via O. Serra 22, Bologna, Italia»)"
+  },
+  "sylvestina-holding-napoli": {
+    "lat": 40.8550856,
+    "lng": 14.2681298,
+    "query": "Via Venezia 31, Napoli, Italia",
+    "displayName": "Via Venezia, Porta Capuana, Vicaria, Municipalità 4, Napoli, Campania, 80139, Italia"
+  },
+  "alimentari-africani-di-piazza-vittorio-roma": {
+    "lat": 41.8992882,
+    "lng": 12.5024274,
+    "query": "Via Giovanni Giolitti 179-181, Roma, Italia",
+    "displayName": "Via Giovanni Giolitti, Esquilino, Municipio Roma I, Roma, Roma Capitale, Lazio, 00185, Italia"
+  },
+  "kechic-milano": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Milano»)"
+  },
+  "likeuafrica-milano": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Milano»)"
+  },
+  "coloriage-roma": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Roma»)"
+  },
+  "mafric-milano": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Milano»)"
+  },
+  "divina-blk-milano": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Milano»)"
+  },
+  "afrodreams-roma": {
+    "lat": null,
+    "reason": "indirizzo non preciso («Roma»)"
+  }
+}

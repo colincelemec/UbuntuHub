@@ -4,16 +4,19 @@
 // food guides, press articles, the businesses' own websites.
 //
 // IMPORTANT NOTES:
-// - Coordinates are APPROXIMATE (city centre + offset):
-//   they should be refined by geocoding the addresses.
-// - The data (addresses, opening hours) must be verified before
-//   final publication: businesses change over time.
+// - Coordinates come from geocoded.json, produced by
+//   `node prisma/seeds/geocode-census.js` (OpenStreetMap / Nominatim).
+//   A listing without a precise, geocoded address is NOT inserted:
+//   a marker in the wrong place would mislead visitors. The script
+//   prints those listings so their address can be completed.
+// - The data must still be checked by a person: every listing is
+//   published without the "Verificata" badge.
 //
 // Run with:  node prisma/seeds/businesses-reali.js
 // ============================================
 
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const fs = require('fs');
+const path = require('path');
 
 // ── Cities (Italian slugs, matching the frontend filters) ──
 const CITIES = [
@@ -283,10 +286,33 @@ const BUSINESSES = [
     description: 'Negozio di riferimento dal 2003 per prodotti per capelli, treccine, extension, accessori e cosmetici afro.' },
 ];
 
-// ── Deterministic offset, so map markers do not overlap ──
-const offset = (i) => ((i % 7) - 3) * 0.004;
+// Same slug for the seed and the geocoding cache
+const slugFor = (b) => b.name
+  .toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '') + '-' + b.city;
+
+const GEOCODED_FILE = path.join(__dirname, 'geocoded.json');
 
 async function main() {
+  const { PrismaClient } = require('@prisma/client');
+  const prisma = new PrismaClient();
+  try {
+    await run(prisma);
+  } finally {
+    await prisma.$disconnect();
+  }
+}
+
+async function run(prisma) {
+  const geocoded = fs.existsSync(GEOCODED_FILE)
+    ? JSON.parse(fs.readFileSync(GEOCODED_FILE, 'utf8'))
+    : {};
+  if (!Object.keys(geocoded).length) {
+    throw new Error('geocoded.json mancante: esegui prima `node prisma/seeds/geocode-census.js`.');
+  }
+
   console.log('🌍 Censimento attività della diaspora africana in Italia\n');
 
   // 1. Cities (Italian slugs)
@@ -326,14 +352,16 @@ async function main() {
   // 4. Businesses
   console.log('🏢 Attività...');
   let created = 0;
+  const skipped = [];
   for (let i = 0; i < BUSINESSES.length; i++) {
     const b = BUSINESSES[i];
     const city = cityMap[b.city];
-    const slug = b.name
-      .toLowerCase()
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') + '-' + b.city;
+    const slug = slugFor(b);
+    const geo = geocoded[slug];
+    if (!geo || typeof geo.lat !== 'number') {
+      skipped.push(`${b.name} (${b.city}) — ${geo?.reason || 'non geocodificata'}`);
+      continue;
+    }
 
     await prisma.business.upsert({
       where: { slug },
@@ -347,9 +375,9 @@ async function main() {
         address: b.address,
         cityId: city.id,
         categoryId: catMap[b.category].id,
-        // approximate coordinates (city centre + offset) — to be geocoded
-        latitude: city.latitude + offset(i),
-        longitude: city.longitude + offset(i + 3),
+        // precise coordinates from the geocoded address
+        latitude: geo.lat,
+        longitude: geo.lng,
         // `status` drives publication: listings are visible straight away.
         // `isVerified` is a badge instead, earned only after a human check:
         // the census grants it to nobody.
@@ -361,6 +389,11 @@ async function main() {
   }
 
   console.log(`✅ ${created} attività censite e classificate\n`);
+  if (skipped.length) {
+    console.log(`⚠️  ${skipped.length} attività NON inserite (indirizzo mancante o non trovato):`);
+    skipped.forEach(s => console.log('   • ' + s));
+    console.log('   → completa l\'indirizzo in businesses-reali.js, poi rilancia geocode-census.js e questo script.\n');
+  }
 
   // Summary by category
   const summary = {};
@@ -369,6 +402,9 @@ async function main() {
   for (const [cat, n] of Object.entries(summary)) console.log(`   ${cat}: ${n}`);
 }
 
-main()
-  .catch((e) => { console.error('❌', e); process.exit(1); })
-  .finally(() => prisma.$disconnect());
+module.exports = { CITIES, BUSINESSES, slugFor };
+
+// Only runs when executed directly (geocode-census.js imports the data)
+if (require.main === module) {
+  main().catch((e) => { console.error('❌', e); process.exit(1); });
+}

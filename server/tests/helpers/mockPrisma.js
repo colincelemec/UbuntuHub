@@ -27,6 +27,7 @@ const mockPrisma = {
   city: modelMethods(),
   category: modelMethods(),
   favorite: modelMethods(),
+  passwordResetToken: modelMethods(),
   $transaction: jest.fn((ops) => Promise.all(ops)),
   $disconnect: jest.fn(),
 };

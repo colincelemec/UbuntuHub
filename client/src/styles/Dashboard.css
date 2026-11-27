@@ -10,7 +10,7 @@
   --dh-card: var(--color-surface);
   --dh-accent: var(--color-primary);
   --dh-accent-soft: var(--color-primary-soft);
-  --dh-radius: 14px;
+  --dh-radius: var(--radius);
   background: var(--dh-bg);
   color: var(--dh-text);
   min-height: 100vh;
@@ -25,7 +25,7 @@
 
 /* ── Hero ── */
 .dh-hero {
-  background: var(--dh-card);
+  background: var(--color-surface-alt);
   border-bottom: 1px solid var(--dh-border);
   padding: 48px 0 40px;
 }
@@ -48,7 +48,7 @@
 /* ── Bottoni ── */
 .dh-btn {
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 11px 20px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -224,7 +224,8 @@
   transition: all .15s ease;
 }
 .dh-bizcard:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .5);
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-sm);
 }
 .dh-bizcard__media {
   height: 130px;

@@ -57,7 +57,7 @@ app.use(cors({
     if (/^https:\/\/[\w-]+\.vercel\.app$/.test(clean) && process.env.ALLOW_VERCEL_PREVIEWS === 'true') {
       return callback(null, true);
     }
-    return callback(new Error(`Origine non autorisée par le CORS : ${origin}`));
+    return callback(new Error(`Origine non autorizzata dal CORS: ${origin}`));
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
@@ -117,7 +117,7 @@ app.use('/api/uploads', uploadRoutes);
 app.use('*', (req, res) => {
   res.status(404).json({
     success: false,
-    message: 'Route non trouvée',
+    message: 'Percorso non trovato',
     path: req.originalUrl
   });
 });

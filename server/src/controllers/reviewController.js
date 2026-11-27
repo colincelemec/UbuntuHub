@@ -23,7 +23,7 @@ exports.createReview = async (req, res) => {
     if (!business) {
       return res.status(404).json({
         success: false,
-        message: 'Entreprise non trouvée',
+        message: 'Attività non trovata',
       });
     }
 
@@ -40,7 +40,7 @@ exports.createReview = async (req, res) => {
     if (existingReview) {
       return res.status(400).json({
         success: false,
-        message: 'Vous avez déjà laissé un avis pour cette entreprise',
+        message: 'Hai già lasciato una recensione per questa attività',
       });
     }
 
@@ -84,14 +84,14 @@ exports.createReview = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Avis créé avec succès',
+      message: 'Recensione pubblicata',
       data: { review },
     });
   } catch (error) {
     console.error('Erreur lors de la création de l\'avis:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la création de l\'avis',
+      message: 'Errore durante la pubblicazione della recensione',
       ...devDetails(error),
     });
   }
@@ -151,7 +151,7 @@ exports.getReviewsByBusiness = async (req, res) => {
     console.error('Erreur lors de la récupération des avis:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des avis',
+      message: 'Errore durante il caricamento delle recensioni',
       ...devDetails(error),
     });
   }
@@ -175,7 +175,7 @@ exports.updateReview = async (req, res) => {
     if (!review) {
       return res.status(404).json({
         success: false,
-        message: 'Avis non trouvé',
+        message: 'Recensione non trovata',
       });
     }
 
@@ -183,7 +183,7 @@ exports.updateReview = async (req, res) => {
     if (review.userId !== userId) {
       return res.status(403).json({
         success: false,
-        message: 'Vous ne pouvez modifier que vos propres avis',
+        message: 'Puoi modificare solo le tue recensioni',
       });
     }
 
@@ -228,14 +228,14 @@ exports.updateReview = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Avis mis à jour avec succès',
+      message: 'Recensione aggiornata',
       data: { review: updatedReview },
     });
   } catch (error) {
     console.error('Erreur lors de la mise à jour de l\'avis:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la mise à jour de l\'avis',
+      message: 'Errore durante l\'aggiornamento della recensione',
       ...devDetails(error),
     });
   }
@@ -258,7 +258,7 @@ exports.deleteReview = async (req, res) => {
     if (!review) {
       return res.status(404).json({
         success: false,
-        message: 'Avis non trouvé',
+        message: 'Recensione non trovata',
       });
     }
 
@@ -266,7 +266,7 @@ exports.deleteReview = async (req, res) => {
     if (review.userId !== userId && req.user.role !== 'ADMIN') {
       return res.status(403).json({
         success: false,
-        message: 'Vous ne pouvez supprimer que vos propres avis',
+        message: 'Puoi eliminare solo le tue recensioni',
       });
     }
 
@@ -297,13 +297,13 @@ exports.deleteReview = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Avis supprimé avec succès',
+      message: 'Recensione eliminata',
     });
   } catch (error) {
     console.error('Erreur lors de la suppression de l\'avis:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la suppression de l\'avis',
+      message: 'Errore durante l\'eliminazione della recensione',
       ...devDetails(error),
     });
   }
@@ -330,7 +330,7 @@ exports.respondToReview = async (req, res) => {
     if (!review) {
       return res.status(404).json({
         success: false,
-        message: 'Avis non trouvé',
+        message: 'Recensione non trovata',
       });
     }
 
@@ -338,7 +338,7 @@ exports.respondToReview = async (req, res) => {
     if (review.business.ownerId !== userId) {
       return res.status(403).json({
         success: false,
-        message: 'Seul le propriétaire de l\'entreprise peut répondre',
+        message: 'Solo il titolare dell\'attività può rispondere',
       });
     }
 
@@ -363,14 +363,14 @@ exports.respondToReview = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Réponse ajoutée avec succès',
+      message: 'Risposta pubblicata',
       data: { review: updatedReview },
     });
   } catch (error) {
     console.error('Erreur lors de l\'ajout de la réponse:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de l\'ajout de la réponse',
+      message: 'Errore durante l\'invio della risposta',
       ...devDetails(error),
     });
   }
@@ -391,7 +391,7 @@ exports.reportReview = async (req, res) => {
     if (!review) {
       return res.status(404).json({
         success: false,
-        message: 'Avis non trouvé',
+        message: 'Recensione non trovata',
       });
     }
 
@@ -403,13 +403,13 @@ exports.reportReview = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Avis signalé avec succès',
+      message: 'Recensione segnalata',
     });
   } catch (error) {
     console.error('Erreur lors du signalement de l\'avis:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors du signalement de l\'avis',
+      message: 'Errore durante la segnalazione della recensione',
       ...devDetails(error),
     });
   }
@@ -431,7 +431,7 @@ exports.toggleVisibility = async (req, res) => {
     if (!review) {
       return res.status(404).json({
         success: false,
-        message: 'Avis non trouvé',
+        message: 'Recensione non trovata',
       });
     }
 
@@ -461,14 +461,14 @@ exports.toggleVisibility = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Visibilité mise à jour avec succès',
+      message: 'Visibilità aggiornata',
       data: { review: updatedReview },
     });
   } catch (error) {
     console.error('Erreur lors de la mise à jour de la visibilité:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la mise à jour de la visibilité',
+      message: 'Errore durante l\'aggiornamento della visibilità',
       ...devDetails(error),
     });
   }

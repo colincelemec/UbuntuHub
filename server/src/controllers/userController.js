@@ -31,7 +31,7 @@ exports.getProfile = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'Utente non trovato',
       });
     }
 
@@ -43,7 +43,7 @@ exports.getProfile = async (req, res) => {
     console.error('Erreur lors de la récupération du profil:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération du profil',
+      message: 'Errore durante il caricamento del profilo',
       ...devDetails(error),
     });
   }
@@ -83,14 +83,14 @@ exports.updateProfile = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Profil mis à jour avec succès',
+      message: 'Profilo aggiornato',
       data: { user: updatedUser },
     });
   } catch (error) {
     console.error('Erreur lors de la mise à jour du profil:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la mise à jour du profil',
+      message: 'Errore durante l\'aggiornamento del profilo',
       ...devDetails(error),
     });
   }
@@ -133,7 +133,7 @@ exports.getFavorites = async (req, res) => {
     console.error('Erreur lors de la récupération des favoris:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des favoris',
+      message: 'Errore durante il caricamento dei preferiti',
       ...devDetails(error),
     });
   }
@@ -181,7 +181,7 @@ exports.getMyReviews = async (req, res) => {
     console.error('Erreur lors de la récupération des avis:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des avis',
+      message: 'Errore durante il caricamento delle recensioni',
       ...devDetails(error),
     });
   }
@@ -201,7 +201,7 @@ exports.deleteAccount = async (req, res) => {
     if (userBusinesses > 0) {
       return res.status(400).json({
         success: false,
-        message: 'Vous devez supprimer toutes vos entreprises avant de supprimer votre compte',
+        message: 'Prima di eliminare l\'account devi eliminare tutte le tue attività',
       });
     }
 
@@ -212,13 +212,13 @@ exports.deleteAccount = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Compte supprimé avec succès',
+      message: 'Account eliminato',
     });
   } catch (error) {
     console.error('Erreur lors de la suppression du compte:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la suppression du compte',
+      message: 'Errore durante l\'eliminazione dell\'account',
       ...devDetails(error),
     });
   }

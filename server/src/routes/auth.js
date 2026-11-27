@@ -6,8 +6,14 @@ const express = require('express');
 const router = express.Router();
 const authController = require('../controllers/authController');
 const { protect } = require('../middleware/auth');
-const { validateRegister, validateLogin } = require('../middleware/validation');
-const { authLimiter } = require('../middleware/rateLimiter');
+const {
+  validateRegister,
+  validateLogin,
+  validateForgotPassword,
+  validateResetPassword,
+  validateUpdatePassword
+} = require('../middleware/validation');
+const { authLimiter, passwordResetLimiter } = require('../middleware/rateLimiter');
 
 /**
  * POST /api/auth/register
@@ -37,7 +43,19 @@ router.get('/me', protect, authController.getMe);
  * PUT /api/auth/update-password
  * Change the password
  */
-router.put('/update-password', protect, authController.updatePassword);
+router.put('/update-password', protect, validateUpdatePassword, authController.updatePassword);
+
+/**
+ * POST /api/auth/forgot-password
+ * Send a one-time link to choose a new password
+ */
+router.post('/forgot-password', passwordResetLimiter, validateForgotPassword, authController.forgotPassword);
+
+/**
+ * POST /api/auth/reset-password
+ * Choose a new password with the emailed link
+ */
+router.post('/reset-password', authLimiter, validateResetPassword, authController.resetPassword);
 
 /**
  * POST /api/auth/google

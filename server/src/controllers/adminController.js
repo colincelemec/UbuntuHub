@@ -84,7 +84,7 @@ exports.getStats = async (req, res) => {
     console.error('Erreur lors de la récupération des statistiques:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des statistiques',
+      message: 'Errore durante il caricamento delle statistiche',
       ...devDetails(error),
     });
   }
@@ -150,7 +150,7 @@ exports.getAllBusinesses = async (req, res) => {
     console.error('Erreur lors de la récupération des entreprises:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des entreprises',
+      message: 'Errore durante il caricamento delle attività',
       ...devDetails(error),
     });
   }
@@ -189,7 +189,7 @@ exports.getPendingBusinesses = async (req, res) => {
     console.error('Erreur lors de la récupération des entreprises en attente:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des entreprises en attente',
+      message: 'Errore durante il caricamento delle attività in attesa',
       ...devDetails(error),
     });
   }
@@ -255,7 +255,7 @@ exports.getAllUsers = async (req, res) => {
     console.error('Erreur lors de la récupération des utilisateurs:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des utilisateurs',
+      message: 'Errore durante il caricamento degli utenti',
       ...devDetails(error),
     });
   }
@@ -274,7 +274,7 @@ exports.updateUserRole = async (req, res) => {
     if (!['USER', 'BUSINESS', 'ADMIN'].includes(role)) {
       return res.status(400).json({
         success: false,
-        message: 'Rôle invalide',
+        message: 'Ruolo non valido',
       });
     }
 
@@ -286,7 +286,7 @@ exports.updateUserRole = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'Utente non trovato',
       });
     }
 
@@ -294,7 +294,7 @@ exports.updateUserRole = async (req, res) => {
     if (id === req.user.id) {
       return res.status(400).json({
         success: false,
-        message: 'Vous ne pouvez pas modifier votre propre rôle',
+        message: 'Non puoi modificare il tuo ruolo',
       });
     }
 
@@ -313,14 +313,14 @@ exports.updateUserRole = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Rôle mis à jour avec succès',
+      message: 'Ruolo aggiornato',
       data: { user: updatedUser },
     });
   } catch (error) {
     console.error('Erreur lors de la mise à jour du rôle:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la mise à jour du rôle',
+      message: 'Errore durante l\'aggiornamento del ruolo',
       ...devDetails(error),
     });
   }
@@ -363,7 +363,7 @@ exports.getReportedReviews = async (req, res) => {
     console.error('Erreur lors de la récupération des avis signalés:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des avis signalés',
+      message: 'Errore durante il caricamento delle recensioni segnalate',
       ...devDetails(error),
     });
   }
@@ -384,7 +384,7 @@ exports.deleteReview = async (req, res) => {
     if (!review) {
       return res.status(404).json({
         success: false,
-        message: 'Avis non trouvé',
+        message: 'Recensione non trovata',
       });
     }
 
@@ -415,13 +415,13 @@ exports.deleteReview = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Avis supprimé avec succès',
+      message: 'Recensione eliminata',
     });
   } catch (error) {
     console.error('Erreur lors de la suppression de l\'avis:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la suppression de l\'avis',
+      message: 'Errore durante l\'eliminazione della recensione',
       ...devDetails(error),
     });
   }
@@ -442,7 +442,7 @@ exports.deleteUser = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'Utente non trovato',
       });
     }
 
@@ -450,7 +450,7 @@ exports.deleteUser = async (req, res) => {
     if (id === req.user.id) {
       return res.status(400).json({
         success: false,
-        message: 'Vous ne pouvez pas supprimer votre propre compte',
+        message: 'Non puoi eliminare il tuo account da qui',
       });
     }
 
@@ -461,13 +461,13 @@ exports.deleteUser = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Utilisateur supprimé avec succès',
+      message: 'Utente eliminato',
     });
   } catch (error) {
     console.error('Erreur lors de la suppression de l\'utilisateur:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la suppression de l\'utilisateur',
+      message: 'Errore durante l\'eliminazione dell\'utente',
       ...devDetails(error),
     });
   }

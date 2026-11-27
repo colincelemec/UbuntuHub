@@ -22,6 +22,8 @@ import Admin from './pages/Admin';
 import AddService from './pages/AddService';
 import NotFound from './pages/NotFound';
 import LegalPage from './pages/LegalPage';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 // Context
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -52,6 +54,8 @@ function App() {
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
 
               {/* Public directory: browsable without an account, so an owner can
                   see their own listing before registering and the pages

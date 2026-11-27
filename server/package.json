@@ -21,6 +21,7 @@
     "docker:build": "docker-compose build",
     "docker:seed": "docker-compose exec api npm run db:seed",
     "docker:studio": "docker-compose exec api npx prisma studio",
+    "db:geocode": "node prisma/seeds/geocode-census.js",
     "db:seed:censimento": "node prisma/seeds/businesses-reali.js",
     "db:init": "prisma migrate deploy && node prisma/seed.js && node prisma/seeds/cities-italia.js && node prisma/seeds/businesses-reali.js",
     "test": "jest --runInBand",
@@ -47,14 +48,14 @@
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2",
+    "express": "^4.22.3",
     "express-rate-limit": "^7.1.5",
     "express-validator": "^7.0.1",
     "google-auth-library": "^11.3.1",
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
-    "nodemailer": "^9.0.5"
+    "nodemailer": "^10.6.1"
   },
   "devDependencies": {
     "jest": "^30.4.2",
@@ -63,7 +64,7 @@
     "supertest": "^7.2.2"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "jest": {
     "testEnvironment": "node",

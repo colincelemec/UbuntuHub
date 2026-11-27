@@ -188,19 +188,19 @@ const T = {
   },
   bizApproved: {
     subject: {
-      en: `Your business has been approved on ${BRAND} ✅`,
-      fr: `Votre activité a été approuvée sur ${BRAND} ✅`,
-      it: `La tua attività è stata approvata su ${BRAND} ✅`,
+      en: `Your business is now verified on ${BRAND} ✅`,
+      fr: `Votre activité est maintenant vérifiée sur ${BRAND} ✅`,
+      it: `La tua attività è ora verificata su ${BRAND} ✅`,
     },
     title: {
-      en: 'Business approved',
-      fr: 'Activité approuvée',
-      it: 'Attività approvata',
+      en: 'Business verified',
+      fr: 'Activité vérifiée',
+      it: 'Attività verificata',
     },
     intro: {
-      en: (biz) => `Good news! "${biz}" has been reviewed and approved by our team. It is now visible in the UbuntuHub directory with a verified badge.`,
-      fr: (biz) => `Bonne nouvelle ! « ${biz} » a été vérifiée et approuvée par notre équipe. Elle est désormais visible dans l'annuaire UbuntuHub avec un badge vérifié.`,
-      it: (biz) => `Ottima notizia! "${biz}" è stata verificata e approvata dal nostro team. Ora è visibile nella directory UbuntuHub con il badge di verifica.`,
+      en: (biz) => `Good news! Our team has checked "${biz}": its listing now shows the "Verified" badge in the UbuntuHub directory.`,
+      fr: (biz) => `Bonne nouvelle ! Notre équipe a contrôlé « ${biz} » : sa fiche affiche désormais le badge « Vérifiée » dans l'annuaire UbuntuHub.`,
+      it: (biz) => `Ottima notizia! Il nostro team ha controllato "${biz}": la scheda ora mostra il badge «Verificata» nel catalogo UbuntuHub.`,
     },
     cta: { en: 'View my business', fr: 'Voir mon activité', it: 'Vedi la mia attività' },
   },
@@ -226,14 +226,24 @@ const T = {
 
 const pick = (obj, lang) => obj[lang] || obj.en;
 
+// Escapes text inserted into the HTML of an email (names come from users)
+const esc = (str = '') => String(str)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// CLIENT_URL may list several origins separated by commas (CORS):
+// links in emails use the first one.
+const clientBaseUrl = () =>
+  (process.env.CLIENT_URL || 'http://localhost:3000').split(',')[0].trim().replace(/\/$/, '');
+
 /**
  * Welcome email sent after registration
  */
 async function sendWelcomeEmail(user, lang = 'it') {
   const name = user.firstName || (user.email ? user.email.split('@')[0] : '');
-  const dashUrl = `${process.env.CLIENT_URL || ''}/dashboard`;
+  const dashUrl = `${clientBaseUrl()}/dashboard`;
   const body = `
-    <p style="font-size:15px;line-height:1.7;color:#2d2118;">${pick(T.welcome.intro, lang)(name)}</p>
+    <p style="font-size:15px;line-height:1.7;color:#2d2118;">${pick(T.welcome.intro, lang)(esc(name))}</p>
     ${button(dashUrl, pick(T.welcome.cta, lang))}
   `;
   return send({
@@ -251,10 +261,10 @@ async function sendBusinessStatusEmail(owner, business, status, lang = 'it') {
   if (!owner?.email) return false;
   const tpl = status === 'VERIFIED' ? T.bizApproved : T.bizRejected;
   const url = status === 'VERIFIED'
-    ? `${process.env.CLIENT_URL || ''}/businesses/${business.slug}`
-    : `${process.env.CLIENT_URL || ''}/edit-service/${business.id}`;
+    ? `${clientBaseUrl()}/businesses/${business.slug}`
+    : `${clientBaseUrl()}/edit-service/${business.id}`;
   const body = `
-    <p style="font-size:15px;line-height:1.7;color:#2d2118;">${pick(tpl.intro, lang)(business.name)}</p>
+    <p style="font-size:15px;line-height:1.7;color:#2d2118;">${pick(tpl.intro, lang)(esc(business.name))}</p>
     ${button(url, pick(tpl.cta, lang))}
   `;
   return send({
@@ -265,9 +275,47 @@ async function sendBusinessStatusEmail(owner, business, status, lang = 'it') {
   });
 }
 
+/**
+ * "Forgot password": the one-time link to choose a new password
+ */
+async function sendPasswordResetEmail(user, token, lang = 'it') {
+  const url = `${clientBaseUrl()}/reset-password?token=${token}`;
+  const tpl = {
+    subject: {
+      en: `Choose a new password — ${BRAND}`,
+      fr: `Choisissez un nouveau mot de passe — ${BRAND}`,
+      it: `Scegli una nuova password — ${BRAND}`,
+    },
+    title: { en: 'New password', fr: 'Nouveau mot de passe', it: 'Nuova password' },
+    intro: {
+      en: 'We received a request to reset the password of your UbuntuHub account. The link is valid for one hour and can be used once.',
+      fr: 'Nous avons reçu une demande de réinitialisation du mot de passe de votre compte UbuntuHub. Le lien est valable une heure et ne peut servir qu\'une fois.',
+      it: 'Abbiamo ricevuto una richiesta di reimpostazione della password del tuo account UbuntuHub. Il link è valido per un\'ora e si può usare una sola volta.',
+    },
+    ignore: {
+      en: 'If you did not ask for this, ignore this email: your password stays the same.',
+      fr: 'Si vous n\'êtes pas à l\'origine de cette demande, ignorez cet email : votre mot de passe reste inchangé.',
+      it: 'Se non sei stato tu, ignora questa email: la tua password resta invariata.',
+    },
+    cta: { en: 'Choose a new password', fr: 'Choisir un nouveau mot de passe', it: 'Scegli una nuova password' },
+  };
+  const body = `
+    <p style="font-size:15px;line-height:1.7;color:#2d2118;">${pick(tpl.intro, lang)}</p>
+    ${button(url, pick(tpl.cta, lang))}
+    <p style="font-size:13px;line-height:1.6;color:#7a6a5c;">${pick(tpl.ignore, lang)}</p>
+  `;
+  return send({
+    to: user.email,
+    subject: pick(tpl.subject, lang),
+    html: layout({ title: pick(tpl.title, lang), body }),
+    text: `${pick(tpl.intro, lang)}\n${url}\n\n${pick(tpl.ignore, lang)}`,
+  });
+}
+
 module.exports = {
   isConfigured,
   verifyConnection,
   sendWelcomeEmail,
   sendBusinessStatusEmail,
+  sendPasswordResetEmail,
 };

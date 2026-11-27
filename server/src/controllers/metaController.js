@@ -31,7 +31,7 @@ exports.getCities = async (req, res) => {
     console.error('Erreur getCities:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des villes',
+      message: 'Errore durante il caricamento delle città',
       ...devDetails(error),
     });
   }
@@ -60,7 +60,7 @@ exports.getCategories = async (req, res) => {
     console.error('Erreur getCategories:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des catégories',
+      message: 'Errore durante il caricamento delle categorie',
       ...devDetails(error),
     });
   }

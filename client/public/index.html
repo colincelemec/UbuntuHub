@@ -28,6 +28,17 @@
       href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5/index.css"
       rel="stylesheet"
     />
+    <!-- Link previews (WhatsApp, Facebook, LinkedIn…): these crawlers do not
+         run JavaScript, so the tags must be in the HTML itself.
+         REACT_APP_SITE_URL = public address of the site (e.g. https://ubuntuhub.vercel.app) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UbuntuHub" />
+    <meta property="og:title" content="UbuntuHub — Attività della diaspora africana in Italia" />
+    <meta property="og:description" content="Catalogo gratuito delle attività della diaspora africana in Italia: mappa, orari, contatti e recensioni." />
+    <meta property="og:image" content="%REACT_APP_SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>UbuntuHub — Attività della diaspora africana in Italia</title>
   </head>
   <body>

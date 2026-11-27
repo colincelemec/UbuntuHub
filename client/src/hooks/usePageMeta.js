@@ -15,7 +15,7 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'UbuntuHub';
-const DEFAULT_IMAGE = '/logo_UH.png';
+const DEFAULT_IMAGE = '/og-image.jpg'; // 1200×630 preview for WhatsApp, Facebook…
 
 /** Creates or updates a <meta> tag */
 function setMeta(attr, key, content) {

@@ -85,7 +85,7 @@ exports.getAllBusinesses = async (req, res) => {
     console.error('Erreur getAllBusinesses:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des entreprises',
+      message: 'Errore durante il caricamento delle attività',
       ...devDetails(error)
     });
   }
@@ -165,7 +165,7 @@ exports.searchBusinesses = async (req, res) => {
     console.error('Erreur searchBusinesses:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la recherche',
+      message: 'Errore durante la ricerca',
       ...devDetails(error)
     });
   }
@@ -213,7 +213,7 @@ exports.getBusinessBySlug = async (req, res) => {
     if (!business) {
       return res.status(404).json({
         success: false,
-        message: 'Entreprise non trouvée'
+        message: 'Attività non trovata'
       });
     }
 
@@ -232,7 +232,7 @@ exports.getBusinessBySlug = async (req, res) => {
     console.error('Erreur getBusinessBySlug:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération de l\'entreprise',
+      message: 'Errore durante il caricamento dell\'attività',
       ...devDetails(error)
     });
   }
@@ -266,13 +266,13 @@ exports.createBusiness = async (req, res) => {
     // Check that the city exists (and read its default coordinates)
     const city = await prisma.city.findUnique({ where: { id: businessData.cityId } });
     if (!city) {
-      return res.status(400).json({ success: false, message: 'Ville invalide' });
+      return res.status(400).json({ success: false, message: 'Città non valida' });
     }
 
     // Check that the category exists
     const category = await prisma.category.findUnique({ where: { id: businessData.categoryId } });
     if (!category) {
-      return res.status(400).json({ success: false, message: 'Catégorie invalide' });
+      return res.status(400).json({ success: false, message: 'Categoria non valida' });
     }
 
     // Coordinates: fall back to the city centre when not supplied
@@ -313,7 +313,7 @@ exports.createBusiness = async (req, res) => {
     console.error('Erreur createBusiness:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la création de l\'entreprise',
+      message: 'Errore durante la pubblicazione dell\'attività',
       ...devDetails(error)
     });
   }
@@ -338,14 +338,14 @@ exports.updateBusiness = async (req, res) => {
     if (!business) {
       return res.status(404).json({
         success: false,
-        message: 'Entreprise non trouvée'
+        message: 'Attività non trovata'
       });
     }
 
     if (business.ownerId !== userId && req.user.role !== 'ADMIN') {
       return res.status(403).json({
         success: false,
-        message: 'Non autorisé à modifier cette entreprise'
+        message: 'Non sei autorizzato a modificare questa attività'
       });
     }
 
@@ -376,7 +376,7 @@ exports.updateBusiness = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Entreprise mise à jour',
+      message: 'Attività aggiornata',
       data: updated
     });
 
@@ -384,7 +384,7 @@ exports.updateBusiness = async (req, res) => {
     console.error('Erreur updateBusiness:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la mise à jour',
+      message: 'Errore durante l\'aggiornamento',
       ...devDetails(error)
     });
   }
@@ -407,14 +407,14 @@ exports.deleteBusiness = async (req, res) => {
     if (!business) {
       return res.status(404).json({
         success: false,
-        message: 'Entreprise non trouvée'
+        message: 'Attività non trovata'
       });
     }
 
     if (business.ownerId !== userId && req.user.role !== 'ADMIN') {
       return res.status(403).json({
         success: false,
-        message: 'Non autorisé'
+        message: 'Non autorizzato'
       });
     }
 
@@ -424,14 +424,14 @@ exports.deleteBusiness = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Entreprise supprimée'
+      message: 'Attività eliminata'
     });
 
   } catch (error) {
     console.error('Erreur deleteBusiness:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la suppression',
+      message: 'Errore durante l\'eliminazione',
       ...devDetails(error)
     });
   }
@@ -465,7 +465,7 @@ exports.toggleFavorite = async (req, res) => {
 
       return res.status(200).json({
         success: true,
-        message: 'Retiré des favoris',
+        message: 'Rimosso dai preferiti',
         isFavorite: false
       });
     } else {
@@ -479,7 +479,7 @@ exports.toggleFavorite = async (req, res) => {
 
       return res.status(200).json({
         success: true,
-        message: 'Ajouté aux favoris',
+        message: 'Aggiunto ai preferiti',
         isFavorite: true
       });
     }
@@ -488,7 +488,7 @@ exports.toggleFavorite = async (req, res) => {
     console.error('Erreur toggleFavorite:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur',
+      message: 'Si è verificato un errore',
       ...devDetails(error)
     });
   }
@@ -522,7 +522,7 @@ exports.getMyBusinesses = async (req, res) => {
     console.error('Erreur getMyBusinesses:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur',
+      message: 'Si è verificato un errore',
       ...devDetails(error)
     });
   }
@@ -566,7 +566,7 @@ exports.verifyBusiness = async (req, res) => {
     console.error('Erreur verifyBusiness:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur',
+      message: 'Si è verificato un errore',
       ...devDetails(error)
     });
   }
@@ -597,7 +597,7 @@ exports.updateBusinessStatus = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Statut mis à jour',
+      message: 'Stato aggiornato',
       data: business
     });
 
@@ -605,7 +605,7 @@ exports.updateBusinessStatus = async (req, res) => {
     console.error('Erreur updateBusinessStatus:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur',
+      message: 'Si è verificato un errore',
       ...devDetails(error)
     });
   }
@@ -666,7 +666,7 @@ exports.getBusinessReviews = async (req, res) => {
     console.error('Erreur getBusinessReviews:', error);
     res.status(500).json({
       success: false,
-      message: 'Erreur',
+      message: 'Si è verificato un errore',
       ...devDetails(error)
     });
   }

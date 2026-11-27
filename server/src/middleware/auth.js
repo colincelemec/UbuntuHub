@@ -22,7 +22,7 @@ exports.protect = async (req, res, next) => {
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: 'Non autenticato. Token mancante.'
+        message: 'Non autenticato: accedi per continuare.'
       });
     }
 
@@ -46,7 +46,7 @@ exports.protect = async (req, res, next) => {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: 'User non trovato'
+        message: 'Utente non trovato'
       });
     }
 
@@ -60,20 +60,20 @@ exports.protect = async (req, res, next) => {
     if (error.name === 'JsonWebTokenError') {
       return res.status(401).json({
         success: false,
-        message: 'Token invalido'
+        message: 'Sessione non valida, accedi di nuovo'
       });
     }
 
     if (error.name === 'TokenExpiredError') {
       return res.status(401).json({
         success: false,
-        message: 'Token scaduto'
+        message: 'Sessione scaduta, accedi di nuovo'
       });
     }
 
     return res.status(500).json({
       success: false,
-      message: 'Erreur d\'authentification'
+      message: 'Errore di autenticazione'
     });
   }
 };
@@ -87,14 +87,14 @@ exports.restrictTo = (...roles) => {
     if (!req.user) {
       return res.status(401).json({
         success: false,
-        message: 'Non authentifié'
+        message: 'Non autenticato'
       });
     }
 
     if (!roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
-        message: 'Accès refusé. Droits insuffisants.'
+        message: 'Accesso negato: permessi insufficienti.'
       });
     }
 

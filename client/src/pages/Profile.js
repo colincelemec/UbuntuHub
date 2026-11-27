@@ -4,7 +4,10 @@
 // ============================================
 
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import api from '../services/api';
+import { useToast } from '../contexts/ToastContext';
+import ConfirmDialog from '../components/common/ConfirmDialog';
 import useAuthStore from '../stores/authStore';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getTranslation } from '../locales/translations';
@@ -13,7 +16,32 @@ import Icon from '../components/common/Icon';
 import '../styles/Profile.css';
 
 const Profile = () => {
-  const { user, updateProfile } = useAuthStore();
+  const { user, updateProfile, logout } = useAuthStore();
+  const navigate = useNavigate();
+  const toast = useToast();
+
+  // ── Account deletion (GDPR: right to erasure) ──
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState(null);
+
+  const handleDeleteAccount = async () => {
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await api.delete('/users/account');
+      setConfirmDelete(false);
+      logout();
+      toast.success(t('app.profile.deleted'));
+      navigate('/', { replace: true });
+    } catch (err) {
+      // e.g. the user still owns businesses: the server explains why
+      setConfirmDelete(false);
+      setDeleteError(err.message);
+    } finally {
+      setDeleting(false);
+    }
+  };
   const { language } = useLanguage();
   const t = (path) => getTranslation(path, language);
 
@@ -239,8 +267,29 @@ const Profile = () => {
               <p>{t('app.profile.businessesDesc')}</p>
             </div>
           </Link>
+
+          {/* Delete the account: discreet, at the bottom, always confirmed */}
+          <div className="profile-danger">
+            <h3>{t('app.profile.deleteTitle')}</h3>
+            <p>{t('app.profile.deleteText')}</p>
+            {deleteError && <p className="profile-danger__error" role="alert">{deleteError}</p>}
+            <button type="button" className="profile-danger__btn" onClick={() => setConfirmDelete(true)}>
+              <Icon name="trash" size={15} /> {t('app.profile.deleteButton')}
+            </button>
+          </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        tone="danger"
+        title={t('app.profile.deleteConfirmTitle')}
+        message={t('app.profile.deleteConfirmMsg')}
+        yesLabel={deleting ? t('app.profile.deleting') : t('app.profile.deleteConfirmYes')}
+        cancelLabel={t('app.profile.cancel')}
+        onConfirm={handleDeleteAccount}
+        onCancel={() => setConfirmDelete(false)}
+      />
     </div>
   );
 };

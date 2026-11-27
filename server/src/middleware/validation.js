@@ -27,7 +27,7 @@ const validate = (req, res, next) => {
   if (!errors.isEmpty()) {
     return res.status(400).json({
       success: false,
-      message: 'Erreurs de validation',
+      message: 'Alcuni campi non sono validi',
       errors: errors.array()
     });
   }
@@ -41,35 +41,35 @@ const validate = (req, res, next) => {
 const validateBusiness = [
   body('name')
     .trim()
-    .notEmpty().withMessage('Le nom est requis')
-    .isLength({ min: 2, max: 255 }).withMessage('Le nom doit contenir entre 2 et 255 caractères'),
+    .notEmpty().withMessage('Il nome è obbligatorio')
+    .isLength({ min: 2, max: 255 }).withMessage('Il nome deve contenere tra 2 e 255 caratteri'),
 
   body('description')
     .trim()
-    .notEmpty().withMessage('La description est requise')
-    .isLength({ min: 20 }).withMessage('La description doit contenir au moins 20 caractères'),
+    .notEmpty().withMessage('La descrizione è obbligatoria')
+    .isLength({ min: 20 }).withMessage('La descrizione deve contenere almeno 20 caratteri'),
 
   // IDs are cuid values (not UUIDs) → we only check that they are present
   body('cityId')
-    .notEmpty().withMessage('La ville est requise')
-    .isString().withMessage('ID de ville invalide'),
+    .notEmpty().withMessage('La città è obbligatoria')
+    .isString().withMessage('ID città non valido'),
 
   body('categoryId')
-    .notEmpty().withMessage('La catégorie est requise')
-    .isString().withMessage('ID de catégorie invalide'),
+    .notEmpty().withMessage('La categoria è obbligatoria')
+    .isString().withMessage('ID categoria non valido'),
 
   body('address')
     .trim()
-    .notEmpty().withMessage('L\'adresse est requise'),
+    .notEmpty().withMessage('L\'indirizzo è obbligatorio'),
 
   // Coordinates are optional: the controller falls back to the city centre
   body('latitude')
     .optional({ checkFalsy: true })
-    .isFloat({ min: -90, max: 90 }).withMessage('Latitude invalide'),
+    .isFloat({ min: -90, max: 90 }).withMessage('Latitudine non valida'),
 
   body('longitude')
     .optional({ checkFalsy: true })
-    .isFloat({ min: -180, max: 180 }).withMessage('Longitude invalide'),
+    .isFloat({ min: -180, max: 180 }).withMessage('Longitudine non valida'),
 
   // Phone: business numbers are accepted the way they are written in
   // Italy — landlines AND mobiles, with spaces, dots, dashes, brackets
@@ -77,23 +77,23 @@ const validateBusiness = [
   body('phone')
     .optional({ checkFalsy: true })
     .trim()
-    .custom(isValidPhone).withMessage('Numéro de téléphone invalide'),
+    .custom(isValidPhone).withMessage('Numero di telefono non valido'),
 
   body('whatsapp')
     .optional({ checkFalsy: true })
     .trim()
-    .custom(isValidPhone).withMessage('Numéro WhatsApp invalide'),
+    .custom(isValidPhone).withMessage('Numero WhatsApp non valido'),
 
   body('email')
     .optional({ checkFalsy: true })
-    .isEmail().withMessage('Email invalide'),
+    .isEmail().withMessage('Email non valida'),
 
   // require_tld: a complete domain is required (https://example → invalid)
   body('website')
     .optional({ checkFalsy: true })
     .trim()
     .isURL({ require_protocol: false, require_tld: true })
-    .withMessage('URL du site web invalide'),
+    .withMessage('Indirizzo del sito web non valido'),
 
   validate
 ];
@@ -101,26 +101,66 @@ const validateBusiness = [
 const validateRegister = [
   body('email')
     .trim()
-    .notEmpty().withMessage('L\'email est requis')
-    .isEmail().withMessage('Email invalide')
+    .notEmpty().withMessage('L\'email è obbligatoria')
+    .isEmail().withMessage('Email non valida')
     .normalizeEmail(),
 
   body('password')
-    .notEmpty().withMessage('Le mot de passe est requis')
-    .isLength({ min: 8 }).withMessage('Le mot de passe doit contenir au moins 8 caractères')
-    .matches(/\d/).withMessage('Le mot de passe doit contenir au moins un chiffre')
-    .matches(/[a-zA-Z]/).withMessage('Le mot de passe doit contenir au moins une lettre'),
+    .notEmpty().withMessage('La password è obbligatoria')
+    .isLength({ min: 8 }).withMessage('La password deve contenere almeno 8 caratteri')
+    .matches(/\d/).withMessage('La password deve contenere almeno un numero')
+    .matches(/[a-zA-Z]/).withMessage('La password deve contenere almeno una lettera'),
 
   body('firstName')
     .optional()
     .trim()
-    .isLength({ min: 2, max: 100 }).withMessage('Le prénom doit contenir entre 2 et 100 caractères'),
+    .isLength({ min: 2, max: 100 }).withMessage('Il nome deve contenere tra 2 e 100 caratteri'),
 
   body('lastName')
     .optional()
     .trim()
-    .isLength({ min: 2, max: 100 }).withMessage('Le nom doit contenir entre 2 et 100 caractères'),
+    .isLength({ min: 2, max: 100 }).withMessage('Il cognome deve contenere tra 2 e 100 caratteri'),
 
+  validate
+];
+
+// Same password rules everywhere a password is chosen
+const passwordRules = (field) => body(field)
+  .notEmpty().withMessage('La password è obbligatoria')
+  .isLength({ min: 8 }).withMessage('La password deve contenere almeno 8 caratteri')
+  .matches(/\d/).withMessage('La password deve contenere almeno un numero')
+  .matches(/[a-zA-Z]/).withMessage('La password deve contenere almeno una lettera');
+
+/**
+ * "Forgot password": only an email address
+ */
+const validateForgotPassword = [
+  body('email')
+    .trim()
+    .notEmpty().withMessage('L\'email è obbligatoria')
+    .isEmail().withMessage('Email non valida')
+    .normalizeEmail(),
+  validate
+];
+
+/**
+ * "Choose a new password" from the emailed link
+ */
+const validateResetPassword = [
+  body('token')
+    .isString().withMessage('Link non valido o scaduto')
+    .isLength({ min: 64, max: 64 }).withMessage('Link non valido o scaduto')
+    .isHexadecimal().withMessage('Link non valido o scaduto'),
+  passwordRules('password'),
+  validate
+];
+
+/**
+ * Password change from the profile: the new one follows the same rules
+ */
+const validateUpdatePassword = [
+  body('currentPassword').notEmpty().withMessage('La password attuale è obbligatoria'),
+  passwordRules('newPassword'),
   validate
 ];
 
@@ -130,11 +170,11 @@ const validateRegister = [
 const validateLogin = [
   body('email')
     .trim()
-    .notEmpty().withMessage('L\'email est requis')
-    .isEmail().withMessage('Email invalide'),
+    .notEmpty().withMessage('L\'email è obbligatoria')
+    .isEmail().withMessage('Email non valida'),
 
   body('password')
-    .notEmpty().withMessage('Le mot de passe est requis'),
+    .notEmpty().withMessage('La password è obbligatoria'),
 
   validate
 ];
@@ -146,17 +186,17 @@ const validateReview = [
   // IDs are cuid values (e.g. "cmf3x8k2p0000qw3h5n8t2y1a"), not UUIDs:
   // isUUID() therefore rejected every review submission.
   body('businessId')
-    .notEmpty().withMessage('L\'ID de l\'entreprise est requis')
-    .isString().withMessage('ID d\'entreprise invalide'),
+    .notEmpty().withMessage('L\'ID dell\'attività è obbligatorio')
+    .isString().withMessage('ID attività non valido'),
 
   body('rating')
-    .notEmpty().withMessage('La note est requise')
-    .isInt({ min: 1, max: 5 }).withMessage('La note doit être entre 1 et 5'),
+    .notEmpty().withMessage('Il voto è obbligatorio')
+    .isInt({ min: 1, max: 5 }).withMessage('Il voto deve essere compreso tra 1 e 5'),
 
   body('comment')
     .optional()
     .trim()
-    .isLength({ max: 1000 }).withMessage('Le commentaire ne peut pas dépasser 1000 caractères'),
+    .isLength({ max: 1000 }).withMessage('Il commento non può superare i 1000 caratteri'),
 
   validate
 ];
@@ -166,5 +206,8 @@ module.exports = {
   validateBusiness,
   validateRegister,
   validateLogin,
-  validateReview
+  validateReview,
+  validateForgotPassword,
+  validateResetPassword,
+  validateUpdatePassword
 };

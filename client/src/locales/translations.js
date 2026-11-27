@@ -169,6 +169,7 @@ export const translations = {
 
   // LOGIN PAGE
   login: {
+    or: { en: "or", fr: "ou", it: "oppure" },
     title: {
       en: "Welcome Back",
       fr: "Bienvenue",
@@ -397,6 +398,58 @@ export const translations = {
     privacy: { en: "Privacy", fr: "Confidentialité", it: "Privacy" },
     terms: { en: "Terms of use", fr: "Conditions d'utilisation", it: "Termini d'uso" },
     contact: { en: "Contact", fr: "Contact", it: "Contatti" }
+  },
+
+  // FORGOT / RESET PASSWORD
+  passwordReset: {
+    forgotTitle: { en: "Forgot your password?", fr: "Mot de passe oublié ?", it: "Password dimenticata?" },
+    forgotSubtitle: {
+      en: "Enter your email: we'll send you a link to choose a new password.",
+      fr: "Indiquez votre email : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+      it: "Inserisci la tua email: ti invieremo un link per scegliere una nuova password."
+    },
+    sendLink: { en: "Send the link", fr: "Envoyer le lien", it: "Invia il link" },
+    sending: { en: "Sending…", fr: "Envoi…", it: "Invio…" },
+    sent: {
+      en: "If the address is registered, you'll receive an email shortly. The link is valid for one hour. Remember to check your spam folder.",
+      fr: "Si l'adresse est enregistrée, vous recevrez un email sous peu. Le lien est valable une heure. Pensez à vérifier vos spams.",
+      it: "Se l'indirizzo è registrato, riceverai a breve un'email. Il link è valido per un'ora. Controlla anche la cartella spam."
+    },
+    googleHint: {
+      en: "Signed up with Google? You can simply use \"Continue with Google\".",
+      fr: "Inscrit avec Google ? Utilisez simplement « Continuer avec Google ».",
+      it: "Ti sei registrato con Google? Usa semplicemente «Continua con Google»."
+    },
+    backToLogin: { en: "Back to sign in", fr: "Retour à la connexion", it: "Torna all'accesso" },
+    resetTitle: { en: "Choose a new password", fr: "Choisissez un nouveau mot de passe", it: "Scegli una nuova password" },
+    resetSubtitle: {
+      en: "At least 8 characters, with at least one letter and one number.",
+      fr: "Au moins 8 caractères, avec au moins une lettre et un chiffre.",
+      it: "Almeno 8 caratteri, con almeno una lettera e un numero."
+    },
+    newPassword: { en: "New password", fr: "Nouveau mot de passe", it: "Nuova password" },
+    confirmPassword: { en: "Confirm the password", fr: "Confirmez le mot de passe", it: "Conferma la password" },
+    save: { en: "Save the password", fr: "Enregistrer le mot de passe", it: "Salva la password" },
+    saving: { en: "Saving…", fr: "Enregistrement…", it: "Salvataggio…" },
+    mismatch: { en: "The two passwords don't match.", fr: "Les deux mots de passe ne correspondent pas.", it: "Le due password non coincidono." },
+    tooWeak: {
+      en: "At least 8 characters, with at least one letter and one number.",
+      fr: "Au moins 8 caractères, avec au moins une lettre et un chiffre.",
+      it: "Almeno 8 caratteri, con almeno una lettera e un numero."
+    },
+    done: {
+      en: "Password updated. You can now sign in with your new password.",
+      fr: "Mot de passe mis à jour. Vous pouvez vous connecter avec le nouveau.",
+      it: "Password aggiornata. Ora puoi accedere con la nuova password."
+    },
+    goToLogin: { en: "Sign in", fr: "Se connecter", it: "Accedi" },
+    invalidLink: {
+      en: "This link is invalid or has expired.",
+      fr: "Ce lien n'est pas valide ou a expiré.",
+      it: "Questo link non è valido o è scaduto."
+    },
+    requestNew: { en: "Request a new link", fr: "Demander un nouveau lien", it: "Richiedi un nuovo link" },
+    error: { en: "Something went wrong. Try again.", fr: "Une erreur est survenue. Réessayez.", it: "Si è verificato un errore. Riprova." }
   },
 
   // LEGAL PAGES (content still to be written)
@@ -1035,6 +1088,23 @@ export const translations = {
 
     profile: {
       title: { en: "My profile", fr: "Mon profil", it: "Il mio profilo" },
+      // ── Deleting the account (GDPR: right to erasure) ──
+      deleteTitle: { en: "Delete account", fr: "Supprimer le compte", it: "Elimina account" },
+      deleteText: {
+        en: "Your account, reviews and favourites are deleted permanently. If you published businesses, delete them first from your dashboard.",
+        fr: "Votre compte, vos avis et vos favoris sont supprimés définitivement. Si vous avez publié des activités, supprimez-les d'abord depuis votre tableau de bord.",
+        it: "Account, recensioni e preferiti vengono eliminati definitivamente. Se hai pubblicato delle attività, eliminale prima dalla tua dashboard."
+      },
+      deleteButton: { en: "Delete my account", fr: "Supprimer mon compte", it: "Elimina il mio account" },
+      deleteConfirmTitle: { en: "Delete your account?", fr: "Supprimer votre compte ?", it: "Eliminare il tuo account?" },
+      deleteConfirmMsg: {
+        en: "This cannot be undone: your account, reviews and favourites will be erased.",
+        fr: "C'est irréversible : votre compte, vos avis et vos favoris seront effacés.",
+        it: "L'operazione è irreversibile: account, recensioni e preferiti verranno cancellati."
+      },
+      deleteConfirmYes: { en: "Delete for good", fr: "Supprimer définitivement", it: "Elimina definitivamente" },
+      deleting: { en: "Deleting…", fr: "Suppression…", it: "Eliminazione…" },
+      deleted: { en: "Your account has been deleted.", fr: "Votre compte a été supprimé.", it: "Il tuo account è stato eliminato." },
       personalInfo: { en: "Personal information", fr: "Informations personnelles", it: "Informazioni personali" },
       edit: { en: "Edit Profile", fr: "Modifier le profil", it: "Modifica profilo" },
       firstName: { en: "First name", fr: "Prénom", it: "Nome" },
