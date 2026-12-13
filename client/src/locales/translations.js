@@ -452,6 +452,11 @@ export const translations = {
 
   // COMMON
   common: {
+    serverWaking: {
+      en: "The server is waking up — this can take up to a minute the first time. Thanks for your patience.",
+      fr: "Le serveur se réveille — la première fois, cela peut prendre jusqu'à une minute. Merci de patienter.",
+      it: "Il server si sta avviando: la prima volta può richiedere fino a un minuto. Grazie per la pazienza."
+    },
     language: {
       en: "English",
       fr: "Français",

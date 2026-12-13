@@ -5,6 +5,34 @@
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
 // ============================================
+// SLOW-SERVER NOTICE
+// On the free hosting plan the API sleeps after 15 minutes without
+// visits and takes up to a minute to wake up. When a request is still
+// pending after SLOW_AFTER_MS, we tell the interface (event "api:slow"),
+// which shows a short message instead of an endless spinner.
+// ============================================
+
+const SLOW_AFTER_MS = 4000;
+let pending = 0;
+let slowTimer = null;
+const emitSlow = (slow) => window.dispatchEvent(new CustomEvent('api:slow', { detail: slow }));
+
+const trackedFetch = async (...args) => {
+  pending += 1;
+  if (!slowTimer) slowTimer = setTimeout(() => emitSlow(true), SLOW_AFTER_MS);
+  try {
+    return await fetch(...args);
+  } finally {
+    pending -= 1;
+    if (pending === 0) {
+      clearTimeout(slowTimer);
+      slowTimer = null;
+      emitSlow(false);
+    }
+  }
+};
+
+// ============================================
 // CONFIGURATION HEADERS
 // ============================================
 
@@ -39,7 +67,7 @@ const handleResponse = async (response) => {
     // Validation errors (express-validator): the server returns a detailed
     // `errors` array. We surface it instead of the generic and useless
     // "validation failed" message.
-    let message = data.message || 'Une erreur est survenue';
+    let message = data.message || 'Si è verificato un errore';
     if (Array.isArray(data.errors) && data.errors.length > 0) {
       const details = data.errors
         .map(e => e.msg || e.message)
@@ -78,7 +106,7 @@ const api = {
       const queryString = new URLSearchParams(params).toString();
       const url = queryString ? `${API_URL}${endpoint}?${queryString}` : `${API_URL}${endpoint}`;
 
-      const response = await fetch(url, {
+      const response = await trackedFetch(url, {
         method: 'GET',
         headers: getHeaders()
       });
@@ -95,7 +123,7 @@ const api = {
    */
   post: async (endpoint, data = {}) => {
     try {
-      const response = await fetch(`${API_URL}${endpoint}`, {
+      const response = await trackedFetch(`${API_URL}${endpoint}`, {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify(data)
@@ -113,7 +141,7 @@ const api = {
    */
   put: async (endpoint, data = {}) => {
     try {
-      const response = await fetch(`${API_URL}${endpoint}`, {
+      const response = await trackedFetch(`${API_URL}${endpoint}`, {
         method: 'PUT',
         headers: getHeaders(),
         body: JSON.stringify(data)
@@ -131,7 +159,7 @@ const api = {
    */
   patch: async (endpoint, data = {}) => {
     try {
-      const response = await fetch(`${API_URL}${endpoint}`, {
+      const response = await trackedFetch(`${API_URL}${endpoint}`, {
         method: 'PATCH',
         headers: getHeaders(),
         body: JSON.stringify(data)
@@ -149,7 +177,7 @@ const api = {
    */
   delete: async (endpoint) => {
     try {
-      const response = await fetch(`${API_URL}${endpoint}`, {
+      const response = await trackedFetch(`${API_URL}${endpoint}`, {
         method: 'DELETE',
         headers: getHeaders()
       });
@@ -174,7 +202,7 @@ const api = {
       }
 
       // Do not set Content-Type for FormData (the browser does it automatically)
-      const response = await fetch(`${API_URL}${endpoint}`, {
+      const response = await trackedFetch(`${API_URL}${endpoint}`, {
         method: 'POST',
         headers,
         body: formData

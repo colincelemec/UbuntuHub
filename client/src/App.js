@@ -9,6 +9,7 @@ import Footer from './components/layout/Footer';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import AdminRoute from './components/auth/AdminRoute';
 import ScrollToTop from './components/common/ScrollToTop';
+import ServerWakeBanner from './components/common/ServerWakeBanner';
 
 // Pages
 import LandingPage from './pages/LandingPage';
@@ -112,6 +113,7 @@ function App() {
           </main>
           {/* Shown on every page, signed in or not: it holds the legal links */}
           <Footer />
+          <ServerWakeBanner />
         </div>
       </Router>
     </ToastProvider>
