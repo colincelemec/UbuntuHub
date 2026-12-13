@@ -959,6 +959,7 @@ export const translations = {
 
       // Reviews
       reviewsCount: { en: "reviews", fr: "avis", it: "recensioni" },
+      reviewCountOne: { en: "review", fr: "avis", it: "recensione" },
       writeReview: { en: "Write a review", fr: "Écrire un avis", it: "Scrivi una recensione" },
       yourReview: { en: "Your review", fr: "Votre avis", it: "La tua recensione" },
       rating: { en: "Rating", fr: "Note", it: "Valutazione" },

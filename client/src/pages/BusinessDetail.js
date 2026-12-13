@@ -32,14 +32,19 @@ const StarRating = ({ rating, size = 'sm' }) => (
   </div>
 );
 
+// Real buttons: the rating can be chosen with the keyboard and is announced
+// by screen readers ("4 / 5", pressed or not).
 const StarPicker = ({ value, onChange }) => (
-  <div className="star-picker">
+  <div className="star-picker" role="group" aria-label="1–5">
     {[1, 2, 3, 4, 5].map(i => (
-      <span
+      <button
+        type="button"
         key={i}
         className={`star-pick ${i <= value ? 'filled' : ''}`}
         onClick={() => onChange(i)}
-      ><Icon name="star" size={26} /></span>
+        aria-label={`${i} / 5`}
+        aria-pressed={i === value}
+      ><Icon name="star" size={26} /></button>
     ))}
   </div>
 );
@@ -331,7 +336,7 @@ const BusinessDetail = () => {
                 <a href="#recensioni" className="bd-facts__rating">
                   <StarRating rating={business.averageRating || 0} size="sm" />
                   <strong>{(business.averageRating || 0).toFixed(1)}</strong>
-                  ({reviewCount} {t('reviewsCount')})
+                  ({reviewCount} {t(reviewCount === 1 ? 'reviewCountOne' : 'reviewsCount')})
                 </a>
               ) : (
                 <span className="bd-facts__muted">{t('noRatingYet')}</span>
@@ -405,7 +410,7 @@ const BusinessDetail = () => {
                   <span className="bd-avg-score">{(business.averageRating || 0).toFixed(1)}</span>
                   <div>
                     <StarRating rating={business.averageRating || 0} size="lg" />
-                    <p className="bd-review-total">{reviewCount} {t('reviewsCount')}</p>
+                    <p className="bd-review-total">{reviewCount} {t(reviewCount === 1 ? 'reviewCountOne' : 'reviewsCount')}</p>
                   </div>
                 </div>
               )}

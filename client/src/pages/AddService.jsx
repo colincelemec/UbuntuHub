@@ -17,6 +17,7 @@ import Icon from '../components/common/Icon';
 import CitySelect from '../components/common/CitySelect';
 import { getCategoryLabel } from '../utils/categoryLabel';
 import ImageUpload from '../components/common/ImageUpload';
+import usePageMeta from '../hooks/usePageMeta';
 import '../styles/AddService.css';
 
 // Leaflet icon fix (the default paths break with bundlers)
@@ -35,6 +36,12 @@ const Recenter = ({ center, zoom }) => {
   useEffect(() => {
     if (center) map.setView(center, zoom ?? map.getZoom());
   }, [center, zoom, map]);
+  // The map is created before its card reaches its final size: Leaflet then
+  // leaves grey, untiled areas. Re-measuring once the layout settles fixes it.
+  useEffect(() => {
+    const id = setTimeout(() => map.invalidateSize(), 250);
+    return () => clearTimeout(id);
+  }, [map]);
   return null;
 };
 
@@ -59,6 +66,7 @@ const AddService = () => {
   const isEdit = Boolean(id);
   const { language } = useLanguage();
   const t = (path) => getTranslation(path, language);
+  usePageMeta({ title: t('app.addService.title'), noIndex: true });
 
   const [cities, setCities] = useState([]);
   const [categories, setCategories] = useState([]);

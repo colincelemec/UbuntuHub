@@ -31,9 +31,10 @@ const Profile = () => {
     try {
       await api.delete('/users/account');
       setConfirmDelete(false);
+      // Leave the protected page first, otherwise it redirects to /login
+      navigate('/', { replace: true });
       logout();
       toast.success(t('app.profile.deleted'));
-      navigate('/', { replace: true });
     } catch (err) {
       // e.g. the user still owns businesses: the server explains why
       setConfirmDelete(false);

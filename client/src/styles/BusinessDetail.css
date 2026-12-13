@@ -602,3 +602,17 @@
   /* No hover on touch screens: the review actions stay visible */
   .bd-review-actions { opacity: 1; }
 }
+
+/* Star picker buttons: no default button look */
+.star-pick {
+  padding: 2px;
+  border: none;
+  background: none;
+  line-height: 0;
+}
+
+.star-pick:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
