@@ -45,15 +45,23 @@ const LandingPage = () => {
   // ── Real content: best-rated listings and the directory size ──
   const [top, setTop] = useState([]);
   const [total, setTotal] = useState(null);
+  const [catCounts, setCatCounts] = useState({});
 
   useEffect(() => {
     let active = true;
     (async () => {
       try {
-        const res = await api.get('/businesses', { page: 1, limit: TOP_COUNT });
+        // One request: the list is already ordered by rating, so the first
+        // ones are the "top rated", and the whole page gives the number of
+        // listings per category (shown under each category tile).
+        const res = await api.get('/businesses', { page: 1, limit: 100 });
         if (!active) return;
-        setTop(res.data || []);
+        const list = res.data || [];
+        setTop(list.slice(0, TOP_COUNT));
         setTotal(res.pagination?.total ?? null);
+        const counts = {};
+        list.forEach(b => { const s = b.category?.slug; if (s) counts[s] = (counts[s] || 0) + 1; });
+        setCatCounts(counts);
       } catch {
         if (active) { setTop([]); setTotal(null); }
       }
@@ -238,6 +246,7 @@ const LandingPage = () => {
               <Link key={c.slug} to={`/activities?category=${c.slug}`} className="lp-cat">
                 <span className="lp-cat__img"><CategoryImage slug={c.slug} size={88} /></span>
                 <span className="lp-cat__label">{t(c.labelKey)}</span>
+                {total !== null && <span className="lp-cat__count">{catCounts[c.slug] || 0}</span>}
               </Link>
             ))}
             <Link to="/activities" className="lp-cat">

@@ -59,14 +59,8 @@ const Header = () => {
 
         {/* Desktop Navigation */}
         <nav className="header-nav desktop-nav">
-          {isLandingPage && !isAuthenticated ? (
-            // Landing Page Mode - Only Login and Register
-            <>
-              <Link to="/login" className="nav-button login-button">{t('footer.signIn')}</Link>
-              <Link to="/register" className="nav-button register-button">{t('footer.signUp')}</Link>
-              <LanguageSelector />
-            </>
-          ) : (
+          {/* Same navigation on every page: the catalogue is always one click away */}
+          {(
             // App Mode - Full Navigation
             <>
               {isAuthenticated && (
@@ -104,14 +98,7 @@ const Header = () => {
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
         <nav className="header-nav mobile-nav">
-          {isLandingPage && !isAuthenticated ? (
-            // Landing Page Mode - Only Login and Register
-            <>
-              <Link to="/login" className="nav-link" onClick={toggleMobileMenu}>{t('footer.signIn')}</Link>
-              <Link to="/register" className="nav-link" onClick={toggleMobileMenu}>{t('footer.signUp')}</Link>
-              <LanguageSelector />
-            </>
-          ) : (
+          {(
             // App Mode - Full Navigation
             <>
               {isAuthenticated && (
@@ -135,6 +122,8 @@ const Header = () => {
                   <Link to="/register" className="nav-link" onClick={toggleMobileMenu}>{t('app.nav.signup')}</Link>
                 </>
               )}
+              {/* The language can be changed from every page, on phones too */}
+              <LanguageSelector />
             </>
           )}
         </nav>

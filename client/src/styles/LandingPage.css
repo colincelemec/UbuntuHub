@@ -565,3 +565,9 @@
   }
   .lp-cat { flex: 0 0 120px; scroll-snap-align: start; }
 }
+
+.lp-cat__count {
+  margin-top: -6px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}

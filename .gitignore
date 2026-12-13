@@ -25,6 +25,8 @@ lerna-debug.log*
 *.key
 *.p12
 credentials*.json
+# OAuth files downloaded from Google Cloud (contain the client secret)
+client_secret*.json
 
 # ============================================
 # PRODUCTION BUILD
