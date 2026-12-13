@@ -9,6 +9,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { getTranslation } from '../locales/translations';
 import PasswordInput from '../components/common/PasswordInput';
 import useAuthStore from '../stores/authStore';
+import usePageMeta from '../hooks/usePageMeta';
 import '../styles/Auth.css';
 
 const Login = () => {
@@ -25,6 +26,9 @@ const Login = () => {
   const { language } = useLanguage();
   const { login, googleLogin, isLoading, error, clearError } = useAuthStore();
   const t = (path) => getTranslation(path, language);
+
+  // Its own tab title (otherwise the previous page's title stayed)
+  usePageMeta({ title: t('login.title') });
 
   const [formData, setFormData] = useState({
     email: '',

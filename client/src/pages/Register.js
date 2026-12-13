@@ -8,6 +8,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { getTranslation } from '../locales/translations';
 import PasswordInput from '../components/common/PasswordInput';
 import useAuthStore from '../stores/authStore';
+import usePageMeta from '../hooks/usePageMeta';
 import '../styles/Auth.css';
 
 const Register = () => {
@@ -15,6 +16,9 @@ const Register = () => {
   const { language } = useLanguage();
   const { register, isLoading, error, clearError } = useAuthStore();
   const t = (path) => getTranslation(path, language);
+
+  // Its own tab title (otherwise the previous page's title stayed)
+  usePageMeta({ title: t('register.title') });
 
   const [formData, setFormData] = useState({
     name: '',

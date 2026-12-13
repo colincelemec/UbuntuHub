@@ -33,3 +33,15 @@ describe('CORS', () => {
     expect(res.status).toBe(200);
   });
 });
+
+describe('Corpo della richiesta non valido', () => {
+  it('un JSON malformato riceve un 400 con un messaggio in italiano', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .set('Content-Type', 'application/json')
+      .send('{bad json');
+    expect(res.status).toBe(400);
+    expect(res.body.message).toMatch(/JSON/);
+    expect(res.body.message).not.toMatch(/Expected property name/);
+  });
+});

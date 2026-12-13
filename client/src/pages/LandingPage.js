@@ -252,6 +252,7 @@ const LandingPage = () => {
             <Link to="/activities" className="lp-cat">
               <span className="lp-cat__img"><CategoryImage slug="all" size={88} /></span>
               <span className="lp-cat__label">{t('app.activities.catAll')}</span>
+              {total !== null && <span className="lp-cat__count">{total}</span>}
             </Link>
           </div>
         </div>
