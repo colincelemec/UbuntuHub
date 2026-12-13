@@ -21,7 +21,6 @@ import BusinessDetail from './pages/BusinessDetail';
 import Admin from './pages/Admin';
 import AddService from './pages/AddService';
 import NotFound from './pages/NotFound';
-import LegalPage from './pages/LegalPage';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 
@@ -106,10 +105,6 @@ function App() {
                   </AdminRoute>
                 }
               />
-
-              {/* Legal pages: reachable from the footer on every page */}
-              <Route path="/privacy" element={<LegalPage kind="privacy" />} />
-              <Route path="/termini" element={<LegalPage kind="terms" />} />
 
               {/* Any other address */}
               <Route path="*" element={<NotFound />} />

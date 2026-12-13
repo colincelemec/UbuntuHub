@@ -1,6 +1,6 @@
 # Dockerfile for the UbuntuHub API
 # Used by docker-compose (development, which overrides the command)
-# and by Railway (production, which runs the default command below).
+# and by Render (production, which runs the default command below).
 FROM node:20-alpine
 
 # Installer dumb-init pour gérer les signaux correctement

@@ -5,7 +5,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import SignupNotice from '../components/common/SignupNotice';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getTranslation } from '../locales/translations';
 import PasswordInput from '../components/common/PasswordInput';
@@ -110,8 +109,6 @@ const Login = () => {
             locale={language}
           />
         </div>
-        {/* "Continue with Google" also creates an account the first time */}
-        <SignupNotice />
 
         <div className="auth-divider">
           <span>{t('login.or')}</span>

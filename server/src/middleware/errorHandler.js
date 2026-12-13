@@ -46,9 +46,13 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Default error
-  const statusCode = err.statusCode || 500;
-  const message = err.message || 'Erreur serveur interne';
+  // Default error. In production an unexpected (5xx) error never shows
+  // its internal message: it can reveal details of the database or code.
+  const statusCode = err.statusCode || err.status || 500;
+  const isProd = process.env.NODE_ENV === 'production';
+  const message = statusCode >= 500 && isProd
+    ? 'Errore interno del server. Riprova più tardi.'
+    : (err.message || 'Errore interno del server');
 
   res.status(statusCode).json({
     success: false,

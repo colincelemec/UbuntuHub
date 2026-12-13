@@ -395,8 +395,6 @@ export const translations = {
       fr: "S'inscrire",
       it: "Registrati"
     },
-    privacy: { en: "Privacy", fr: "Confidentialité", it: "Privacy" },
-    terms: { en: "Terms of use", fr: "Conditions d'utilisation", it: "Termini d'uso" },
     contact: { en: "Contact", fr: "Contact", it: "Contatti" }
   },
 
@@ -450,30 +448,6 @@ export const translations = {
     },
     requestNew: { en: "Request a new link", fr: "Demander un nouveau lien", it: "Richiedi un nuovo link" },
     error: { en: "Something went wrong. Try again.", fr: "Une erreur est survenue. Réessayez.", it: "Si è verificato un errore. Riprova." }
-  },
-
-  // LEGAL PAGES (content still to be written)
-  legal: {
-    privacyTitle: { en: "Privacy policy", fr: "Politique de confidentialité", it: "Informativa sulla privacy" },
-    termsTitle: { en: "Terms of use", fr: "Conditions d'utilisation", it: "Termini d'uso" },
-    italianOnly: {
-      en: "This page is currently available in Italian only.",
-      fr: "Cette page n'est pour l'instant disponible qu'en italien.",
-      it: ""
-    },
-    signupNotice: {
-      en: "By signing up you accept the",
-      fr: "En vous inscrivant, vous acceptez les",
-      it: "Registrandoti accetti i"
-    },
-    signupNoticeAnd: {
-      en: "and confirm you have read the",
-      fr: "et confirmez avoir lu la",
-      it: "e confermi di aver letto l'"
-    },
-    back: { en: "Back to home", fr: "Retour à l'accueil", it: "Torna alla home" },
-    privacyLink: { en: "Privacy policy", fr: "politique de confidentialité", it: "Informativa sulla privacy" },
-    termsLink: { en: "Terms of use", fr: "conditions d'utilisation", it: "Termini d'uso" }
   },
 
   // COMMON

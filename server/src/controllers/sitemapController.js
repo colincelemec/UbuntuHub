@@ -53,12 +53,6 @@ exports.getSitemap = async (req, res) => {
       { loc: `${SITE_URL}/login`, changefreq: 'monthly', priority: '0.3' },
 
       // Static pages
-      // Legal pages (the routes that really exist in the React app)
-      ...['privacy', 'termini'].map(page => ({
-        loc: `${SITE_URL}/${page}`,
-        changefreq: 'yearly',
-        priority: '0.2',
-      })),
 
       // Directory filtered by city: one landing page per city
       ...cities.map(c => ({

@@ -47,21 +47,29 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:3000')
   .map(o => o.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
-app.use(cors({
-  origin: (origin, callback) => {
-    // No origin = server-to-server call, curl, mobile app: allowed
-    if (!origin) return callback(null, true);
-    const clean = origin.replace(/\/$/, '');
-    if (allowedOrigins.includes(clean)) return callback(null, true);
-    // Vercel preview deployments of the same project
-    if (/^https:\/\/[\w-]+\.vercel\.app$/.test(clean) && process.env.ALLOW_VERCEL_PREVIEWS === 'true') {
-      return callback(null, true);
-    }
-    return callback(new Error(`Origine non autorizzata dal CORS: ${origin}`));
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+app.use(cors((req, callback) => {
+  const options = {
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+  };
+  const origin = req.header('Origin');
+  // No origin = server-to-server call, curl, mobile app: allowed
+  if (!origin) return callback(null, { ...options, origin: true });
+  const clean = origin.replace(/\/$/, '');
+  // Same origin as the API itself (its own pages): not a cross-site request
+  const self = `${req.protocol}://${req.get('host')}`;
+  if (allowedOrigins.includes(clean) || clean === self) {
+    return callback(null, { ...options, origin: true });
+  }
+  // Vercel preview deployments of the same project
+  if (/^https:\/\/[\w-]+\.vercel\.app$/.test(clean) && process.env.ALLOW_VERCEL_PREVIEWS === 'true') {
+    return callback(null, { ...options, origin: true });
+  }
+  // Refused before reaching any route: answered with 403, not 500
+  const err = new Error(`Origine non autorizzata: ${origin}`);
+  err.statusCode = 403;
+  return callback(err);
 }));
 
 // Response compression
