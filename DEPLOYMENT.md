@@ -195,7 +195,7 @@ In the API service → **Variables** tab → **New Variable** for each:
 | `JWT_EXPIRES_IN` | `7d` | session lifetime |
 | `CLIENT_URL` | `https://ubuntuhub.com,https://www.ubuntuhub.com` | see box below |
 | `GOOGLE_CLIENT_ID` | the same OAuth client ID as `REACT_APP_GOOGLE_CLIENT_ID` | ⚠️ without it Google sign-in answers 503 |
-| `EMAIL_FROM` | `UbuntuHub <no-reply@ubuntuhub.com>` | |
+| `EMAIL_FROM` | `UbuntuHub <ubuntuhubservice@gmail.com>` | |
 | `SMTP_HOST` | `smtp-relay.brevo.com` | step 8 |
 | `SMTP_PORT` | `587` | |
 | `SMTP_USER` | provided by Brevo | |
@@ -376,7 +376,7 @@ SMTP_HOST = smtp-relay.brevo.com
 SMTP_PORT = 587
 SMTP_USER = (your Brevo login)
 SMTP_PASS = (the generated SMTP key)
-EMAIL_FROM = UbuntuHub <no-reply@ubuntuhub.com>
+EMAIL_FROM = UbuntuHub <ubuntuhubservice@gmail.com>
 ```
 
 5. **Authenticate your domain** in Brevo (add the SPF and DKIM records to your

@@ -83,7 +83,7 @@ async function verifyConnection() {
   }
 }
 
-const FROM = process.env.EMAIL_FROM || `${BRAND} <no-reply@ubuntuhub.com>`;
+const FROM = process.env.EMAIL_FROM || `${BRAND} <ubuntuhubservice@gmail.com>`;
 
 /**
  * Shared HTML wrapper (responsive, compatible with mail clients)
@@ -143,7 +143,7 @@ function tr(key, lang) {
   return (dict[key] && (dict[key][lang] || dict[key].en)) || '';
 }
 
-// "UbuntuHub <ubuntuhub@gmail.com>" → { name, email }
+// "UbuntuHub <ubuntuhubservice@gmail.com>" → { name, email }
 const parseFrom = (from) => {
   const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(from || '');
   return m ? { name: m[1] || BRAND, email: m[2] } : { name: BRAND, email: String(from || '').trim() };

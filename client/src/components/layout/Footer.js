@@ -9,7 +9,7 @@ import { getTranslation } from '../../locales/translations';
 import '../../styles/Footer.css';
 
 // Public contact address (REACT_APP_CONTACT_EMAIL can override it)
-const CONTACT_EMAIL = process.env.REACT_APP_CONTACT_EMAIL || 'ubuntuhub@gmail.com';
+const CONTACT_EMAIL = process.env.REACT_APP_CONTACT_EMAIL || 'ubuntuhubservice@gmail.com';
 
 const Footer = () => {
   const { language } = useLanguage();

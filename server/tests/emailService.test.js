@@ -12,7 +12,7 @@ describe('emailService — Brevo API', () => {
     process.env = {
       ...ORIGINAL_ENV,
       BREVO_API_KEY: 'xkeysib-test-key',
-      EMAIL_FROM: 'UbuntuHub <ubuntuhub@gmail.com>',
+      EMAIL_FROM: 'UbuntuHub <ubuntuhubservice@gmail.com>',
       CLIENT_URL: 'https://ubuntu-hub.vercel.app,https://www.example.com',
     };
     fetchMock = jest.fn().mockResolvedValue({ ok: true, status: 201, json: async () => ({ messageId: '<abc@brevo>' }) });
@@ -35,7 +35,7 @@ describe('emailService — Brevo API', () => {
     expect(url).toBe('https://api.brevo.com/v3/smtp/email');
     expect(options.headers['api-key']).toBe('xkeysib-test-key');
     const body = JSON.parse(options.body);
-    expect(body.sender).toEqual({ name: 'UbuntuHub', email: 'ubuntuhub@gmail.com' });
+    expect(body.sender).toEqual({ name: 'UbuntuHub', email: 'ubuntuhubservice@gmail.com' });
     expect(body.to).toEqual([{ email: 'mario@example.com' }]);
     // The link uses the FIRST site address only
     expect(body.htmlContent).toContain('https://ubuntu-hub.vercel.app/reset-password?token=' + 'a'.repeat(64));
