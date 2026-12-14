@@ -736,12 +736,12 @@ export const translations = {
       whatsapp: { en: "WhatsApp", fr: "WhatsApp", it: "WhatsApp" },
 
       imagesHelp: {
-        en: "Paste image links (logo and cover). Direct uploads are coming soon.",
-        fr: "Collez des liens d'images (logo et couverture). L'envoi de fichiers arrive bientôt.",
-        it: "Incolla i link delle immagini (logo e copertina). Il caricamento file arriverà presto."
+        en: "Add a logo and a cover photo: they make your listing much easier to recognise.",
+        fr: "Ajoutez un logo et une photo de couverture : votre fiche sera bien plus facile à reconnaître.",
+        it: "Aggiungi un logo e una foto di copertina: la tua scheda sarà molto più riconoscibile."
       },
-      logo: { en: "Logo URL", fr: "URL du logo", it: "URL del logo" },
-      cover: { en: "Cover image URL", fr: "URL de l'image de couverture", it: "URL immagine di copertina" },
+      logo: { en: "Logo", fr: "Logo", it: "Logo" },
+      cover: { en: "Cover photo", fr: "Photo de couverture", it: "Foto di copertina" },
 
       cancel: { en: "Cancel", fr: "Annuler", it: "Annulla" },
       submit: { en: "Publish service", fr: "Publier le service", it: "Pubblica il servizio" },
