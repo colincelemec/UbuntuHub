@@ -20,28 +20,16 @@
   align-items: center;
 }
 
-.header-logo .brand {
-  /* Aligns the logo and the name on the same line */
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
+/* Logotype: hand-drawn letters, one Adinkra symbol per letter
+   (simplified version in the header; see brand/charte-graphique.html) */
+.brand-logo {
+  display: block;
+  height: 28px;
+  width: auto;
 }
-
-/* Wordmark: Outfit 800, two colours (dark "Ubuntu", terracotta "Hub") */
-.brand-name {
-  font-family: 'Outfit', var(--font-base);
-  font-weight: 800;
-  font-size: 1.6rem;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.brand-name__a { color: var(--color-text-bright); }
-.brand-name__b { color: var(--color-primary); }
 
 @media (max-width: 620px) {
-  .brand-name { font-size: 1.35rem; }
+  .brand-logo { height: 24px; }
 }
 
 .header-logo a {
@@ -173,19 +161,6 @@
   }
 }
 
-/* ============================================
-   SYMBOL NEXT TO THE NAME (inline SVG, see BrandMark.jsx)
-   ============================================ */
-.logo-img {
-  display: block;
-  flex-shrink: 0;
-}
-
-.header-logo .brand { gap: 6px; }
-
-@media (max-width: 620px) {
-  .logo-img { height: 32px; width: 32px; }
-}
 
 /* ── Logout dialog: the account being signed out ── */
 .logout-account {

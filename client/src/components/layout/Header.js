@@ -6,7 +6,6 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import LanguageSelector from '../common/LanguageSelector';
 import ConfirmDialog from '../common/ConfirmDialog';
-import BrandMark from '../common/BrandMark';
 import useAuthStore from '../../stores/authStore';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { getTranslation } from '../../locales/translations';
@@ -43,12 +42,15 @@ const Header = () => {
         <div className="header-logo">
           <Link to={isAuthenticated ? "/dashboard" : "/"}>
             {/* Not an <h1>: each page already has its own main heading */}
-            <span className="brand">
-              <BrandMark className="logo-img" size={38} />
-              <span className="brand-name">
-                <span className="brand-name__a">Ubuntu</span><span className="brand-name__b">Hub</span>
-              </span>
-            </span>
+            {/* Hand-drawn Adinkra logotype, simplified version for small sizes
+                (full version and sources: brand/logo/) */}
+            <img
+              src="/logo-simple.svg"
+              alt="UbuntuHub"
+              className="brand-logo"
+              width="221"
+              height="28"
+            />
           </Link>
         </div>
 

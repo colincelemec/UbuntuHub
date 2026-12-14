@@ -12,12 +12,6 @@
 /* The motif band replaces the top border */
 .footer .motif-band { height: 8px; background-size: 10px 8px; }
 
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .footer-inner {
   max-width: 1100px;
   margin: 0 auto;
