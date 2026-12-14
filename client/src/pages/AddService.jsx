@@ -18,6 +18,7 @@ import CitySelect from '../components/common/CitySelect';
 import { getCategoryLabel } from '../utils/categoryLabel';
 import ImageUpload from '../components/common/ImageUpload';
 import usePageMeta from '../hooks/usePageMeta';
+import api from '../services/api';
 import '../styles/AddService.css';
 
 // Leaflet icon fix (the default paths break with bundlers)
@@ -64,6 +65,8 @@ const AddService = () => {
   const { id } = useParams();
   const location = useLocation();
   const isEdit = Boolean(id);
+  // Only internal paths, as on the login page
+  const returnTo = /^\/(?![/\\])/.test(location.state?.from || '') ? location.state.from : '/dashboard';
   const { language } = useLanguage();
   const t = (path) => getTranslation(path, language);
   usePageMeta({ title: t('app.addService.title'), noIndex: true });
@@ -127,6 +130,13 @@ const AddService = () => {
           // Fallback: no routing state (e.g. after a refresh) → look in my own businesses
           const res = await businessService.getMyBusinesses();
           biz = (res.data || []).find(b => b.id === id);
+        }
+        if (!biz) {
+          // An administrator editing someone else's listing (after a refresh)
+          try {
+            const res = await api.get('/admin/businesses', { limit: 100 });
+            biz = (res.data?.businesses || []).find(b => b.id === id);
+          } catch { /* not an admin: the "not found" message below applies */ }
         }
         if (!biz) { setServerError(t('app.addService.notFound')); return; }
         setForm({
@@ -283,7 +293,8 @@ const AddService = () => {
         await businessService.createBusiness(payload);
       }
       setSuccess(true);
-      setTimeout(() => navigate('/dashboard'), 1600);
+      // Back where the form was opened from (the admin panel or the dashboard)
+      setTimeout(() => navigate(returnTo), 1600);
     } catch (err) {
       setServerError(err.message);
       // The server reports which fields are at fault: we highlight them
@@ -496,7 +507,7 @@ const AddService = () => {
           </section>
 
           <div className="as-actions">
-            <button type="button" className="as-btn as-btn--ghost" onClick={() => navigate('/dashboard')}>
+            <button type="button" className="as-btn as-btn--ghost" onClick={() => navigate(returnTo)}>
               {t('app.addService.cancel')}
             </button>
             <button type="submit" className="as-btn as-btn--primary" disabled={submitting || loadingMeta}>

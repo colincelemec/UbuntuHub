@@ -5,6 +5,7 @@
 // ============================================
 
 import React, { useEffect, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import adminService from '../services/adminService';
 import useAuthStore from '../stores/authStore';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -34,6 +35,7 @@ const Admin = () => {
   const { user } = useAuthStore();
   const { language } = useLanguage();
   const toast = useToast();
+  const navigate = useNavigate();
   const t = (path) => getTranslation(path, language);
 
   usePageMeta({ title: t('app.nav.admin'), noIndex: true });
@@ -285,6 +287,14 @@ const Admin = () => {
                     </td>
                     <td data-label={t('app.admin.colCreated')}>{fmtDate(b.createdAt)}</td>
                     <td data-label={t('app.admin.colActions')} className="ad-actions">
+                      {/* Correct a listing (name, address, contacts…): same form as the
+                          owner's, opened with the listing's data; back here after saving */}
+                      <button
+                        className="ad-btn ad-btn--text"
+                        onClick={() => navigate(`/edit-service/${b.id}`, { state: { business: b, from: '/admin' } })}
+                      >
+                        <Icon name="pen" size={14} /> {t('app.admin.actEdit')}
+                      </button>
                       {/* The badge: the team has checked this listing */}
                       {b.isVerified ? (
                         <button className="ad-btn ad-btn--text" onClick={() => askRevokeBadge(b)}>

@@ -578,6 +578,7 @@ export const translations = {
       actReject: { en: "Reject", fr: "Rejeter", it: "Rifiuta" },
       actSuspend: { en: "Suspend", fr: "Suspendre", it: "Sospendi" },
       actPending: { en: "Set pending", fr: "Mettre en attente", it: "In attesa" },
+      actEdit: { en: "Edit", fr: "Modifier", it: "Modifica" },
       actChangeRole: { en: "Change role", fr: "Changer le rôle", it: "Cambia ruolo" },
       actDeleteUser: { en: "Delete user", fr: "Supprimer l'utilisateur", it: "Elimina utente" },
       actDeleteReview: { en: "Delete review", fr: "Supprimer l'avis", it: "Elimina recensione" },

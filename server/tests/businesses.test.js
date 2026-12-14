@@ -249,3 +249,46 @@ describe('PATCH /api/businesses/:id/verify', () => {
     expect(mockPrisma.business.update).not.toHaveBeenCalled();
   });
 });
+
+// ── Correcting a listing (owner or administrator) ──
+describe('PUT /api/businesses/:id', () => {
+  const jwt = require('jsonwebtoken');
+  const tokenFor = (id) => jwt.sign({ id }, process.env.JWT_SECRET);
+  const listing = { ...sampleBusiness, ownerId: 'owner_1' };
+  const body = {
+    name: 'Asmara', description: 'Ristorante eritreo ed etiope nel quartiere Esquilino.',
+    cityId: 'city_1', categoryId: 'cat_1', address: 'Via Cernaia 36',
+  };
+
+  it('un amministratore può correggere la scheda di un altro (200)', async () => {
+    mockPrisma.user.findUnique.mockResolvedValue({ id: 'admin_1', role: 'ADMIN', isVerified: true });
+    mockPrisma.business.findUnique.mockResolvedValue(listing);
+    mockPrisma.business.update.mockResolvedValue({ ...listing, name: 'Asmara' });
+
+    const res = await request(app)
+      .put('/api/businesses/biz_1')
+      .set('Authorization', `Bearer ${tokenFor('admin_1')}`)
+      .send({ ...body, status: 'VERIFIED', isVerified: true, ownerId: 'admin_1' });
+
+    expect(res.status).toBe(200);
+    const { data } = mockPrisma.business.update.mock.calls[0][0];
+    expect(data.name).toBe('Asmara');
+    // The allow-list still applies: no status, badge or owner change this way
+    expect(data.status).toBeUndefined();
+    expect(data.isVerified).toBeUndefined();
+    expect(data.ownerId).toBeUndefined();
+  });
+
+  it('un altro utente non può modificarla (403)', async () => {
+    mockPrisma.user.findUnique.mockResolvedValue({ id: 'user_9', role: 'USER', isVerified: true });
+    mockPrisma.business.findUnique.mockResolvedValue(listing);
+
+    const res = await request(app)
+      .put('/api/businesses/biz_1')
+      .set('Authorization', `Bearer ${tokenFor('user_9')}`)
+      .send(body);
+
+    expect(res.status).toBe(403);
+    expect(mockPrisma.business.update).not.toHaveBeenCalled();
+  });
+});
