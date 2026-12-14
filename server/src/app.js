@@ -36,6 +36,19 @@ const app = express();
 // the proxy IP and throttles everyone together (or throws).
 app.set('trust proxy', 1);
 
+// Query strings: flat values only. The default parser turns
+// "?city[$ne]=x" into an object, which then reaches Prisma and crashes the
+// request (500). With the simple parser and the normaliser below, every
+// query parameter is a plain string (first value kept when repeated).
+app.set('query parser', 'simple');
+app.use((req, res, next) => {
+  for (const [key, value] of Object.entries(req.query)) {
+    if (Array.isArray(value)) req.query[key] = String(value[0]);
+    else if (value !== null && typeof value === 'object') delete req.query[key];
+  }
+  next();
+});
+
 // Security headers via Helmet
 app.use(helmet());
 

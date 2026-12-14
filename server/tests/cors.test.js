@@ -45,3 +45,28 @@ describe('Corpo della richiesta non valido', () => {
     expect(res.body.message).not.toMatch(/Expected property name/);
   });
 });
+
+describe('Parametri di ricerca manipolati', () => {
+  it('"?city[$ne]=x" non arriva a Prisma come oggetto (niente 500)', async () => {
+    mockPrisma.business.findMany.mockResolvedValue([]);
+    mockPrisma.business.count.mockResolvedValue(0);
+
+    const res = await request(app).get('/api/businesses?city[$ne]=x&category[gt]=');
+
+    expect(res.status).toBe(200);
+    const where = mockPrisma.business.findMany.mock.calls[0][0].where;
+    // Either a plain string or nothing at all — never an object with operators
+    expect(typeof (where.city?.slug ?? '')).toBe('string');
+    expect(typeof (where.category?.slug ?? '')).toBe('string');
+  });
+
+  it('un parametro ripetuto vale come stringa singola', async () => {
+    mockPrisma.business.findMany.mockResolvedValue([]);
+    mockPrisma.business.count.mockResolvedValue(0);
+
+    const res = await request(app).get('/api/businesses?city=milano&city=roma');
+
+    expect(res.status).toBe(200);
+    expect(mockPrisma.business.findMany.mock.calls[0][0].where.city).toEqual({ slug: 'milano' });
+  });
+});
