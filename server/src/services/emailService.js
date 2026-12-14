@@ -1,7 +1,12 @@
 // ============================================
-// Email service — Nodemailer
-// Sends the transactional emails (welcome, listing status).
-// When SMTP is not configured (dev), the email is printed to the console
+// Email service
+// Sends the transactional emails (welcome, listing status, password reset).
+//
+// Two ways to send, chosen automatically:
+//  1. BREVO_API_KEY set → Brevo's HTTP API (HTTPS, port 443). Required on
+//     Render's free plan, which blocks outgoing SMTP (ports 25/465/587).
+//  2. Otherwise SMTP_* set → Nodemailer over SMTP (local, paid hosting).
+// When neither is configured (dev), the email is printed to the console
 // instead of being sent, so development is never blocked.
 // ============================================
 
@@ -30,12 +35,15 @@ const smtpHost = process.env.SMTP_HOST;
 const smtpUser = process.env.SMTP_USER;
 const smtpPass = process.env.SMTP_PASS;
 
-const isConfigured = Boolean(
+const brevoApiKey = process.env.BREVO_API_KEY;
+const useBrevoApi = Boolean(brevoApiKey && !isPlaceholder(brevoApiKey));
+const smtpConfigured = Boolean(
   smtpHost && !isPlaceholder(smtpUser) && !isPlaceholder(smtpPass)
 );
+const isConfigured = useBrevoApi || smtpConfigured;
 
 let transporter = null;
-if (isConfigured) {
+if (!useBrevoApi && smtpConfigured) {
   transporter = nodemailer.createTransport({
     host: smtpHost,
     port: parseInt(process.env.SMTP_PORT || '587', 10),
@@ -44,6 +52,10 @@ if (isConfigured) {
       user: smtpUser,
       pass: smtpPass,
     },
+    // Fail fast: a blocked port otherwise hangs for minutes, silently
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
   });
 } else if (smtpHost && (isPlaceholder(smtpUser) || isPlaceholder(smtpPass))) {
   // Tricky case: the variables exist but still hold the example values
@@ -62,6 +74,7 @@ async function verifyConnection() {
   if (!isConfigured) {
     return { ok: false, reason: 'SMTP non configuré (ou valeurs d\'exemple)' };
   }
+  if (useBrevoApi) return { ok: true, via: 'Brevo API' };
   try {
     await transporter.verify();
     return { ok: true };
@@ -130,32 +143,71 @@ function tr(key, lang) {
   return (dict[key] && (dict[key][lang] || dict[key].en)) || '';
 }
 
+// "UbuntuHub <ubuntuhub@gmail.com>" → { name, email }
+const parseFrom = (from) => {
+  const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(from || '');
+  return m ? { name: m[1] || BRAND, email: m[2] } : { name: BRAND, email: String(from || '').trim() };
+};
+
+// Brevo transactional email over HTTPS (works where SMTP ports are blocked)
+async function sendWithBrevoApi({ to, subject, html, text }) {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': brevoApiKey,
+      'content-type': 'application/json',
+      accept: 'application/json',
+    },
+    body: JSON.stringify({
+      sender: parseFrom(FROM),
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+      textContent: text,
+    }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(`Brevo API ${res.status}: ${body.message || body.code || 'errore sconosciuto'}`);
+    err.status = res.status;
+    throw err;
+  }
+  return body.messageId || 'brevo';
+}
+
 /**
  * Low-level send. Returns true when sent or printed without error.
  */
 async function send({ to, subject, html, text }) {
   if (!isConfigured) {
-    // Dev mode: no SMTP → log the email instead of sending it
+    // Dev mode: no email provider → log the email instead of sending it
     console.log('\n📧 [EMAIL - mode dev, SMTP non configuré]');
     console.log('   To:', to);
     console.log('   Subject:', subject);
     if (text) console.log('   Text:', text);
-    console.log('   (Configurez SMTP_* dans .env pour un envoi réel)\n');
+    console.log('   (Configurez BREVO_API_KEY ou SMTP_* pour un envoi réel)\n');
     return false;
   }
   try {
-    const info = await transporter.sendMail({ from: FROM, to, subject, html, text });
-    console.log(`📧 Email envoyé à ${to} — « ${subject} » (id: ${info.messageId})`);
+    const id = useBrevoApi
+      ? await sendWithBrevoApi({ to, subject, html, text })
+      : (await transporter.sendMail({ from: FROM, to, subject, html, text })).messageId;
+    console.log(`📧 Email envoyé à ${to} — « ${subject} » (id: ${id}, via ${useBrevoApi ? 'Brevo API' : 'SMTP'})`);
     return true;
   } catch (error) {
-    // A send failure must not fail the sign-up, but it must be clearly
+    // A send failure must not fail the request, but it must be clearly
     // visible in the logs: otherwise the problem goes unnoticed.
     console.error(`\n❌ Échec de l'envoi de l'email à ${to}`);
     console.error(`   Sujet : ${subject}`);
     console.error(`   Cause : ${error.message}`);
-    if (/auth|credential|username|password/i.test(error.message)) {
-      console.error('   → Identifiants SMTP refusés. Avec Gmail, un mot de passe');
-      console.error('     d\'application est obligatoire (pas le mot de passe du compte).\n');
+    if (/ETIMEDOUT|timeout|ECONNREFUSED|ENETUNREACH/i.test(error.message)) {
+      console.error('   → Le serveur SMTP est injoignable. Sur l\'offre gratuite de Render,');
+      console.error('     les ports SMTP sont bloqués : utilisez BREVO_API_KEY (API HTTP).\n');
+    } else if (error.status === 401) {
+      console.error('   → Clé API Brevo refusée, ou adresse IP non autorisée');
+      console.error('     (Brevo → Security → Authorised IPs).\n');
+    } else if (/auth|credential|username|password/i.test(error.message)) {
+      console.error('   → Identifiants SMTP refusés.\n');
     } else {
       console.error('');
     }

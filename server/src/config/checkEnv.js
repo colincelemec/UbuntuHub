@@ -59,7 +59,7 @@ function checkEnv() {
   }
 
   // ── Emails ──
-  if (isProduction && !process.env.SMTP_HOST) {
+  if (isProduction && !process.env.SMTP_HOST && !process.env.BREVO_API_KEY) {
     warnings.push('SMTP non configuré : les emails seront seulement affichés dans les logs.');
   }
 
