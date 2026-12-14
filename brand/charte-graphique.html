@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UbuntuHub — Charte graphique</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5/index.css" rel="stylesheet">
+<style>
+:root{--terra:#b4552d;--amber:#e0932f;--ink:#1d130b;--cream:#f7f1ea;--paper:#fdfaf6;--line:#ece2d6;--muted:#786858;--text:#33261c;
+--motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M0 16L10 2 20 16z' fill='%23b4552d'/%3E%3Cpath d='M5 16L10 9 15 16z' fill='%23e0932f'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:'Mona Sans Variable','Mona Sans',-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Outfit,sans-serif;color:var(--ink);letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;margin:0 0 12px}
+h2{font-size:1.8rem;font-weight:700;margin:0 0 8px}
+h3{font-size:1.1rem;font-weight:700;margin:24px 0 8px}
+.band{height:12px;background-image:var(--motif);background-size:15px 12px;background-repeat:repeat-x}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+header.cover{background:var(--ink);color:var(--cream);padding:64px 0 56px}
+header.cover h1{color:var(--cream)} header.cover p{color:#cbb9a6;max-width:60ch;margin:0}
+.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600;margin:0 0 10px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 24px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.stage{border-radius:12px;padding:36px;display:flex;align-items:center;justify-content:center;min-height:170px;border:1px solid var(--line)}
+.stage.light{background:var(--paper)}.stage.dark{background:var(--ink);border-color:var(--ink)}.stage.cream{background:var(--cream)}
+.cap{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.sw .chip{height:110px;display:flex;align-items:flex-end;padding:12px;font-family:Outfit;font-weight:700;font-size:1.05rem}
+.sw .meta{padding:12px 14px;font-size:.88rem}.sw .meta b{font-family:Outfit;color:var(--ink)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--cream);padding:1px 5px;border-radius:4px}
+.ratio{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.do,.dont{border-radius:12px;padding:18px 20px;border:1px solid var(--line);background:#fff}
+.do h3,.dont h3{margin-top:0}.do h3{color:#2e7d32}.dont h3{color:#c0392b}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--cream);font-family:Outfit;color:var(--ink)}
+.type-sample{font-family:Outfit;color:var(--ink)}
+.post{aspect-ratio:1/1;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.post.story{aspect-ratio:9/16}
+.pill{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:999px;font-weight:600}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.85rem}
+.dont-box{position:relative}.dont-box::after{content:'✕';position:absolute;top:10px;right:14px;color:#c0392b;font-weight:700}
+</style>
+</head>
+<body>
+<header class="cover"><div class="wrap">
+  <div style="margin-bottom:28px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 291 64" width="260"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#f7f1ea"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g><path d="M77.62 44.484Q73.66 44.484 70.646 42.834Q67.632 41.184 65.96000000000001 38.236Q64.288 35.288 64.288 31.548000000000002V12.804000000000002H72.12V32.120000000000005Q72.12 33.792 72.846 35.002Q73.572 36.212 74.826 36.85Q76.08 37.488 77.62 37.488Q79.20400000000001 37.488 80.392 36.85Q81.58 36.212 82.28399999999999 35.024Q82.988 33.836 82.988 32.164V12.804000000000002H90.908V31.592Q90.908 35.332 89.23599999999999 38.257999999999996Q87.564 41.184 84.594 42.834Q81.624 44.484 77.62 44.484Z M107.32 44.44Q105.252 44.44 103.49199999999999 43.604Q102.69999999999999 43.252 101.996 42.768V44.0H94.51599999999999V11.924H102.172V23.496000000000002Q102.788 23.056 103.53599999999999 22.748Q105.29599999999999 22.044 107.32 22.044Q110.44399999999999 22.044 112.82 23.474Q115.196 24.904 116.538 27.456000000000003Q117.88 30.008000000000003 117.88 33.264Q117.88 36.476 116.538 39.006Q115.196 41.536 112.82 42.988Q110.44399999999999 44.44 107.32 44.44ZM105.95599999999999 37.62Q107.18799999999999 37.62 108.13399999999999 37.048Q109.07999999999998 36.476 109.60799999999999 35.486000000000004Q110.136 34.496 110.136 33.22Q110.136 31.988 109.60799999999999 30.998Q109.07999999999998 30.008000000000003 108.112 29.436Q107.14399999999999 28.864 105.91199999999999 28.864Q104.67999999999999 28.864 103.734 29.436Q102.788 30.008000000000003 102.25999999999999 30.976000000000003Q101.73199999999999 31.944000000000003 101.73199999999999 33.22Q101.73199999999999 34.54 102.25999999999999 35.53Q102.788 36.52 103.756 37.07Q104.72399999999999 37.62 105.95599999999999 37.62Z M130.024 44.484Q126.988 44.484 124.63399999999999 43.274Q122.27999999999999 42.064 120.93799999999999 39.885999999999996Q119.59599999999999 37.708 119.59599999999999 34.936V22.484H127.252V34.936Q127.252 35.816 127.60399999999998 36.476Q127.95599999999999 37.136 128.572 37.488Q129.188 37.84 130.024 37.84Q131.256 37.84 132.026 37.048Q132.796 36.256 132.796 34.936V22.484H140.452V34.936Q140.452 37.752 139.132 39.908Q137.81199999999998 42.064 135.45799999999997 43.274Q133.10399999999998 44.484 130.024 44.484Z M157.436 44.0V31.856Q157.436 30.36 156.55599999999998 29.502Q155.676 28.644 154.312 28.644Q153.388 28.644 152.662 29.04Q151.936 29.436 151.54000000000002 30.14Q151.144 30.844 151.144 31.856V44.0H143.488V22.484H151.144V23.892Q151.76 23.452 152.464 23.056Q154.444 22.044 156.996 22.044Q159.328 22.044 161.154 23.122Q162.98 24.200000000000003 164.036 26.004Q165.09199999999998 27.808 165.09199999999998 30.096V44.0Z M171.208 44.0V28.864H166.456V22.484H171.208V13.596H178.86399999999998V22.484H183.61599999999999V28.864H178.86399999999998V44.0Z M195.27599999999998 44.484Q192.23999999999998 44.484 189.88599999999997 43.274Q187.53199999999998 42.064 186.19 39.885999999999996Q184.84799999999998 37.708 184.84799999999998 34.936V22.484H192.504V34.936Q192.504 35.816 192.856 36.476Q193.208 37.136 193.824 37.488Q194.44 37.84 195.27599999999998 37.84Q196.50799999999998 37.84 197.278 37.048Q198.048 36.256 198.048 34.936V22.484H205.70399999999998V34.936Q205.70399999999998 37.752 204.384 39.908Q203.064 42.064 200.70999999999998 43.274Q198.356 44.484 195.27599999999998 44.484Z" fill="#f7f1ea"/><path d="M210.14799999999997 44.0V12.804000000000002H218.02399999999997V24.728H229.24399999999997V12.804000000000002H237.11999999999998V44.0H229.24399999999997V31.328000000000003H218.02399999999997V44.0Z M251.11199999999997 44.484Q248.07599999999996 44.484 245.72199999999998 43.274Q243.36799999999997 42.064 242.02599999999995 39.885999999999996Q240.68399999999997 37.708 240.68399999999997 34.936V22.484H248.33999999999997V34.936Q248.33999999999997 35.816 248.69199999999998 36.476Q249.04399999999998 37.136 249.65999999999997 37.488Q250.27599999999998 37.84 251.11199999999997 37.84Q252.34399999999997 37.84 253.11399999999998 37.048Q253.88399999999996 36.256 253.88399999999996 34.936V22.484H261.53999999999996V34.936Q261.53999999999996 37.752 260.21999999999997 39.908Q258.9 42.064 256.546 43.274Q254.19199999999998 44.484 251.11199999999997 44.484Z M277.38 44.44Q275.312 44.44 273.552 43.604Q272.76 43.252 272.056 42.768V44.0H264.576V11.924H272.23199999999997V23.496000000000002Q272.848 23.056 273.596 22.748Q275.356 22.044 277.38 22.044Q280.504 22.044 282.88 23.474Q285.256 24.904 286.59799999999996 27.456000000000003Q287.94 30.008000000000003 287.94 33.264Q287.94 36.476 286.59799999999996 39.006Q285.256 41.536 282.88 42.988Q280.504 44.44 277.38 44.44ZM276.016 37.62Q277.248 37.62 278.19399999999996 37.048Q279.14 36.476 279.668 35.486000000000004Q280.19599999999997 34.496 280.19599999999997 33.22Q280.19599999999997 31.988 279.668 30.998Q279.14 30.008000000000003 278.172 29.436Q277.204 28.864 275.972 28.864Q274.74 28.864 273.794 29.436Q272.848 30.008000000000003 272.32 30.976000000000003Q271.792 31.944000000000003 271.792 33.22Q271.792 34.54 272.32 35.53Q272.848 36.52 273.81600000000003 37.07Q274.784 37.62 276.016 37.62Z" fill="#e0932f"/></svg></div>
+  <p class="kicker">Charte graphique · version 1.0 · décembre 2026</p>
+  <h1>L'identité visuelle d'UbuntuHub</h1>
+  <p>Direction « motif signature » : une base sobre et chaleureuse, et un motif géométrique inspiré des textiles africains, utilisé avec parcimonie. Ce document dit quoi utiliser, où, et ce qu'il faut éviter.</p>
+</div></header>
+<div class="band"></div>
+
+<main class="wrap">
+
+<section>
+  <p class="kicker">01 · Essence</p>
+  <h2>Ce que la marque doit faire ressentir</h2>
+  <p class="lead">UbuntuHub est un catalogue gratuit des activités de la diaspora africaine en Italie. L'identité doit inspirer confiance (c'est un annuaire vérifié), rester chaleureuse (c'est une communauté) et ne jamais tomber dans le cliché.</p>
+  <div class="grid g3">
+    <div class="card"><h3 style="margin-top:0">Sobre</h3>Beaucoup de blanc cassé, peu de couleurs à la fois, un seul élément décoratif : le motif.</div>
+    <div class="card"><h3 style="margin-top:0">Chaleureuse</h3>Terracotta et ambre, les couleurs de la terre et du soleil, sur un fond crème plutôt qu'un blanc froid.</div>
+    <div class="card"><h3 style="margin-top:0">Factuelle</h3>On montre de vraies activités, de vraies adresses, de vraies photos. Aucune promesse qui n'existe pas sur le site.</div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">02 · Logo</p>
+  <h2>Symbole, logotype et versions</h2>
+  <p class="lead">Le symbole est une <b>épingle de carte</b> (on trouve des activités sur une carte) qui porte <b>deux lignes en zigzag</b>, ambre sur terracotta, reprises du motif signature. Le logotype « UbuntuHub » est en Outfit ExtraBold, en deux couleurs.</p>
+  <div class="grid g2">
+    <div><div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 291 64" width="300"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#1d130b"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g><path d="M77.62 44.484Q73.66 44.484 70.646 42.834Q67.632 41.184 65.96000000000001 38.236Q64.288 35.288 64.288 31.548000000000002V12.804000000000002H72.12V32.120000000000005Q72.12 33.792 72.846 35.002Q73.572 36.212 74.826 36.85Q76.08 37.488 77.62 37.488Q79.20400000000001 37.488 80.392 36.85Q81.58 36.212 82.28399999999999 35.024Q82.988 33.836 82.988 32.164V12.804000000000002H90.908V31.592Q90.908 35.332 89.23599999999999 38.257999999999996Q87.564 41.184 84.594 42.834Q81.624 44.484 77.62 44.484Z M107.32 44.44Q105.252 44.44 103.49199999999999 43.604Q102.69999999999999 43.252 101.996 42.768V44.0H94.51599999999999V11.924H102.172V23.496000000000002Q102.788 23.056 103.53599999999999 22.748Q105.29599999999999 22.044 107.32 22.044Q110.44399999999999 22.044 112.82 23.474Q115.196 24.904 116.538 27.456000000000003Q117.88 30.008000000000003 117.88 33.264Q117.88 36.476 116.538 39.006Q115.196 41.536 112.82 42.988Q110.44399999999999 44.44 107.32 44.44ZM105.95599999999999 37.62Q107.18799999999999 37.62 108.13399999999999 37.048Q109.07999999999998 36.476 109.60799999999999 35.486000000000004Q110.136 34.496 110.136 33.22Q110.136 31.988 109.60799999999999 30.998Q109.07999999999998 30.008000000000003 108.112 29.436Q107.14399999999999 28.864 105.91199999999999 28.864Q104.67999999999999 28.864 103.734 29.436Q102.788 30.008000000000003 102.25999999999999 30.976000000000003Q101.73199999999999 31.944000000000003 101.73199999999999 33.22Q101.73199999999999 34.54 102.25999999999999 35.53Q102.788 36.52 103.756 37.07Q104.72399999999999 37.62 105.95599999999999 37.62Z M130.024 44.484Q126.988 44.484 124.63399999999999 43.274Q122.27999999999999 42.064 120.93799999999999 39.885999999999996Q119.59599999999999 37.708 119.59599999999999 34.936V22.484H127.252V34.936Q127.252 35.816 127.60399999999998 36.476Q127.95599999999999 37.136 128.572 37.488Q129.188 37.84 130.024 37.84Q131.256 37.84 132.026 37.048Q132.796 36.256 132.796 34.936V22.484H140.452V34.936Q140.452 37.752 139.132 39.908Q137.81199999999998 42.064 135.45799999999997 43.274Q133.10399999999998 44.484 130.024 44.484Z M157.436 44.0V31.856Q157.436 30.36 156.55599999999998 29.502Q155.676 28.644 154.312 28.644Q153.388 28.644 152.662 29.04Q151.936 29.436 151.54000000000002 30.14Q151.144 30.844 151.144 31.856V44.0H143.488V22.484H151.144V23.892Q151.76 23.452 152.464 23.056Q154.444 22.044 156.996 22.044Q159.328 22.044 161.154 23.122Q162.98 24.200000000000003 164.036 26.004Q165.09199999999998 27.808 165.09199999999998 30.096V44.0Z M171.208 44.0V28.864H166.456V22.484H171.208V13.596H178.86399999999998V22.484H183.61599999999999V28.864H178.86399999999998V44.0Z M195.27599999999998 44.484Q192.23999999999998 44.484 189.88599999999997 43.274Q187.53199999999998 42.064 186.19 39.885999999999996Q184.84799999999998 37.708 184.84799999999998 34.936V22.484H192.504V34.936Q192.504 35.816 192.856 36.476Q193.208 37.136 193.824 37.488Q194.44 37.84 195.27599999999998 37.84Q196.50799999999998 37.84 197.278 37.048Q198.048 36.256 198.048 34.936V22.484H205.70399999999998V34.936Q205.70399999999998 37.752 204.384 39.908Q203.064 42.064 200.70999999999998 43.274Q198.356 44.484 195.27599999999998 44.484Z" fill="#1d130b"/><path d="M210.14799999999997 44.0V12.804000000000002H218.02399999999997V24.728H229.24399999999997V12.804000000000002H237.11999999999998V44.0H229.24399999999997V31.328000000000003H218.02399999999997V44.0Z M251.11199999999997 44.484Q248.07599999999996 44.484 245.72199999999998 43.274Q243.36799999999997 42.064 242.02599999999995 39.885999999999996Q240.68399999999997 37.708 240.68399999999997 34.936V22.484H248.33999999999997V34.936Q248.33999999999997 35.816 248.69199999999998 36.476Q249.04399999999998 37.136 249.65999999999997 37.488Q250.27599999999998 37.84 251.11199999999997 37.84Q252.34399999999997 37.84 253.11399999999998 37.048Q253.88399999999996 36.256 253.88399999999996 34.936V22.484H261.53999999999996V34.936Q261.53999999999996 37.752 260.21999999999997 39.908Q258.9 42.064 256.546 43.274Q254.19199999999998 44.484 251.11199999999997 44.484Z M277.38 44.44Q275.312 44.44 273.552 43.604Q272.76 43.252 272.056 42.768V44.0H264.576V11.924H272.23199999999997V23.496000000000002Q272.848 23.056 273.596 22.748Q275.356 22.044 277.38 22.044Q280.504 22.044 282.88 23.474Q285.256 24.904 286.59799999999996 27.456000000000003Q287.94 30.008000000000003 287.94 33.264Q287.94 36.476 286.59799999999996 39.006Q285.256 41.536 282.88 42.988Q280.504 44.44 277.38 44.44ZM276.016 37.62Q277.248 37.62 278.19399999999996 37.048Q279.14 36.476 279.668 35.486000000000004Q280.19599999999997 34.496 280.19599999999997 33.22Q280.19599999999997 31.988 279.668 30.998Q279.14 30.008000000000003 278.172 29.436Q277.204 28.864 275.972 28.864Q274.74 28.864 273.794 29.436Q272.848 30.008000000000003 272.32 30.976000000000003Q271.792 31.944000000000003 271.792 33.22Q271.792 34.54 272.32 35.53Q272.848 36.52 273.81600000000003 37.07Q274.784 37.62 276.016 37.62Z" fill="#b4552d"/></svg></div><p class="cap">Version principale, sur fond clair · <code>logo/logo.svg</code></p></div>
+    <div><div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 291 64" width="300"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#f7f1ea"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g><path d="M77.62 44.484Q73.66 44.484 70.646 42.834Q67.632 41.184 65.96000000000001 38.236Q64.288 35.288 64.288 31.548000000000002V12.804000000000002H72.12V32.120000000000005Q72.12 33.792 72.846 35.002Q73.572 36.212 74.826 36.85Q76.08 37.488 77.62 37.488Q79.20400000000001 37.488 80.392 36.85Q81.58 36.212 82.28399999999999 35.024Q82.988 33.836 82.988 32.164V12.804000000000002H90.908V31.592Q90.908 35.332 89.23599999999999 38.257999999999996Q87.564 41.184 84.594 42.834Q81.624 44.484 77.62 44.484Z M107.32 44.44Q105.252 44.44 103.49199999999999 43.604Q102.69999999999999 43.252 101.996 42.768V44.0H94.51599999999999V11.924H102.172V23.496000000000002Q102.788 23.056 103.53599999999999 22.748Q105.29599999999999 22.044 107.32 22.044Q110.44399999999999 22.044 112.82 23.474Q115.196 24.904 116.538 27.456000000000003Q117.88 30.008000000000003 117.88 33.264Q117.88 36.476 116.538 39.006Q115.196 41.536 112.82 42.988Q110.44399999999999 44.44 107.32 44.44ZM105.95599999999999 37.62Q107.18799999999999 37.62 108.13399999999999 37.048Q109.07999999999998 36.476 109.60799999999999 35.486000000000004Q110.136 34.496 110.136 33.22Q110.136 31.988 109.60799999999999 30.998Q109.07999999999998 30.008000000000003 108.112 29.436Q107.14399999999999 28.864 105.91199999999999 28.864Q104.67999999999999 28.864 103.734 29.436Q102.788 30.008000000000003 102.25999999999999 30.976000000000003Q101.73199999999999 31.944000000000003 101.73199999999999 33.22Q101.73199999999999 34.54 102.25999999999999 35.53Q102.788 36.52 103.756 37.07Q104.72399999999999 37.62 105.95599999999999 37.62Z M130.024 44.484Q126.988 44.484 124.63399999999999 43.274Q122.27999999999999 42.064 120.93799999999999 39.885999999999996Q119.59599999999999 37.708 119.59599999999999 34.936V22.484H127.252V34.936Q127.252 35.816 127.60399999999998 36.476Q127.95599999999999 37.136 128.572 37.488Q129.188 37.84 130.024 37.84Q131.256 37.84 132.026 37.048Q132.796 36.256 132.796 34.936V22.484H140.452V34.936Q140.452 37.752 139.132 39.908Q137.81199999999998 42.064 135.45799999999997 43.274Q133.10399999999998 44.484 130.024 44.484Z M157.436 44.0V31.856Q157.436 30.36 156.55599999999998 29.502Q155.676 28.644 154.312 28.644Q153.388 28.644 152.662 29.04Q151.936 29.436 151.54000000000002 30.14Q151.144 30.844 151.144 31.856V44.0H143.488V22.484H151.144V23.892Q151.76 23.452 152.464 23.056Q154.444 22.044 156.996 22.044Q159.328 22.044 161.154 23.122Q162.98 24.200000000000003 164.036 26.004Q165.09199999999998 27.808 165.09199999999998 30.096V44.0Z M171.208 44.0V28.864H166.456V22.484H171.208V13.596H178.86399999999998V22.484H183.61599999999999V28.864H178.86399999999998V44.0Z M195.27599999999998 44.484Q192.23999999999998 44.484 189.88599999999997 43.274Q187.53199999999998 42.064 186.19 39.885999999999996Q184.84799999999998 37.708 184.84799999999998 34.936V22.484H192.504V34.936Q192.504 35.816 192.856 36.476Q193.208 37.136 193.824 37.488Q194.44 37.84 195.27599999999998 37.84Q196.50799999999998 37.84 197.278 37.048Q198.048 36.256 198.048 34.936V22.484H205.70399999999998V34.936Q205.70399999999998 37.752 204.384 39.908Q203.064 42.064 200.70999999999998 43.274Q198.356 44.484 195.27599999999998 44.484Z" fill="#f7f1ea"/><path d="M210.14799999999997 44.0V12.804000000000002H218.02399999999997V24.728H229.24399999999997V12.804000000000002H237.11999999999998V44.0H229.24399999999997V31.328000000000003H218.02399999999997V44.0Z M251.11199999999997 44.484Q248.07599999999996 44.484 245.72199999999998 43.274Q243.36799999999997 42.064 242.02599999999995 39.885999999999996Q240.68399999999997 37.708 240.68399999999997 34.936V22.484H248.33999999999997V34.936Q248.33999999999997 35.816 248.69199999999998 36.476Q249.04399999999998 37.136 249.65999999999997 37.488Q250.27599999999998 37.84 251.11199999999997 37.84Q252.34399999999997 37.84 253.11399999999998 37.048Q253.88399999999996 36.256 253.88399999999996 34.936V22.484H261.53999999999996V34.936Q261.53999999999996 37.752 260.21999999999997 39.908Q258.9 42.064 256.546 43.274Q254.19199999999998 44.484 251.11199999999997 44.484Z M277.38 44.44Q275.312 44.44 273.552 43.604Q272.76 43.252 272.056 42.768V44.0H264.576V11.924H272.23199999999997V23.496000000000002Q272.848 23.056 273.596 22.748Q275.356 22.044 277.38 22.044Q280.504 22.044 282.88 23.474Q285.256 24.904 286.59799999999996 27.456000000000003Q287.94 30.008000000000003 287.94 33.264Q287.94 36.476 286.59799999999996 39.006Q285.256 41.536 282.88 42.988Q280.504 44.44 277.38 44.44ZM276.016 37.62Q277.248 37.62 278.19399999999996 37.048Q279.14 36.476 279.668 35.486000000000004Q280.19599999999997 34.496 280.19599999999997 33.22Q280.19599999999997 31.988 279.668 30.998Q279.14 30.008000000000003 278.172 29.436Q277.204 28.864 275.972 28.864Q274.74 28.864 273.794 29.436Q272.848 30.008000000000003 272.32 30.976000000000003Q271.792 31.944000000000003 271.792 33.22Q271.792 34.54 272.32 35.53Q272.848 36.52 273.81600000000003 37.07Q274.784 37.62 276.016 37.62Z" fill="#e0932f"/></svg></div><p class="cap">Version inversée, sur fond encre ou photo sombre · <code>logo/logo-reverse.svg</code></p></div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    <div><div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="80"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#1d130b"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div><p class="cap">Symbole seul · <code>symbol.svg</code></p></div>
+    <div><div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="80"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#f7f1ea"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div><p class="cap">Symbole inversé · <code>symbol-reverse.svg</code></p></div>
+    <div><div class="stage cream"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="90"><rect width="512" height="512" rx="112" fill="#1d130b"/><g transform="translate(64 58) scale(6)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#f7f1ea"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div><p class="cap">Icône d'app, favicon, photo de profil · <code>app-icon.svg</code></p></div>
+    <div><div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 249 52" width="170"><path d="M17.04 40.528Q12.72 40.528 9.432 38.727999999999994Q6.144 36.928 4.32 33.712Q2.496 30.496000000000002 2.496 26.416V5.967999999999996H11.040000000000001V27.04Q11.040000000000001 28.863999999999997 11.832 30.183999999999997Q12.624 31.503999999999998 13.992 32.2Q15.36 32.896 17.04 32.896Q18.768 32.896 20.064 32.2Q21.36 31.503999999999998 22.128 30.208Q22.896 28.912 22.896 27.088V5.967999999999996H31.536V26.464Q31.536 30.544 29.712000000000003 33.736Q27.888 36.928 24.648000000000003 38.727999999999994Q21.408 40.528 17.04 40.528Z M49.44 40.48Q47.184 40.48 45.264 39.568Q44.4 39.184 43.632000000000005 38.656V40.0H35.472V5.008000000000003H43.824V17.631999999999998Q44.496 17.152 45.312 16.816Q47.232 16.048 49.44 16.048Q52.848 16.048 55.44 17.607999999999997Q58.032 19.168 59.495999999999995 21.951999999999998Q60.96 24.735999999999997 60.96 28.288Q60.96 31.792 59.495999999999995 34.552Q58.032 37.312 55.44 38.896Q52.848 40.48 49.44 40.48ZM47.952 33.04Q49.29600000000001 33.04 50.328 32.416Q51.36 31.792 51.936 30.712Q52.512 29.631999999999998 52.512 28.240000000000002Q52.512 26.896 51.936 25.816Q51.36 24.735999999999997 50.304 24.112Q49.248000000000005 23.488 47.904 23.488Q46.56 23.488 45.528000000000006 24.112Q44.496 24.735999999999997 43.92 25.791999999999998Q43.344 26.848 43.344 28.240000000000002Q43.344 29.68 43.92 30.759999999999998Q44.496 31.84 45.55200000000001 32.44Q46.608000000000004 33.04 47.952 33.04Z M74.208 40.528Q70.896 40.528 68.328 39.208Q65.75999999999999 37.888 64.29599999999999 35.512Q62.831999999999994 33.136 62.831999999999994 30.112000000000002V16.528H71.184V30.112000000000002Q71.184 31.072 71.568 31.792Q71.952 32.512 72.624 32.896Q73.29599999999999 33.28 74.208 33.28Q75.55199999999999 33.28 76.392 32.416Q77.232 31.552 77.232 30.112000000000002V16.528H85.584V30.112000000000002Q85.584 33.184 84.144 35.536Q82.704 37.888 80.136 39.208Q77.568 40.528 74.208 40.528Z M104.112 40.0V26.752Q104.112 25.119999999999997 103.15199999999999 24.183999999999997Q102.192 23.248 100.704 23.248Q99.696 23.248 98.904 23.68Q98.112 24.112000000000002 97.67999999999999 24.880000000000003Q97.24799999999999 25.648 97.24799999999999 26.752V40.0H88.89599999999999V16.528H97.24799999999999V18.064Q97.91999999999999 17.584 98.68799999999999 17.152Q100.848 16.048 103.63199999999999 16.048Q106.17599999999999 16.048 108.16799999999999 17.223999999999997Q110.16 18.4 111.312 20.368Q112.464 22.336 112.464 24.832V40.0Z M119.136 40.0V23.488H113.952V16.528H119.136V6.832000000000001H127.488V16.528H132.672V23.488H127.488V40.0Z M145.392 40.528Q142.08 40.528 139.512 39.208Q136.94400000000002 37.888 135.48000000000002 35.512Q134.01600000000002 33.136 134.01600000000002 30.112000000000002V16.528H142.368V30.112000000000002Q142.368 31.072 142.752 31.792Q143.136 32.512 143.808 32.896Q144.48000000000002 33.28 145.392 33.28Q146.73600000000002 33.28 147.57600000000002 32.416Q148.416 31.552 148.416 30.112000000000002V16.528H156.768V30.112000000000002Q156.768 33.184 155.328 35.536Q153.888 37.888 151.32 39.208Q148.752 40.528 145.392 40.528Z" fill="#1d130b"/><path d="M161.616 40.0V5.967999999999996H170.20800000000003V18.976H182.448V5.967999999999996H191.04000000000002V40.0H182.448V26.176000000000002H170.20800000000003V40.0Z M206.304 40.528Q202.99200000000002 40.528 200.42400000000004 39.208Q197.85600000000002 37.888 196.39200000000002 35.512Q194.92800000000003 33.136 194.92800000000003 30.112000000000002V16.528H203.28V30.112000000000002Q203.28 31.072 203.664 31.792Q204.048 32.512 204.72000000000003 32.896Q205.39200000000002 33.28 206.304 33.28Q207.64800000000002 33.28 208.488 32.416Q209.328 31.552 209.328 30.112000000000002V16.528H217.68V30.112000000000002Q217.68 33.184 216.24 35.536Q214.8 37.888 212.23200000000003 39.208Q209.66400000000002 40.528 206.304 40.528Z M234.96 40.48Q232.704 40.48 230.78400000000002 39.568Q229.92000000000002 39.184 229.15200000000002 38.656V40.0H220.99200000000002V5.008000000000003H229.34400000000002V17.631999999999998Q230.01600000000002 17.152 230.83200000000002 16.816Q232.752 16.048 234.96 16.048Q238.36800000000002 16.048 240.96000000000004 17.607999999999997Q243.55200000000002 19.168 245.01600000000002 21.951999999999998Q246.48000000000002 24.735999999999997 246.48000000000002 28.288Q246.48000000000002 31.792 245.01600000000002 34.552Q243.55200000000002 37.312 240.96000000000004 38.896Q238.36800000000002 40.48 234.96 40.48ZM233.472 33.04Q234.816 33.04 235.848 32.416Q236.88000000000002 31.792 237.45600000000002 30.712Q238.032 29.631999999999998 238.032 28.240000000000002Q238.032 26.896 237.45600000000002 25.816Q236.88000000000002 24.735999999999997 235.824 24.112Q234.768 23.488 233.424 23.488Q232.08 23.488 231.048 24.112Q230.01600000000002 24.735999999999997 229.44 25.791999999999998Q228.864 26.848 228.864 28.240000000000002Q228.864 29.68 229.44 30.759999999999998Q230.01600000000002 31.84 231.072 32.44Q232.12800000000001 33.04 233.472 33.04Z" fill="#b4552d"/></svg></div><p class="cap">Logotype seul · <code>wordmark.svg</code></p></div>
+  </div>
+  <h3>Règles d'usage</h3>
+  <table>
+    <tr><th style="width:28%">Règle</th><th>Détail</th></tr>
+    <tr><td>Zone de protection</td><td>Laisser autour du logo un espace vide au moins égal à la <b>moitié de la hauteur du symbole</b>. Rien (texte, bord, autre logo) n'entre dans cette zone.</td></tr>
+    <tr><td>Taille minimale</td><td>Logo complet : <b>110 px</b> de large à l'écran, 30 mm à l'impression. En dessous, utiliser le symbole seul (minimum 16 px).</td></tr>
+    <tr><td>Quelle version ?</td><td>Fond clair → version principale. Fond encre ou photo sombre → version inversée. Carré (réseaux, app) → icône d'app.</td></tr>
+    <tr><td>Fichiers</td><td>Toujours partir des fichiers du dossier <code>brand/logo/</code>. Ne jamais retaper « UbuntuHub » à la main pour en faire un logo.</td></tr>
+  </table>
+  <h3>À éviter</h3>
+  <div class="grid g4">
+    <div class="stage light dont-box" style="min-height:130px"><div style="transform:rotate(-14deg)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="80"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#1d130b"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div></div>
+    <div class="stage light dont-box" style="min-height:130px"><div style="filter:hue-rotate(160deg)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="80"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#1d130b"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div></div>
+    <div class="stage light dont-box" style="min-height:130px"><div style="transform:scaleX(1.5)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="80"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#1d130b"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div></div>
+    <div class="stage dark dont-box" style="min-height:130px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="80"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#1d130b"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div>
+  </div>
+  <p class="cap">Pas de rotation · pas d'autres couleurs · pas de déformation · pas de version foncée sur fond foncé. Pas non plus d'ombre, de contour ou de dégradé.</p>
+  <div class="card" style="margin-top:16px;border-color:#f0c9b7;background:#fdf1e9">
+    <b>Attention à la marque « Ubuntu ».</b> « Ubuntu » est une marque de Canonical. Ne jamais utiliser leur logo (le cercle de trois personnes), leur orange (<code>#E95420</code>) ni leur police Ubuntu. Notre symbole et nos couleurs en sont volontairement éloignés.
+  </div>
+</section>
+
+<section>
+  <p class="kicker">03 · Couleurs</p>
+  <h2>Quatre couleurs de marque</h2>
+  <p class="lead">La palette tient en quatre couleurs. Les codes sont les mêmes partout : site, emails, réseaux, impression (sauf conversion CMJN par l'imprimeur).</p>
+  <div class="grid g4">
+    <div class="sw"><div class="chip" style="background:#b4552d;color:#fff">Terracotta</div><div class="meta"><b>#B4552D</b> · RGB 180 85 45<br>Couleur principale : boutons, liens, « Hub ».<br>Texte blanc dessus : contraste 4,9:1 ✓</div></div>
+    <div class="sw"><div class="chip" style="background:#e0932f;color:#1d130b">Ambre</div><div class="meta"><b>#E0932F</b> · RGB 224 147 47<br>Accent : étoiles, motif, « Hub » sur fond encre.<br>Jamais en texte sur blanc (2,5:1 ✗)</div></div>
+    <div class="sw"><div class="chip" style="background:#1d130b;color:#f7f1ea">Encre</div><div class="meta"><b>#1D130B</b> · RGB 29 19 11<br>Titres, symbole, fonds sombres.<br>Sur papier : contraste 17,6:1 ✓</div></div>
+    <div class="sw"><div class="chip" style="background:#f7f1ea;color:#1d130b">Crème</div><div class="meta"><b>#F7F1EA</b> · fond des sections<br><b>#FDFAF6</b> · fond de page (« papier »)<br>Jamais de blanc pur en grand fond.</div></div>
+  </div>
+  <h3>Proportions</h3>
+  <div class="ratio"><div style="flex:60;background:#fdfaf6"></div><div style="flex:22;background:#1d130b"></div><div style="flex:12;background:#b4552d"></div><div style="flex:6;background:#e0932f"></div></div>
+  <p class="cap">Environ 60 % crème/papier · 22 % encre (texte, titres) · 12 % terracotta · 6 % ambre. Si une page paraît « trop orange », c'est qu'on a dépassé ces proportions.</p>
+  <h3>Couleurs fonctionnelles (site uniquement)</h3>
+  <table>
+    <tr><th>Rôle</th><th>Code</th><th>Usage</th></tr>
+    <tr><td>Texte courant</td><td><code>#33261C</code></td><td>Paragraphes.</td></tr>
+    <tr><td>Texte secondaire</td><td><code>#786858</code></td><td>Légendes, métadonnées (5,2:1 sur papier ✓).</td></tr>
+    <tr><td>Bordures</td><td><code>#ECE2D6</code></td><td>Séparateurs, contours de cartes.</td></tr>
+    <tr><td>Succès / vérifié</td><td><code>#2E7D32</code></td><td>Badge « verificata », confirmations.</td></tr>
+    <tr><td>Erreur</td><td><code>#C0392B</code></td><td>Messages d'erreur, suppression.</td></tr>
+  </table>
+  <p class="cap">Terracotta sur crème donne 4,4:1 : réservé aux textes en gras ou de grande taille (≥ 19 px). Pour un petit texte, le mettre sur papier ou sur blanc.</p>
+</section>
+
+<section>
+  <p class="kicker">04 · Typographie</p>
+  <h2>Deux polices, pas une de plus</h2>
+  <div class="grid g2">
+    <div class="card"><p class="cap" style="margin:0 0 6px">Titres et logotype</p><div class="type-sample" style="font-size:2.6rem;font-weight:800;line-height:1">Outfit</div><p style="margin:10px 0 0">Gras (700) pour les titres, ExtraBold (800) pour le logotype et les grands titres. Interlettrage légèrement serré (−1 à −2 %). Gratuite, Google Fonts.</p></div>
+    <div class="card"><p class="cap" style="margin:0 0 6px">Texte</p><div style="font-size:2.6rem;font-weight:500;line-height:1;color:var(--ink)">Mona Sans</div><p style="margin:10px 0 0">Regular (400) pour le texte, Medium (500) pour les boutons et libellés. Très lisible sur mobile. Gratuite, open source (GitHub).</p></div>
+  </div>
+  <h3>Échelle</h3>
+  <table>
+    <tr><th>Niveau</th><th>Police</th><th>Taille (web)</th><th>Exemple</th></tr>
+    <tr><td>Grand titre</td><td>Outfit 700–800</td><td>36–54 px</td><td><span class="type-sample" style="font-size:1.8rem;font-weight:800">Attività africane in Italia</span></td></tr>
+    <tr><td>Titre de section</td><td>Outfit 700</td><td>24–30 px</td><td><span class="type-sample" style="font-size:1.4rem;font-weight:700">Le più apprezzate</span></td></tr>
+    <tr><td>Sous-titre / nom d'activité</td><td>Outfit 600–700</td><td>17–20 px</td><td><span class="type-sample" style="font-size:1.1rem;font-weight:700">Da Asmara</span></td></tr>
+    <tr><td>Texte</td><td>Mona Sans 400</td><td>16–17 px</td><td>Ristorante eritreo nel cuore di Roma.</td></tr>
+    <tr><td>Légende</td><td>Mona Sans 400–500</td><td>13–14 px</td><td style="color:var(--muted);font-size:.85rem">Roma · Ristorante · 12 recensioni</td></tr>
+  </table>
+  <p class="cap">Pas de police manuscrite, pas d'empattements (Playfair a été retiré), pas de texte entièrement en majuscules sauf les petites étiquettes (« kicker »).</p>
+</section>
+
+<section>
+  <p class="kicker">05 · Motif signature</p>
+  <h2>Le motif, avec parcimonie</h2>
+  <p class="lead">Une frise de triangles terracotta à cœur ambre, inspirée des tissages africains. C'est l'élément qui rend UbuntuHub reconnaissable. Sa force vient de sa rareté.</p>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="height:28px;background-image:var(--motif);background-size:35px 28px;background-repeat:repeat-x"></div>
+    <div style="padding:16px 20px">Tuile : <code>logo/motif-tile.svg</code> (20 × 16) · Bande : <code>logo/motif-band.svg</code> · Code du site : variable CSS <code>--motif-band</code> et classe <code>.motif-band</code>.</div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="do"><h3>À faire</h3><ul>
+      <li>Une seule bande par écran ou par visuel.</li>
+      <li>En bordure : haut ou bas d'une section, d'un post, d'un email.</li>
+      <li>Hauteur sur le site : 8 à 12 px. Sur un post : 2 à 3 % de la hauteur.</li>
+      <li>Sur fond encre, crème ou papier.</li></ul></div>
+    <div class="dont"><h3>À éviter</h3><ul>
+      <li>Derrière du texte, ou en fond plein d'une grande surface.</li>
+      <li>Changer ses couleurs, l'étirer, le mettre en diagonale.</li>
+      <li>Le cumuler avec d'autres motifs « africains » (wax, kente imprimé…).</li>
+      <li>Le mettre sur une photo.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">06 · Applications</p>
+  <h2>Où la charte s'applique déjà</h2>
+  <table>
+    <tr><th style="width:26%">Support</th><th>Ce qui est en place</th></tr>
+    <tr><td>Site (en-tête)</td><td>Symbole + logotype à gauche, sur fond blanc.</td></tr>
+    <tr><td>Site (accueil)</td><td>Titre en Outfit, bande du motif sous le bloc de recherche.</td></tr>
+    <tr><td>Site (pied de page)</td><td>Bande du motif au-dessus, petit symbole à côté du ©.</td></tr>
+    <tr><td>Onglet et écran d'accueil</td><td>Favicon et icônes d'app (fond encre, épingle crème) : <code>favicon.ico</code>, <code>favicon.svg</code>, <code>icon-192/512.png</code>, <code>apple-touch-icon.png</code>.</td></tr>
+    <tr><td>Aperçu de lien (WhatsApp, Facebook…)</td><td><code>og-image.jpg</code> 1200 × 630 : bande du motif, logo, accroche, photos des catégories.</td></tr>
+    <tr><td>Emails (Brevo)</td><td>Bandeau encre avec « Ubuntu » crème et « Hub » ambre, deux filets ambre + terracotta, bouton terracotta.</td></tr>
+  </table>
+  <h3>Réseaux sociaux (gabarits à venir)</h3>
+  <div class="grid g3">
+    <div><div class="post" style="background:#1d130b"><div style="height:14px;background-image:var(--motif);background-size:17.5px 14px;background-repeat:repeat-x;margin:-22px -22px 0"></div><div><span class="pill" style="background:#e0932f;color:#1d130b">Nuova attività</span><div style="font-family:Outfit;font-weight:800;font-size:1.7rem;color:#f7f1ea;margin-top:10px;line-height:1.05">Da Asmara</div><div style="color:#cbb9a6;font-size:.9rem">Cucina eritrea · Roma</div></div><div style="font-family:Outfit;font-weight:800;color:#f7f1ea">Ubuntu<span style="color:#e0932f">Hub</span></div></div><p class="cap">Post carré 1080 × 1080 · « Nouvelle activité »</p></div>
+    <div><div class="post" style="background:#f7f1ea;border:1px solid var(--line)"><div><span class="pill" style="background:#b4552d;color:#fff">Attività del mese</span></div><div style="border-radius:10px;background:#e9d8c6;flex:1;margin:14px 0"></div><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-family:Outfit;font-weight:800;font-size:1.3rem;color:#1d130b">Savana</div><div style="color:#786858;font-size:.85rem">Torino</div></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34"><g transform="translate(0 0) scale(1)"><path d="M32 3C18.7 3 8 13.4 8 26.3 8 43.5 32 61 32 61S56 43.5 56 26.3C56 13.4 45.3 3 32 3z" fill="#1d130b"/><path d="M17 28L22 22 27 28 32 22 37 28 42 22 47 28" fill="none" stroke="#e0932f" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M17 37L22 31 27 37 32 31 37 37 42 31 47 37" fill="none" stroke="#b4552d" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="10"/></g></svg></div></div><p class="cap">Post carré · « Activité du mois » (avec photo)</p></div>
+    <div><div class="post" style="background:#b4552d"><div style="font-family:Outfit;font-weight:800;font-size:1.5rem;color:#fff;line-height:1.1">Conosci un'attività africana nella tua città?</div><div style="color:#fdf1e9;font-size:.9rem">Segnalala gratis su ubuntuhub.it</div><div style="height:14px;background-image:var(--motif);background-size:17.5px 14px;background-repeat:repeat-x;margin:0 -22px -22px;filter:brightness(1.15)"></div></div><p class="cap">Post carré · « Annonce / appel à contribution »</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">07 · Ton</p>
+  <h2>Comment UbuntuHub parle</h2>
+  <div class="grid g2">
+    <div class="do"><h3>Oui</h3><ul>
+      <li>Italien d'abord, phrases courtes, vocabulaire simple.</li>
+      <li>Des faits : nom, ville, catégorie, horaires.</li>
+      <li>Le tutoiement collectif sur les réseaux (« Scopri », « Segnala »).</li></ul></div>
+    <div class="dont"><h3>Non</h3><ul>
+      <li>Promettre une fonctionnalité qui n'existe pas.</li>
+      <li>Clichés (« saveurs exotiques », « Afrique mystérieuse »).</li>
+      <li>Points d'exclamation et emojis en série.</li></ul></div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <p class="kicker">08 · Fichiers</p>
+  <h2>Où trouver quoi</h2>
+  <table>
+    <tr><th>Fichier (dossier <code>brand/logo/</code>)</th><th>Usage</th></tr>
+    <tr><td><code>logo.svg</code> · <code>logo.png</code></td><td>Logo complet, fond clair</td></tr>
+    <tr><td><code>logo-reverse.svg</code> · <code>logo-reverse.png</code></td><td>Logo complet, fond sombre</td></tr>
+    <tr><td><code>symbol.svg</code> · <code>symbol-reverse.svg</code></td><td>Symbole seul</td></tr>
+    <tr><td><code>wordmark.svg</code> · <code>wordmark-reverse.svg</code></td><td>Logotype seul</td></tr>
+    <tr><td><code>app-icon.svg</code> · <code>icon-512.png</code></td><td>Photo de profil Instagram/Facebook, icône d'app</td></tr>
+    <tr><td><code>favicon.svg</code></td><td>Favicon</td></tr>
+    <tr><td><code>motif-tile.svg</code> · <code>motif-band.svg</code></td><td>Motif signature</td></tr>
+  </table>
+  <p class="cap">Les SVG sont en tracés vectoriels (pas besoin d'installer Outfit pour les ouvrir). Les PNG ont un fond transparent.</p>
+</section>
+</main>
+<div class="band"></div>
+<footer><div class="wrap">UbuntuHub · Charte graphique v1.0 · décembre 2026</div></footer>
+</body></html>

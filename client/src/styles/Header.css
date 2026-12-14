@@ -174,32 +174,17 @@
 }
 
 /* ============================================
-   LOGO NEXT TO THE NAME
-   The logo is drawn dark-on-light: over the photo hero it
-   sits on a cream disc so that it stays legible.
+   SYMBOL NEXT TO THE NAME (inline SVG, see BrandMark.jsx)
    ============================================ */
 .logo-img {
-  height: 40px;
-  width: 40px;
-  object-fit: contain;
+  display: block;
   flex-shrink: 0;
-  border-radius: 50%;
-  /* Light cream backdrop: the logo keeps its contrast everywhere */
-  background: #fffef9;
-  /* Terracotta ring, like the circled monogram in the reference */
-  border: 1.5px solid var(--color-primary);
-  padding: 3px;
-  box-sizing: border-box;
 }
 
-/* On the light background the disc blends into the page:
-   a very soft shadow is enough to lift it. */
-.logo-img {
-  box-shadow: 0 1px 3px rgba(51, 38, 28, .10);
-}
+.header-logo .brand { gap: 6px; }
 
 @media (max-width: 620px) {
-  .logo-img { height: 34px; width: 34px; }
+  .logo-img { height: 32px; width: 32px; }
 }
 
 /* ── Logout dialog: the account being signed out ── */

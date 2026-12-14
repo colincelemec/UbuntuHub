@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import LanguageSelector from '../common/LanguageSelector';
 import ConfirmDialog from '../common/ConfirmDialog';
+import BrandMark from '../common/BrandMark';
 import useAuthStore from '../../stores/authStore';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { getTranslation } from '../../locales/translations';
@@ -43,13 +44,7 @@ const Header = () => {
           <Link to={isAuthenticated ? "/dashboard" : "/"}>
             {/* Not an <h1>: each page already has its own main heading */}
             <span className="brand">
-              <img
-                src="/logo_UH.png"
-                alt=""
-                className="logo-img"
-                width="40"
-                height="40"
-              />
+              <BrandMark className="logo-img" size={38} />
               <span className="brand-name">
                 <span className="brand-name__a">Ubuntu</span><span className="brand-name__b">Hub</span>
               </span>

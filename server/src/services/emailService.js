@@ -13,7 +13,11 @@
 const nodemailer = require('nodemailer');
 
 const BRAND = 'UbuntuHub';
-const PRIMARY = '#e8a33d';
+// Brand colours (brand guide, direction B)
+const PRIMARY = '#b4552d'; // terracotta
+const ACCENT = '#e0932f';  // amber
+const INK = '#1d130b';
+const CREAM = '#f7f1ea';
 
 // --- SMTP configuration detection ---
 // The example values in .env.example are NOT empty: without this check
@@ -96,10 +100,12 @@ function layout({ title, body }) {
       <tr><td align="center">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e8e0d6;">
           <tr>
-            <td style="background:${PRIMARY};padding:22px 28px;">
-              <span style="font-size:20px;font-weight:bold;color:#2d2118;">🌍 ${BRAND}</span>
+            <td style="background:${INK};padding:22px 28px;">
+              <span style="font-size:22px;font-weight:bold;letter-spacing:-0.3px;color:${CREAM};">Ubuntu<span style="color:${ACCENT};">Hub</span></span>
             </td>
           </tr>
+          <tr><td style="height:4px;line-height:4px;font-size:0;background:${ACCENT};">&nbsp;</td></tr>
+          <tr><td style="height:4px;line-height:4px;font-size:0;background:${PRIMARY};">&nbsp;</td></tr>
           <tr>
             <td style="padding:32px 28px;">
               <h1 style="margin:0 0 16px;font-size:21px;color:#2d2118;">${title}</h1>
@@ -124,7 +130,7 @@ function button(url, label) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;">
     <tr><td style="border-radius:10px;background:${PRIMARY};">
       <a href="${url}" target="_blank"
-         style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:bold;color:#2d2118;text-decoration:none;border-radius:10px;">
+         style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:10px;">
         ${label}
       </a>
     </td></tr>
