@@ -64,7 +64,7 @@ const Admin = () => {
 
   const loadBusinesses = useCallback(async () => {
     try {
-      const params = {};
+      const params = { limit: 100 };
       // 'TOCHECK' = published listings still waiting for the badge
       if (bizStatus === 'TOCHECK') params.badge = 'missing';
       else if (bizStatus) params.status = bizStatus;
@@ -182,6 +182,8 @@ const Admin = () => {
       { label: t('app.admin.statBusinesses'), value: stats.businesses?.total ?? 0,   icon: 'store',  tone: 'green' },
       { label: t('app.admin.statPending'),   value: stats.businesses?.pending ?? 0,  icon: 'clock',  tone: 'amber' },
       { label: t('app.admin.statVerified'),  value: stats.businesses?.verified ?? 0, icon: 'check',  tone: 'green' },
+      { label: t('app.admin.statToCheck'),   value: stats.businesses?.toCheck ?? 0,  icon: 'clock',  tone: 'amber' },
+      { label: t('app.admin.statBadged'),    value: stats.businesses?.badged ?? 0,   icon: 'shield', tone: 'green' },
       { label: t('app.admin.statReviews'),   value: stats.reviews?.total ?? 0,       icon: 'pen',    tone: 'blue' },
       { label: t('app.admin.statReported'),  value: stats.reviews?.reported ?? 0,    icon: 'flag',   tone: 'red' },
       { label: t('app.admin.statCities'),    value: stats.cities ?? 0,               icon: 'pin',    tone: 'gray' },

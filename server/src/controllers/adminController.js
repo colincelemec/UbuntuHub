@@ -22,6 +22,8 @@ exports.getStats = async (req, res) => {
       pendingBusinesses,
       verifiedBusinesses,
       reportedReviews,
+      badgedBusinesses,
+      toCheckBusinesses,
     ] = await Promise.all([
       prisma.user.count(),
       prisma.business.count(),
@@ -31,6 +33,9 @@ exports.getStats = async (req, res) => {
       prisma.business.count({ where: { status: 'PENDING' } }),
       prisma.business.count({ where: { status: 'VERIFIED' } }),
       prisma.review.count({ where: { isReported: true } }),
+      // With the "Verificata" badge / published but not yet checked
+      prisma.business.count({ where: { isVerified: true } }),
+      prisma.business.count({ where: { status: 'VERIFIED', isVerified: false } }),
     ]);
 
     // Breakdown by role
@@ -68,6 +73,8 @@ exports.getStats = async (req, res) => {
             total: totalBusinesses,
             pending: pendingBusinesses,
             verified: verifiedBusinesses,
+            badged: badgedBusinesses,
+            toCheck: toCheckBusinesses,
             recent: recentBusinesses,
             byStatus: businessesByStatus,
           },
@@ -96,8 +103,10 @@ exports.getStats = async (req, res) => {
  */
 exports.getAllBusinesses = async (req, res) => {
   try {
-    const { page = 1, limit = 20, status, cityId, categoryId, search, badge } = req.query;
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const { status, cityId, categoryId, search, badge } = req.query;
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
+    const skip = (page - 1) * limit;
 
     // Build the filters
     const where = {};

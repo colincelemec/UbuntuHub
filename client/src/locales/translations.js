@@ -531,7 +531,10 @@ export const translations = {
       statUsers: { en: "Users", fr: "Utilisateurs", it: "Utenti" },
       statBusinesses: { en: "Businesses", fr: "Activités", it: "Attività" },
       statPending: { en: "Pending", fr: "En attente", it: "In attesa" },
-      statVerified: { en: "Verified", fr: "Vérifiées", it: "Verificate" },
+      // status VERIFIED = published; the badge is counted separately
+      statVerified: { en: "Published", fr: "Publiées", it: "Pubblicate" },
+      statBadged: { en: "With badge", fr: "Avec badge", it: "Con badge" },
+      statToCheck: { en: "To review", fr: "À contrôler", it: "Da controllare" },
       statReviews: { en: "Reviews", fr: "Avis", it: "Recensioni" },
       statReported: { en: "Reported reviews", fr: "Avis signalés", it: "Recensioni segnalate" },
       statCities: { en: "Cities", fr: "Villes", it: "Città" },

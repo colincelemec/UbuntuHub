@@ -32,7 +32,21 @@ const adminService = {
     api.patch(`/businesses/${id}/status`, { status }),
 
   // ── Users ──
-  getUsers: (params = {}) => api.get('/admin/users', params)
+  getUsers: (params = {}) => api.get('/admin/users', params),
+
+  /**
+   * Change a user's role: 'USER' | 'BUSINESS' | 'ADMIN'
+   */
+  updateUserRole: (id, role) => api.patch(`/admin/users/${id}/role`, { role }),
+
+  /**
+   * Permanently delete a user (and their content)
+   */
+  deleteUser: (id) => api.delete(`/admin/users/${id}`),
+
+  // ── Reviews ──
+  getReportedReviews: () => api.get('/admin/reviews/reported'),
+  deleteReview: (id) => api.delete(`/admin/reviews/${id}`)
 };
 
 export default adminService;
