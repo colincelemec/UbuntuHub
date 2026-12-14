@@ -96,12 +96,14 @@
     "displayName": "Borgo Dora, Aurora, Circoscrizione 7, Torino, Piemonte, 10152, Italia"
   },
   "ristorante-africano-adal-bologna": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Bologna»)"
+    "lat": 44.5145484,
+    "lng": 11.3508096,
+    "query": "Via Giorgio Vasari 7, Bologna, Italia",
+    "displayName": "Ristorante Africano Adal, 7, Via Giorgio Vasari, La Zucca, Casaralta, Quartiere Navile, Dozza, Bologna, Emilia-Romagna, 40128, Italia"
   },
   "corno-d-africa-firenze-firenze": {
     "lat": null,
-    "reason": "indirizzo non preciso («Firenze»)"
+    "reason": "indirizzo non trovato («Via di San Jacopino 12/A, Firenze, Italia»)"
   },
   "habesha-firenze": {
     "lat": null,
@@ -120,12 +122,16 @@
     "displayName": "Via Bologna, Rione Vasto, Vicaria, Municipalità 4, Napoli, Campania, 80142, Italia"
   },
   "ciwara-palermo": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Quartiere Vucciria»)"
+    "lat": 38.1172968,
+    "lng": 13.3635773,
+    "query": "Piazza Caracciolo 12, Palermo, Italia",
+    "displayName": "Ciwara, 12,13, Piazza Caracciolo, Vucciria, I Circoscrizione, Palermo, Sicilia, 90133, Italia"
   },
   "moltivolti-palermo": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Quartiere Ballarò»)"
+    "lat": 38.1128745,
+    "lng": 13.3593469,
+    "query": "Via Giuseppe Mario Puglia 21, Palermo, Italia",
+    "displayName": "Moltivolti, 21, Via San Giuseppe Mario Puglia, Albergheria, I Circoscrizione, Palermo, Sicilia, 90134, Italia"
   },
   "hama-palermo": {
     "lat": null,
@@ -142,8 +148,10 @@
     "displayName": "Via della Maddalena, Sottoripa, Maddalena, Centro Est, Genova, Liguria, 16100, Italia"
   },
   "zigni-verona": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Verona»)"
+    "lat": 45.439668,
+    "lng": 11.0129749,
+    "query": "Via Ettore Arduino 9, Verona, Italia",
+    "displayName": "9, Via Ettore Arduino, Veronetta, Centro storico, Verona, Veneto, 37129, Italia"
   },
   "massawa-padova": {
     "lat": 45.3904808,
@@ -165,11 +173,13 @@
   },
   "africa-experience-venezia": {
     "lat": null,
-    "reason": "indirizzo non preciso («Dorsoduro, zona Accademia»)"
+    "reason": "indirizzo non trovato («Calle Lunga San Barnaba 2722, Venezia, Italia»)"
   },
   "orient-experience-4-catania": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Catania»)"
+    "lat": 37.5124845,
+    "lng": 15.0948548,
+    "query": "Via Umberto I 229, Catania, Italia",
+    "displayName": "229, Via Umberto Primo, Monserrato, Borgo, Picanello-Ognina-Barriera-Canalicchio, Catania, Sicilia, 95129, Italia"
   },
   "hakuna-matata-bari": {
     "lat": null,
@@ -208,8 +218,10 @@
     "displayName": "110, Corso Belgio, Vanchiglietta, Circoscrizione 7, Sassi, Torino, Piemonte, 10153, Italia"
   },
   "fade-company-roma": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Zona Torpignattara»)"
+    "lat": 41.8770062,
+    "lng": 12.540508,
+    "query": "Via Bartolino da Novara 31, Roma, Italia",
+    "displayName": "Via Bartolino da Novara, Villa Certosa, Torpignattara, Municipio Roma V, Roma, Roma Capitale, Lazio, 00176, Italia"
   },
   "afro-image-barber-hair-saloon-bologna": {
     "lat": null,
@@ -248,16 +260,20 @@
     "displayName": "Via Giovanni Giolitti, Esquilino, Municipio Roma I, Roma, Roma Capitale, Lazio, 00185, Italia"
   },
   "kechic-milano": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Milano»)"
+    "lat": 45.4871525,
+    "lng": 9.1842888,
+    "query": "Via Guglielmo Pepe 38, Milano, Italia",
+    "displayName": "38, Via Guglielmo Pepe, Isola, Municipio 9, Milano, Rodano, Milano, Lombardia, 20159, Italia"
   },
   "likeuafrica-milano": {
     "lat": null,
     "reason": "indirizzo non preciso («Milano»)"
   },
   "coloriage-roma": {
-    "lat": null,
-    "reason": "indirizzo non preciso («Roma»)"
+    "lat": 41.8892368,
+    "lng": 12.4759324,
+    "query": "Via della Lungaretta 16, Roma, Italia",
+    "displayName": "COLORIAGE, 16, Via della Lungaretta, Trastevere, Municipio Roma I, Roma, Roma Capitale, Lazio, 00153, Italia"
   },
   "mafric-milano": {
     "lat": null,
@@ -270,5 +286,17 @@
   "afrodreams-roma": {
     "lat": null,
     "reason": "indirizzo non preciso («Roma»)"
+  },
+  "habesha-bologna": {
+    "lat": 44.5138614,
+    "lng": 11.3525889,
+    "query": "Via Ferrarese 113/a, Bologna, Italia",
+    "displayName": "Via Ferrarese, La Zucca, Casaralta, Quartiere Navile, Dozza, Bologna, Emilia-Romagna, 40129, Italia"
+  },
+  "africa-due-parma": {
+    "lat": 44.8039996,
+    "lng": 10.3376578,
+    "query": "Viale Mentana 80, Parma, Italia",
+    "displayName": "80, Viale Mentana, Parma Centro, Parma, Emilia-Romagna, 43121, Italia"
   }
 }

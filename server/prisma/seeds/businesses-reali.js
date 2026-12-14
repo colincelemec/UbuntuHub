@@ -113,19 +113,19 @@ const BUSINESSES = [
 
   // ════════ RESTAURANTS — Bologna ════════
   { name: 'Ristorante Africano Adal', city: 'bologna', category: 'restaurant',
-    address: 'Bologna',
+    address: 'Via Giorgio Vasari 7',
     shortDesc: 'L\'Africa a Bologna dal 1990',
     description: 'Al servizio della clientela dal 1990: un menu che attraversa i sapori di tutta l\'Africa, dallo zighinì al cous cous, dallo yassa all\'alicià.' },
 
   // ════════ RESTAURANTS — Florence ════════
   { name: 'Corno d\'Africa Firenze', city: 'firenze', category: 'restaurant',
-    address: 'Firenze',
+    address: 'Via di San Jacopino 12/A',
     shortDesc: 'Il regno della cucina eritrea di Almaz',
     description: 'L\'angolo di cucina eritrea a Firenze guidato da Almaz: piatti del Corno d\'Africa preparati con cura familiare.' },
-  { name: 'Habesha', city: 'firenze', category: 'restaurant',
-    address: 'Zona Santa Maria Novella',
+  { name: 'Habesha', city: 'bologna', category: 'restaurant',
+    address: 'Via Ferrarese 113/a',
     shortDesc: 'Ristorante multietnico etiope-eritreo',
-    description: 'Ristorante multietnico nei pressi di Santa Maria Novella, specializzato in cucina del Corno d\'Africa.' },
+    description: 'Ristorante etiope-eritreo in zona Bolognina, specializzato in cucina del Corno d\'Africa.' },
   { name: 'Lalibela', city: 'firenze', category: 'restaurant',
     address: 'Via Faenza 87',
     shortDesc: 'Cucina eritrea ed etiope in centro',
@@ -139,11 +139,11 @@ const BUSINESSES = [
 
   // ════════ RESTAURANTS — Palermo ════════
   { name: 'Ciwara', city: 'palermo', category: 'restaurant',
-    address: 'Quartiere Vucciria',
+    address: 'Piazza Caracciolo 12',
     shortDesc: 'Sapori dal Senegal e dal Mali alla Vucciria',
     description: 'Fondato dall\'artista Doudou Diouf, arrivato dal Senegal nel 2009. Cucina senegalese, ivoriana e guineana nel mercato storico della Vucciria: mafè, alloco e musica africana.' },
   { name: 'Moltivolti', city: 'palermo', category: 'restaurant',
-    address: 'Quartiere Ballarò',
+    address: 'Via Giuseppe Mario Puglia 21',
     shortDesc: 'Cucina siculo-etnica e spazio di comunità a Ballarò',
     description: 'Ristorante e spazio condiviso con staff multiculturale: sapori da Italia, Senegal, Gambia, Afghanistan e oltre, con prodotti freschi del mercato di Ballarò. Mafè e cous cous di pesce.' },
   { name: 'Hama', city: 'palermo', category: 'restaurant',
@@ -163,7 +163,7 @@ const BUSINESSES = [
 
   // ════════ RESTAURANTS — Verona / Padua ════════
   { name: 'Zigni', city: 'verona', category: 'restaurant',
-    address: 'Verona',
+    address: 'Via Ettore Arduino 9',
     shortDesc: 'Ristorante eritreo a Verona',
     description: 'Cucina eritrea per tutte le esigenze: il nome viene dallo zighinì, lo stufato speziato simbolo della cucina del Corno d\'Africa.' },
   { name: 'Massawa', city: 'padova', category: 'restaurant',
@@ -183,11 +183,11 @@ const BUSINESSES = [
 
   // ════════ RESTAURANTS — Venice / Catania / Bari ════════
   { name: 'Africa Experience', city: 'venezia', category: 'restaurant',
-    address: 'Dorsoduro, zona Accademia',
+    address: 'Calle Lunga San Barnaba 2722',
     shortDesc: 'Cucina africana e senegalese a Dorsoduro',
     description: 'Ristorante africano a Venezia: piatti senegalesi come il pollo yassa al limone e cipolle, in un progetto di cucina e integrazione.' },
   { name: 'Orient Experience 4', city: 'catania', category: 'restaurant',
-    address: 'Catania',
+    address: 'Via Umberto I 229',
     shortDesc: 'Il primo ristorante di Catania gestito da migranti',
     description: 'Primo ristorante etnico solidale di Catania, gestito da migranti e rifugiati con il sostegno dell\'UNHCR: cucine dal mondo, Africa inclusa.' },
   { name: 'Hakuna Matata', city: 'bari', category: 'restaurant',
@@ -196,8 +196,8 @@ const BUSINESSES = [
     description: 'Ristorante africano a Bari: un viaggio nei sapori del continente, dal cous cous ai piatti subsahariani.' },
 
   // ════════ RESTAURANTS — Parma / Cagliari ════════
-  { name: 'Africa 2', city: 'parma', category: 'restaurant',
-    address: 'Centro storico',
+  { name: 'Africa Due', city: 'parma', category: 'restaurant',
+    address: 'Viale Mentana 80',
     shortDesc: 'Cucina eritrea in centro a Parma dal 1983',
     description: 'In pieno centro a Parma dal 1983: la cucina africana, e in particolare quella eritrea, è il punto di forza, accanto alla pizzeria.' },
   { name: 'Mosob Ristorante Etiope', city: 'parma', category: 'restaurant',
@@ -223,7 +223,7 @@ const BUSINESSES = [
     shortDesc: 'Trattamenti per capelli ricci e afro naturali',
     description: 'Salone dedicato a preservare e valorizzare la bellezza dei capelli, con trattamenti specifici per capelli ricci e afro naturali.' },
   { name: 'Fade Company', city: 'roma', category: 'coiffeur',
-    address: 'Zona Torpignattara',
+    address: 'Via Bartolino da Novara 31',
     shortDesc: 'Barber shop afro a Torpignattara',
     description: 'Barber shop che unisce tecnica e stile per valorizzare l\'immagine: fade, rasature e cura del capello afro nel quartiere multiculturale di Torpignattara.' },
   { name: 'Afro Image Barber & Hair Saloon', city: 'bologna', category: 'coiffeur',
@@ -259,7 +259,7 @@ const BUSINESSES = [
 
   // ════════ FASHION ════════
   { name: 'KeChic', city: 'milano', category: 'mode',
-    address: 'Milano',
+    address: 'Via Guglielmo Pepe 38',
     shortDesc: 'La sartoria multietnica che unisce Milano a Dakar',
     description: 'Sartoria italo-africana e brand di abbigliamento: capi dal taglio occidentale realizzati con tessuti Wax e Bazin coloratissimi, con ago e filo da Dakar a Milano.' },
   { name: 'likeUafrica', city: 'milano', category: 'mode',
@@ -267,7 +267,7 @@ const BUSINESSES = [
     shortDesc: 'Tessuti wax originali e artigianato africano',
     description: 'Negozio africano a Milano: tessuti tradizionali, wax originali, artigianato e abbigliamento etnico made in Africa.' },
   { name: 'Coloriage', city: 'roma', category: 'mode',
-    address: 'Roma',
+    address: 'Via della Lungaretta 16',
     shortDesc: 'Sartoria sociale e scuola di moda gratuita',
     description: 'Sartoria sociale e scuola di moda gratuita: tessuti italiani di recupero incontrano cotoni dell\'Africa occidentale, wax e tessuti artigianali dipinti a mano.' },
   { name: 'MAFRIC', city: 'milano', category: 'mode',
