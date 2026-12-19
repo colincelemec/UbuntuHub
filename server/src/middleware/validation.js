@@ -156,6 +156,41 @@ const validateResetPassword = [
 ];
 
 /**
+ * Email confirmation: either the token of the emailed link,
+ * or the address plus the 6-digit code.
+ */
+const validateVerifyEmail = [
+  body('token')
+    .optional({ checkFalsy: true })
+    .isString().withMessage('Link non valido o scaduto')
+    .isLength({ min: 64, max: 64 }).withMessage('Link non valido o scaduto')
+    .isHexadecimal().withMessage('Link non valido o scaduto'),
+  body('email')
+    .if(body('token').not().exists({ checkFalsy: true }))
+    .trim()
+    .notEmpty().withMessage('L\'email è obbligatoria')
+    .isEmail().withMessage('Email non valida')
+    .normalizeEmail(),
+  body('code')
+    .if(body('token').not().exists({ checkFalsy: true }))
+    .trim()
+    .matches(/^\d{6}$/).withMessage('Il codice è composto da 6 cifre'),
+  validate
+];
+
+/**
+ * New confirmation email: only the address
+ */
+const validateResendVerification = [
+  body('email')
+    .trim()
+    .notEmpty().withMessage('L\'email è obbligatoria')
+    .isEmail().withMessage('Email non valida')
+    .normalizeEmail(),
+  validate
+];
+
+/**
  * Password change from the profile: the new one follows the same rules
  */
 const validateUpdatePassword = [
@@ -168,10 +203,13 @@ const validateUpdatePassword = [
  * Validation rules for sign-in
  */
 const validateLogin = [
+  // Normalised exactly like at registration, so that the same address
+  // typed differently (capitals, Gmail dots) finds the same account
   body('email')
     .trim()
     .notEmpty().withMessage('L\'email è obbligatoria')
-    .isEmail().withMessage('Email non valida'),
+    .isEmail().withMessage('Email non valida')
+    .normalizeEmail(),
 
   body('password')
     .notEmpty().withMessage('La password è obbligatoria'),
@@ -209,5 +247,7 @@ module.exports = {
   validateReview,
   validateForgotPassword,
   validateResetPassword,
-  validateUpdatePassword
+  validateUpdatePassword,
+  validateVerifyEmail,
+  validateResendVerification
 };

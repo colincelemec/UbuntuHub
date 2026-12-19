@@ -28,6 +28,7 @@ const mockPrisma = {
   category: modelMethods(),
   favorite: modelMethods(),
   passwordResetToken: modelMethods(),
+  emailVerification: modelMethods(),
   $transaction: jest.fn((ops) => Promise.all(ops)),
   $disconnect: jest.fn(),
 };

@@ -95,6 +95,10 @@ const FROM = process.env.EMAIL_FROM || `${BRAND} <ubuntuhubservice@gmail.com>`;
 function layout({ title, body }) {
   return `<!DOCTYPE html>
 <html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
   <body style="margin:0;padding:0;background:#f4f1ec;font-family:Arial,Helvetica,sans-serif;color:#2d2118;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ec;padding:24px 0;">
       <tr><td align="center">
@@ -370,10 +374,66 @@ async function sendPasswordResetEmail(user, token, lang = 'it') {
   });
 }
 
+/**
+ * Email confirmation after registration: the 6-digit code and,
+ * in the same email, a one-click link. Both expire after 15 minutes.
+ */
+async function sendVerificationEmail(user, code, token, lang = 'it') {
+  const url = `${clientBaseUrl()}/verify-email?token=${token}`;
+  const name = user.firstName || '';
+  const tpl = {
+    subject: {
+      en: `${code} is your ${BRAND} confirmation code`,
+      fr: `${code} est votre code de confirmation ${BRAND}`,
+      it: `${code} è il tuo codice di conferma ${BRAND}`,
+    },
+    title: { en: 'Confirm your email', fr: 'Confirmez votre email', it: 'Conferma la tua email' },
+    intro: {
+      en: (n) => `${n ? `Hi ${n}, w` : 'W'}elcome to UbuntuHub! To activate your account, enter this code on the confirmation page:`,
+      fr: (n) => `${n ? `Bonjour ${n}, b` : 'B'}ienvenue sur UbuntuHub ! Pour activer votre compte, saisissez ce code sur la page de confirmation :`,
+      it: (n) => `${n ? `Ciao ${n}, b` : 'B'}envenuto su UbuntuHub! Per attivare il tuo account, inserisci questo codice nella pagina di conferma:`,
+    },
+    orLink: {
+      en: 'Or confirm in one click:',
+      fr: 'Ou confirmez en un clic :',
+      it: 'Oppure conferma con un clic:',
+    },
+    cta: { en: 'Confirm my email', fr: 'Confirmer mon email', it: 'Conferma la mia email' },
+    expiry: {
+      en: 'The code and the link are valid for 15 minutes. Never share this code: the UbuntuHub team will never ask you for it.',
+      fr: 'Le code et le lien sont valables 15 minutes. Ne communiquez jamais ce code : l\'équipe UbuntuHub ne vous le demandera jamais.',
+      it: 'Il codice e il link sono validi per 15 minuti. Non condividere mai questo codice: il team UbuntuHub non te lo chiederà mai.',
+    },
+    ignore: {
+      en: 'If you did not create an account, ignore this email: nothing will happen.',
+      fr: 'Si vous n\'avez pas créé de compte, ignorez cet email : il ne se passera rien.',
+      it: 'Se non hai creato un account, ignora questa email: non succederà nulla.',
+    },
+  };
+  const digits = String(code).split('').map(esc).join('&#8202;');
+  const body = `
+    <p style="font-size:15px;line-height:1.7;color:#2d2118;">${pick(tpl.intro, lang)(esc(name))}</p>
+    <div style="margin:22px 0;padding:18px 0;text-align:center;background:#f7f1ea;border:1px solid #ece2d6;border-radius:12px;">
+      <span style="font-family:'Courier New',Courier,monospace;font-size:34px;font-weight:bold;letter-spacing:10px;color:#1d130b;">${digits}</span>
+    </div>
+    <p style="font-size:15px;line-height:1.7;color:#2d2118;margin:0;">${pick(tpl.orLink, lang)}</p>
+    ${button(url, pick(tpl.cta, lang))}
+    <p style="font-size:13px;line-height:1.6;color:#7a6a5c;">${pick(tpl.expiry, lang)}</p>
+    <p style="font-size:13px;line-height:1.6;color:#7a6a5c;">${pick(tpl.ignore, lang)}</p>
+  `;
+  return send({
+    to: user.email,
+    subject: pick(tpl.subject, lang),
+    html: layout({ title: pick(tpl.title, lang), body }),
+    text: `${pick(tpl.intro, lang)(name)}\n\n${code}\n\n${pick(tpl.orLink, lang)} ${url}\n\n${pick(tpl.expiry, lang)}\n${pick(tpl.ignore, lang)}`,
+  });
+}
+
 module.exports = {
   isConfigured,
   verifyConnection,
   sendWelcomeEmail,
   sendBusinessStatusEmail,
   sendPasswordResetEmail,
+  sendVerificationEmail,
 };

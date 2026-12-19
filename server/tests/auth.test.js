@@ -40,17 +40,19 @@ const dbUser = {
 beforeEach(() => resetMockPrisma());
 
 describe('POST /api/auth/register', () => {
-  it('crée un utilisateur et renvoie un token (201)', async () => {
+  it('crée un compte non vérifié, envoie le code et ne renvoie PAS de token (201)', async () => {
     mockPrisma.user.findUnique.mockResolvedValue(null);
     mockPrisma.user.create.mockResolvedValue(dbUser);
+    mockPrisma.emailVerification.findUnique.mockResolvedValue(null);
 
     const res = await request(app).post('/api/auth/register').send(validUser);
 
     expect(res.status).toBe(201);
     expect(res.body.success).toBe(true);
-    expect(res.body.data.user.email).toBe(validUser.email);
-    expect(res.body.data.token).toBeDefined();
-    expect(mockPrisma.user.create).toHaveBeenCalled();
+    expect(res.body.data).toEqual({ email: validUser.email, requiresVerification: true });
+    expect(res.body.data.token).toBeUndefined();
+    expect(mockPrisma.user.create.mock.calls[0][0].data.isVerified).toBe(false);
+    expect(mockPrisma.emailVerification.upsert).toHaveBeenCalled();
   });
 
   it('refuse un email déjà utilisé (400)', async () => {
@@ -85,7 +87,7 @@ describe('POST /api/auth/register', () => {
 describe('POST /api/auth/login', () => {
   it('connecte un utilisateur avec les bons identifiants (200)', async () => {
     const passwordHash = await bcrypt.hash(validUser.password, 10);
-    mockPrisma.user.findUnique.mockResolvedValue({ ...dbUser, passwordHash });
+    mockPrisma.user.findUnique.mockResolvedValue({ ...dbUser, isVerified: true, passwordHash });
 
     const res = await request(app)
       .post('/api/auth/login')

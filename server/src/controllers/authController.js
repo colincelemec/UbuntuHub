@@ -8,6 +8,13 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { OAuth2Client } = require('google-auth-library');
 const emailService = require('../services/emailService');
+const {
+  MAX_ATTEMPTS,
+  hashCode,
+  hashToken: hashLinkToken,
+  sameHash,
+  issueVerification,
+} = require('../services/emailVerification');
 const { devDetails } = require('../utils/errorResponse');
 
 const prisma = new PrismaClient();
@@ -48,7 +55,7 @@ exports.register = async (req, res) => {
     // Hash the password
     const passwordHash = await bcrypt.hash(password, 10);
 
-    // Create the user
+    // Create the user: not verified yet, so no session is opened
     const user = await prisma.user.create({
       data: {
         email,
@@ -56,34 +63,21 @@ exports.register = async (req, res) => {
         firstName,
         lastName,
         phone,
+        isVerified: false,
       },
-      select: {
-        id: true,
-        email: true,
-        firstName: true,
-        lastName: true,
-        phone: true,
-        role: true,
-        avatar: true,
-        isVerified: true,
-        createdAt: true,
-      },
+      select: { id: true, email: true, firstName: true },
     });
 
-    // Issue the token
-    const token = generateToken(user.id);
-
-    // Send the welcome email (non-blocking: a mail failure must not fail the sign-up)
-    emailService
-      .sendWelcomeEmail(user, pickLang(req.body.lang))
-      .catch((err) => console.error('Email de bienvenue non envoyé:', err.message));
+    // Email with the 6-digit code and the confirmation link
+    await issueVerification(prisma, user, pickLang(req.body.lang), { force: true });
 
     res.status(201).json({
       success: true,
-      message: 'Registrazione completata',
+      code: 'EMAIL_NOT_VERIFIED',
+      message: 'Account creato. Ti abbiamo inviato un codice di conferma via email.',
       data: {
-        user,
-        token,
+        email: user.email,
+        requiresVerification: true,
       },
     });
   } catch (error) {
@@ -109,7 +103,8 @@ exports.login = async (req, res) => {
       where: { email },
     });
 
-    if (!user) {
+    // Unknown address, or a Google-only account (no password): same answer
+    if (!user || !user.passwordHash) {
       return res.status(401).json({
         success: false,
         message: 'Email o password non corretti',
@@ -123,6 +118,19 @@ exports.login = async (req, res) => {
       return res.status(401).json({
         success: false,
         message: 'Email o password non corretti',
+      });
+    }
+
+    // Right password but unconfirmed address: no session. A fresh code is
+    // emailed (unless one was sent less than a minute ago). Checked only
+    // after the password, so it reveals nothing about other people.
+    if (!user.isVerified) {
+      const { retryAfter } = await issueVerification(prisma, user, pickLang(req.body.lang));
+      return res.status(403).json({
+        success: false,
+        code: 'EMAIL_NOT_VERIFIED',
+        message: 'Conferma prima il tuo indirizzo email: ti abbiamo inviato un codice.',
+        data: { email: user.email, retryAfter },
       });
     }
 
@@ -339,6 +347,8 @@ exports.googleAuth = async (req, res) => {
           where: { id: byEmail.id },
           data: { googleId, avatar: byEmail.avatar || avatar, isVerified: true },
         });
+        // Google has just confirmed the address: any pending code is obsolete
+        await prisma.emailVerification.deleteMany({ where: { userId: byEmail.id } });
       } else {
         // 5. Brand-new user
         user = await prisma.user.create({
@@ -442,9 +452,11 @@ exports.resetPassword = async (req, res) => {
 
     const passwordHash = await bcrypt.hash(password, 10);
     await prisma.$transaction([
-      prisma.user.update({ where: { id: record.userId }, data: { passwordHash } }),
+      // The link arrived in the mailbox: that also confirms the address
+      prisma.user.update({ where: { id: record.userId }, data: { passwordHash, isVerified: true } }),
       // Single use: every link of this user is invalidated
-      prisma.passwordResetToken.deleteMany({ where: { userId: record.userId } })
+      prisma.passwordResetToken.deleteMany({ where: { userId: record.userId } }),
+      prisma.emailVerification.deleteMany({ where: { userId: record.userId } })
     ]);
 
     res.status(200).json({
@@ -457,6 +469,143 @@ exports.resetPassword = async (req, res) => {
       success: false,
       message: 'Errore durante l\'aggiornamento della password',
       ...devDetails(error)
+    });
+  }
+};
+
+// ============================================
+// EMAIL CONFIRMATION
+// See services/emailVerification.js for the rules (15 min, 5 attempts,
+// 60 s between emails, hashed code and link).
+// ============================================
+
+const INVALID_CODE_MESSAGE = 'Codice scaduto o non valido. Richiedine uno nuovo.';
+
+// Shape of the user returned once signed in (never the password hash)
+const publicUser = ({ passwordHash, ...user }) => user;
+
+/** Marks the address as confirmed, opens the session and says welcome */
+async function completeVerification(req, res, userId) {
+  const [user] = await prisma.$transaction([
+    prisma.user.update({ where: { id: userId }, data: { isVerified: true } }),
+    prisma.emailVerification.deleteMany({ where: { userId } }),
+  ]);
+
+  emailService
+    .sendWelcomeEmail(user, pickLang(req.body.lang))
+    .catch((err) => console.error('Email di benvenuto non inviata:', err.message));
+
+  return res.status(200).json({
+    success: true,
+    message: 'Email confermata. Benvenuto su UbuntuHub!',
+    data: { user: publicUser(user), token: generateToken(user.id) },
+  });
+}
+
+/**
+ * POST /api/auth/verify-email
+ * Body: { token } (link from the email) or { email, code } (6 digits)
+ */
+exports.verifyEmail = async (req, res) => {
+  try {
+    const { token, email, code } = req.body;
+
+    // 1. One-click link: 256-bit token, looked up by its hash
+    if (token) {
+      const record = await prisma.emailVerification.findUnique({
+        where: { tokenHash: hashLinkToken(token) },
+      });
+      if (!record || record.expiresAt < new Date()) {
+        return res.status(400).json({
+          success: false,
+          code: 'LINK_INVALID',
+          message: 'Link scaduto o non valido. Inserisci il codice o richiedine uno nuovo.',
+        });
+      }
+      return completeVerification(req, res, record.userId);
+    }
+
+    // 2. Six-digit code
+    const user = await prisma.user.findUnique({
+      where: { email },
+      include: { emailVerification: true },
+    });
+
+    if (user && user.isVerified) {
+      return res.status(400).json({
+        success: false,
+        code: 'ALREADY_VERIFIED',
+        message: 'Questo indirizzo è già confermato: puoi accedere.',
+      });
+    }
+
+    const record = user?.emailVerification;
+    if (!record || record.expiresAt < new Date()) {
+      return res.status(400).json({ success: false, code: 'CODE_EXPIRED', message: INVALID_CODE_MESSAGE });
+    }
+
+    // The attempt is counted BEFORE comparing (atomic increment):
+    // parallel requests cannot get more than MAX_ATTEMPTS guesses.
+    const counted = await prisma.emailVerification.update({
+      where: { id: record.id },
+      data: { attempts: { increment: 1 } },
+    });
+
+    if (counted.attempts > MAX_ATTEMPTS) {
+      return res.status(400).json({
+        success: false,
+        code: 'TOO_MANY_ATTEMPTS',
+        message: 'Troppi tentativi con questo codice. Richiedine uno nuovo.',
+      });
+    }
+
+    if (!sameHash(hashCode(user.id, code), record.codeHash)) {
+      const remaining = MAX_ATTEMPTS - counted.attempts;
+      return res.status(400).json({
+        success: false,
+        code: remaining > 0 ? 'INVALID_CODE' : 'TOO_MANY_ATTEMPTS',
+        message: remaining > 0
+          ? `Codice errato. Tentativi rimasti: ${remaining}.`
+          : 'Troppi tentativi con questo codice. Richiedine uno nuovo.',
+        data: { remaining },
+      });
+    }
+
+    return completeVerification(req, res, user.id);
+  } catch (error) {
+    console.error('Erreur verifyEmail:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Errore durante la conferma dell\'email',
+      ...devDetails(error),
+    });
+  }
+};
+
+/**
+ * POST /api/auth/resend-verification
+ * Same answer whether or not the account exists (no enumeration).
+ */
+exports.resendVerification = async (req, res) => {
+  try {
+    const { email } = req.body;
+    const user = await prisma.user.findUnique({ where: { email } });
+
+    if (user && !user.isVerified) {
+      await issueVerification(prisma, user, pickLang(req.body.lang));
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Se l\'account esiste e non è ancora confermato, ti abbiamo inviato un nuovo codice.',
+      data: { retryAfter: 60 },
+    });
+  } catch (error) {
+    console.error('Erreur resendVerification:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Errore durante l\'invio del codice. Riprova più tardi.',
+      ...devDetails(error),
     });
   }
 };

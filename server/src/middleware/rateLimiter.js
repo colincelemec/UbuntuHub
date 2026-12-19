@@ -53,6 +53,31 @@ const passwordResetLimiter = rateLimit({
   }
 });
 
+// Email confirmation codes: 10 wrong attempts per 15 minutes and per
+// IP address, on top of the 5 attempts allowed for each code.
+const verifyEmailLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  skipSuccessfulRequests: true,
+  skip: () => isDev,
+  message: {
+    success: false,
+    message: 'Troppi tentativi. Riprova tra 15 minuti.'
+  }
+});
+
+// Anything that sends a confirmation email (sign-up, "send a new code"):
+// counted even when it succeeds, so the form cannot flood a mailbox.
+const verificationEmailLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 10,
+  skip: () => isDev,
+  message: {
+    success: false,
+    message: 'Troppe richieste. Riprova tra un\'ora.'
+  }
+});
+
 // Limiter for content creation
 const createLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
@@ -67,5 +92,7 @@ module.exports = {
   limiter,
   authLimiter,
   passwordResetLimiter,
+  verifyEmailLimiter,
+  verificationEmailLimiter,
   createLimiter
 };

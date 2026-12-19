@@ -87,6 +87,9 @@ const handleResponse = async (response) => {
       error.errors = data.errors;
     }
     error.status = response.status;
+    // Machine-readable reason (e.g. EMAIL_NOT_VERIFIED) and extra details
+    error.code = data.code;
+    error.data = data.data;
     throw error;
   }
 

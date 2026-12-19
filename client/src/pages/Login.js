@@ -10,6 +10,7 @@ import { getTranslation } from '../locales/translations';
 import PasswordInput from '../components/common/PasswordInput';
 import useAuthStore from '../stores/authStore';
 import usePageMeta from '../hooks/usePageMeta';
+import { PENDING_EMAIL_KEY } from './VerifyEmail';
 import '../styles/Auth.css';
 
 const Login = () => {
@@ -76,9 +77,18 @@ const Login = () => {
     if (!validateForm()) return;
 
     try {
-      await login(formData);
+      await login({ ...formData, lang: language });
       navigate(redirectTo, { replace: true });
     } catch (err) {
+      // Right password, address not confirmed yet: a code has just been
+      // emailed, so go straight to the confirmation page
+      if (err.code === 'EMAIL_NOT_VERIFIED') {
+        const email = err.data?.email || formData.email.trim();
+        sessionStorage.setItem(PENDING_EMAIL_KEY, email);
+        clearError();
+        navigate('/verify-email', { state: { email, from: redirectTo, fromLogin: true } });
+        return;
+      }
       console.error('Login error:', err);
     }
   };

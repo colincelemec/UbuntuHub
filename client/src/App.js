@@ -24,6 +24,7 @@ import AddService from './pages/AddService';
 import NotFound from './pages/NotFound';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
+import VerifyEmail from './pages/VerifyEmail';
 
 // Context
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -56,6 +57,7 @@ function App() {
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/verify-email" element={<VerifyEmail />} />
 
               {/* Public directory: browsable without an account, so an owner can
                   see their own listing before registering and the pages

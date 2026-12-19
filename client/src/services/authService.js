@@ -27,6 +27,24 @@ const authService = {
   resetPassword: (token, password) => api.post('/auth/reset-password', { token, password }),
 
   /**
+   * Confirm the email address: { email, code } (6 digits) or { token }
+   * (link from the email). On success the server opens the session.
+   */
+  verifyEmail: async (payload) => {
+    const response = normalizeAuthResponse(await api.post('/auth/verify-email', payload));
+    if (response.token) {
+      localStorage.setItem('token', response.token);
+      localStorage.setItem('user', JSON.stringify(response.user));
+    }
+    return response;
+  },
+
+  /**
+   * Ask for a new confirmation email (the server sends at most one per minute)
+   */
+  resendVerification: (email, lang) => api.post('/auth/resend-verification', { email, lang }),
+
+  /**
    * Register a new user
    * @param {Object} userData - User registration data
    * @returns {Promise} User data with token

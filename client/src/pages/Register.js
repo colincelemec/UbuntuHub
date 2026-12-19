@@ -9,6 +9,7 @@ import { getTranslation } from '../locales/translations';
 import PasswordInput from '../components/common/PasswordInput';
 import useAuthStore from '../stores/authStore';
 import usePageMeta from '../hooks/usePageMeta';
+import { PENDING_EMAIL_KEY } from './VerifyEmail';
 import '../styles/Auth.css';
 
 const Register = () => {
@@ -63,10 +64,14 @@ const Register = () => {
       errors.email = t('register.errors.emailInvalid');
     }
 
-    // Password validation
+    // Password validation: same rules as the server (8+, a letter, a number)
     if (!formData.password) {
       errors.password = t('register.errors.passwordRequired');
-    } else if (formData.password.length < 6) {
+    } else if (
+      formData.password.length < 8 ||
+      !/\d/.test(formData.password) ||
+      !/[a-zA-Z]/.test(formData.password)
+    ) {
       errors.password = t('register.errors.passwordTooShort');
     }
 
@@ -96,14 +101,17 @@ const Register = () => {
       const firstName = spaceIdx === -1 ? trimmed : trimmed.slice(0, spaceIdx);
       const lastName = spaceIdx === -1 ? '' : trimmed.slice(spaceIdx + 1).trim();
 
-      await register({
+      const response = await register({
         firstName,
         lastName,
         email: formData.email,
         password: formData.password,
         lang: language,
       });
-      navigate('/dashboard'); // Redirect to dashboard after successful registration
+      // Next step: the code sent by email (the address never goes in the URL)
+      const email = response?.data?.email || formData.email.trim();
+      sessionStorage.setItem(PENDING_EMAIL_KEY, email);
+      navigate('/verify-email', { state: { email } });
     } catch (err) {
       // Error is handled by the store
       console.error('Registration error:', err);

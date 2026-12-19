@@ -78,13 +78,9 @@ const useAuthStore = create((set) => ({
   register: async (userData) => {
     set({ isLoading: true, error: null });
     try {
+      // No session yet: the account opens only once the email is confirmed
       const response = await authService.register(userData);
-      set({
-        user: response.user,
-        isAuthenticated: true,
-        isLoading: false,
-        error: null
-      });
+      set({ isLoading: false, error: null });
       return response;
     } catch (error) {
       set({
@@ -93,6 +89,15 @@ const useAuthStore = create((set) => ({
       });
       throw error;
     }
+  },
+
+  /**
+   * Confirm the email address (code or link) — opens the session
+   */
+  verifyEmail: async (payload) => {
+    const response = await authService.verifyEmail(payload);
+    set({ user: response.user, isAuthenticated: true, error: null });
+    return response;
   },
 
   /**

@@ -29,6 +29,8 @@ model User {
   phone         String?
   avatar        String?   // Avatar URL
   role          UserRole  @default(USER)
+  // true once the email address is confirmed (code or link sent by email,
+  // or Google sign-in). Password accounts cannot sign in before that.
   isVerified    Boolean   @default(false) @map("is_verified")
   googleId      String?   @unique @map("google_id")
   createdAt     DateTime  @default(now()) @map("created_at")
@@ -39,8 +41,30 @@ model User {
   reviews       Review[]
   favorites     Favorite[]
   passwordResetTokens PasswordResetToken[]
+  emailVerification   EmailVerification?
 
   @@map("users")
+}
+
+// Email confirmation after registration: a 6-digit code AND a link,
+// sent in the same email. Only keyed hashes are stored (HMAC for the
+// code, SHA-256 for the link token). One pending record per user,
+// valid 15 minutes, at most 5 wrong codes, new email at most every 60 s.
+model EmailVerification {
+  id         String   @id @default(cuid())
+  userId     String   @unique @map("user_id")
+  codeHash   String   @map("code_hash")
+  tokenHash  String   @unique @map("token_hash")
+  attempts   Int      @default(0)
+  sendCount  Int      @default(1) @map("send_count")   // emails sent in the current 24 h window
+  windowStart DateTime @default(now()) @map("window_start")
+  expiresAt  DateTime @map("expires_at")
+  lastSentAt DateTime @default(now()) @map("last_sent_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("email_verifications")
 }
 
 // One-time link to choose a new password ("forgot password").

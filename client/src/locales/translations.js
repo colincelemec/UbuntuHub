@@ -365,9 +365,9 @@ export const translations = {
         it: "La password è obbligatoria"
       },
       passwordTooShort: {
-        en: "Password must be at least 6 characters",
-        fr: "Le mot de passe doit contenir au moins 6 caractères",
-        it: "La password deve contenere almeno 6 caratteri"
+        en: "At least 8 characters, with at least one letter and one number",
+        fr: "Au moins 8 caractères, avec au moins une lettre et un chiffre",
+        it: "Almeno 8 caratteri, con almeno una lettera e un numero"
       },
       confirmPasswordRequired: {
         en: "Please confirm your password",
@@ -396,6 +396,93 @@ export const translations = {
       it: "Registrati"
     },
     contact: { en: "Contact", fr: "Contact", it: "Contatti" }
+  },
+
+  // EMAIL CONFIRMATION (6-digit code or link)
+  verifyEmail: {
+    title: { en: "Confirm your email", fr: "Confirmez votre email", it: "Conferma la tua email" },
+    sentTo: {
+      en: "We sent a 6-digit code to",
+      fr: "Nous avons envoyé un code à 6 chiffres à",
+      it: "Abbiamo inviato un codice di 6 cifre a"
+    },
+    sentToUnknown: {
+      en: "Enter your email and the 6-digit code you received.",
+      fr: "Indiquez votre email et le code à 6 chiffres reçu.",
+      it: "Inserisci la tua email e il codice di 6 cifre ricevuto."
+    },
+    fromLogin: {
+      en: "Your address isn't confirmed yet: we've just sent you a new code.",
+      fr: "Votre adresse n'est pas encore confirmée : nous venons de vous envoyer un nouveau code.",
+      it: "Il tuo indirizzo non è ancora confermato: ti abbiamo appena inviato un nuovo codice."
+    },
+    codeLabel: { en: "Confirmation code", fr: "Code de confirmation", it: "Codice di conferma" },
+    digit: { en: "Digit", fr: "Chiffre", it: "Cifra" },
+    verify: { en: "Confirm", fr: "Confirmer", it: "Conferma" },
+    verifying: { en: "Checking…", fr: "Vérification…", it: "Verifica…" },
+    hint: {
+      en: "The code is valid for 15 minutes. You can also click the button in the email.",
+      fr: "Le code est valable 15 minutes. Vous pouvez aussi cliquer sur le bouton de l'email.",
+      it: "Il codice è valido 15 minuti. Puoi anche cliccare il pulsante nell'email."
+    },
+    noEmail: {
+      en: "Nothing received? Check your spam folder, or",
+      fr: "Rien reçu ? Vérifiez vos spams, ou",
+      it: "Non hai ricevuto nulla? Controlla lo spam, oppure"
+    },
+    resend: { en: "send a new code", fr: "renvoyez un code", it: "invia un nuovo codice" },
+    resendIn: { en: "New code in", fr: "Nouveau code dans", it: "Nuovo codice tra" },
+    resent: {
+      en: "A new code is on its way. The previous one no longer works.",
+      fr: "Un nouveau code est en route. L'ancien ne fonctionne plus.",
+      it: "Un nuovo codice è in arrivo. Quello precedente non vale più."
+    },
+    wrongEmail: { en: "Wrong address?", fr: "Mauvaise adresse ?", it: "Indirizzo sbagliato?" },
+    signUpAgain: { en: "Sign up again", fr: "Recommencer l'inscription", it: "Registrati di nuovo" },
+    checkingLink: { en: "Confirming your email…", fr: "Confirmation de votre email…", it: "Conferma dell'email in corso…" },
+    success: {
+      en: "Email confirmed! Welcome to UbuntuHub.",
+      fr: "Email confirmé ! Bienvenue sur UbuntuHub.",
+      it: "Email confermata! Benvenuto su UbuntuHub."
+    },
+    goLogin: { en: "Go to sign in", fr: "Aller à la connexion", it: "Vai all'accesso" },
+    errors: {
+      INVALID_CODE: {
+        en: "Wrong code. Attempts left:",
+        fr: "Code incorrect. Essais restants :",
+        it: "Codice errato. Tentativi rimasti:"
+      },
+      CODE_EXPIRED: {
+        en: "This code has expired or is not valid. Ask for a new one.",
+        fr: "Ce code a expiré ou n'est pas valide. Demandez-en un nouveau.",
+        it: "Questo codice è scaduto o non è valido. Richiedine uno nuovo."
+      },
+      TOO_MANY_ATTEMPTS: {
+        en: "Too many attempts with this code. Ask for a new one.",
+        fr: "Trop d'essais avec ce code. Demandez-en un nouveau.",
+        it: "Troppi tentativi con questo codice. Richiedine uno nuovo."
+      },
+      LINK_INVALID: {
+        en: "This link has expired or was already used. Enter the code, or ask for a new one.",
+        fr: "Ce lien a expiré ou a déjà servi. Saisissez le code, ou demandez-en un nouveau.",
+        it: "Questo link è scaduto o è già stato usato. Inserisci il codice, o richiedine uno nuovo."
+      },
+      ALREADY_VERIFIED: {
+        en: "This address is already confirmed: you can sign in.",
+        fr: "Cette adresse est déjà confirmée : vous pouvez vous connecter.",
+        it: "Questo indirizzo è già confermato: puoi accedere."
+      },
+      incomplete: {
+        en: "Enter the 6 digits of the code.",
+        fr: "Saisissez les 6 chiffres du code.",
+        it: "Inserisci le 6 cifre del codice."
+      },
+      generic: {
+        en: "Something went wrong. Please try again.",
+        fr: "Une erreur est survenue. Réessayez.",
+        it: "Si è verificato un errore. Riprova."
+      }
+    }
   },
 
   // FORGOT / RESET PASSWORD

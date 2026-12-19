@@ -11,15 +11,34 @@ const {
   validateLogin,
   validateForgotPassword,
   validateResetPassword,
-  validateUpdatePassword
+  validateUpdatePassword,
+  validateVerifyEmail,
+  validateResendVerification
 } = require('../middleware/validation');
-const { authLimiter, passwordResetLimiter } = require('../middleware/rateLimiter');
+const {
+  authLimiter,
+  passwordResetLimiter,
+  verifyEmailLimiter,
+  verificationEmailLimiter
+} = require('../middleware/rateLimiter');
 
 /**
  * POST /api/auth/register
- * Register a new user
+ * Register a new user (no session until the email is confirmed)
  */
-router.post('/register', authLimiter, validateRegister, authController.register);
+router.post('/register', verificationEmailLimiter, authLimiter, validateRegister, authController.register);
+
+/**
+ * POST /api/auth/verify-email
+ * Confirm the address with the 6-digit code or the emailed link
+ */
+router.post('/verify-email', verifyEmailLimiter, validateVerifyEmail, authController.verifyEmail);
+
+/**
+ * POST /api/auth/resend-verification
+ * Send a new confirmation email (at most one per minute)
+ */
+router.post('/resend-verification', verificationEmailLimiter, validateResendVerification, authController.resendVerification);
 
 /**
  * POST /api/auth/login

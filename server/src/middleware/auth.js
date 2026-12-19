@@ -50,6 +50,16 @@ exports.protect = async (req, res, next) => {
       });
     }
 
+    // Defence in depth: unconfirmed accounts never receive a token, but
+    // should one exist, it must not open the protected routes either
+    if (!user.isVerified) {
+      return res.status(403).json({
+        success: false,
+        code: 'EMAIL_NOT_VERIFIED',
+        message: 'Conferma prima il tuo indirizzo email.'
+      });
+    }
+
     // Attach the user to the request
     req.user = user;
     next();
