@@ -42,14 +42,15 @@ const Header = () => {
         <div className="header-logo">
           <Link to={isAuthenticated ? "/dashboard" : "/"}>
             {/* Not an <h1>: each page already has its own main heading */}
-            {/* Hand-drawn Adinkra logotype, simplified version for small sizes
-                (full version and sources: brand/logo/) */}
+            {/* The hub: hand-drawn by the founder — the centre is the hub,
+                the four different arrows are the different horizons
+                (sources in brand/logo/) */}
             <img
-              src="/logo-simple.svg"
+              src="/logo.svg"
               alt="UbuntuHub"
               className="brand-logo"
-              width="221"
-              height="28"
+              width="48"
+              height="48"
             />
           </Link>
         </div>

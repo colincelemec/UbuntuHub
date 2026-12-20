@@ -15,8 +15,8 @@ const nodemailer = require('nodemailer');
 const BRAND = 'UbuntuHub';
 // Brand colours (brand guide, direction B)
 const PRIMARY = '#b4552d'; // terracotta
-const ACCENT = '#e0932f';  // amber
-const INK = '#1d130b';
+const ACCENT = '#c98a2e';  // ochre
+const INK = '#1f1712';
 const CREAM = '#f7f1ea';
 
 // --- SMTP configuration detection ---
@@ -104,8 +104,11 @@ function layout({ title, body }) {
       <tr><td align="center">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e8e0d6;">
           <tr>
-            <td style="background:${INK};padding:22px 28px;">
-              <span style="font-size:22px;font-weight:bold;letter-spacing:-0.3px;color:${CREAM};">Ubuntu<span style="color:${ACCENT};">Hub</span></span>
+            <td style="background:${INK};padding:18px 28px;">
+              <!-- The hub mark (light version for the dark band); the alt text
+                   stands in when the mail client blocks images -->
+              <img src="${clientBaseUrl()}/email-logo.png" width="56" height="56" alt="${BRAND}"
+                   style="display:block;border:0;width:56px;height:56px;color:${CREAM};font-size:20px;font-weight:bold;">
             </td>
           </tr>
           <tr><td style="height:4px;line-height:4px;font-size:0;background:${ACCENT};">&nbsp;</td></tr>

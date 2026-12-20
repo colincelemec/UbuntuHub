@@ -18,22 +18,21 @@
   max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 56px;
+  height: 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-/* Logotype: hand-drawn letters, one Adinkra symbol per letter
-   (simplified version in the header; see brand/charte-graphique.html) */
+/* The hub mark (bold-stroke version, made for small sizes) */
 .brand-logo {
   display: block;
-  height: 24px;
-  width: auto;
+  height: 48px;
+  width: 48px;
 }
 
 @media (max-width: 620px) {
-  .brand-logo { height: 21px; }
+  .brand-logo { height: 42px; width: 42px; }
 }
 
 .header-logo a {
