@@ -49,8 +49,8 @@ const Header = () => {
               src="/logo.svg"
               alt="UbuntuHub"
               className="brand-logo"
-              width="48"
-              height="48"
+              width="64"
+              height="64"
             />
           </Link>
         </div>
