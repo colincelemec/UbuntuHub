@@ -449,8 +449,7 @@ export const translations = {
       fr: "S'inscrire",
       it: "Registrati"
     },
-    contact: { en: "Contact", fr: "Contact", it: "Contatti" },
-    photos: { en: "Photos: Unsplash and Pexels", fr: "Photos : Unsplash et Pexels", it: "Foto: Unsplash e Pexels" }
+    contact: { en: "Contact", fr: "Contact", it: "Contatti" }
   },
 
   // EMAIL CONFIRMATION (6-digit code or link)

@@ -1,8 +1,8 @@
 # Crédits photo
 
 Toutes les photos sont sous licence libre (usage commercial autorisé, sans
-autorisation préalable). Le crédit n'est pas obligatoire mais il est affiché
-dans le pied de page du site.
+autorisation préalable). Le crédit n'est pas obligatoire : il n'est pas affiché sur le site,
+mais il est conservé ici.
 
 | Fichier | Photographe | Source |
 |---|---|---|

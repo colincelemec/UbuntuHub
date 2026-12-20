@@ -20,10 +20,7 @@ const Footer = () => {
       <div className="footer-inner">
         <span>© {new Date().getFullYear()} UbuntuHub</span>
         <nav className="footer-links" aria-label="Footer">
-          <a href={`mailto:${CONTACT_EMAIL}`}>{t('footer.contact')}</a>
-          {/* Free-licence photos (details in public/photos/CREDITS.md) */}
-          <span className="footer-credit">{t('footer.photos')}</span>
-        </nav>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{t('footer.contact')}</a>        </nav>
       </div>
     </footer>
   );

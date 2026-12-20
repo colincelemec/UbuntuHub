@@ -39,8 +39,6 @@
   text-decoration: underline;
 }
 
-.footer-credit { color: var(--color-muted); }
-
 @media (max-width: 560px) {
   .footer-inner { justify-content: center; text-align: center; }
   .footer-links { justify-content: center; }
