@@ -1,67 +1,68 @@
 /* ============================================
-   UbuntuHub — design tokens
-   Brand guide, direction B ("motif signature"): see brand/charte-graphique.html.
-   Four brand colours: terracotta, amber, ink, cream.
+   UbuntuHub — design tokens (brand guide v3)
+   Structure inspired by Apple (system typeface, few colours, generous
+   white space, pill buttons, translucent bar) with an "African earth"
+   palette: laterite, ochre, sand, savanna, ebony, indigo.
    Every colour in the interface starts here.
    ============================================ */
 
 :root {
-  /* Terracotta: main brand colour (buttons, links, "Hub") */
+  /* Laterite: the only colour for actions (buttons, links, "Hub") */
   --color-primary: #b4552d;
-  --color-primary-dark: #8f3f1e;   /* hover / pressed */
+  --color-primary-dark: #93431f;   /* hover / pressed */
   --color-primary-light: #d17a4e;  /* hover borders, placeholders */
-  --color-primary-soft: #fdf1e9;   /* badge backgrounds and active states */
-  --color-on-primary: #ffffff;     /* text placed on the primary colour */
-  --color-accent: #e0932f;         /* amber: stars, highlights, motif */
-  --color-ink: #1d130b;            /* ink: symbol, headings, dark surfaces */
+  --color-primary-soft: #f6e7dc;   /* badge backgrounds and active states */
+  --color-on-primary: #ffffff;
+  --color-accent: #c98a2e;         /* ochre: stars, figures, details */
+  --color-ink: #1f1712;            /* ebony: text, dark sections */
+  --color-indigo: #34505c;         /* indigo: quiet secondary button */
+  --color-savane: #cdb99c;         /* savanna: strong feature blocks */
 
-  /* Signature motif: terracotta triangles with an amber core.
-     Used sparingly: one band at the bottom of the home hero and one above the footer. */
-  --motif-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M0 16L10 2 20 16z' fill='%23b4552d'/%3E%3Cpath d='M5 16L10 9 15 16z' fill='%23e0932f'/%3E%3C/svg%3E");
-
-  /* Backgrounds: very light cream, never pure white — easier on the eye */
-  --color-bg: #fdfaf6;
+  /* Backgrounds: warm white, sand for alternating sections */
+  --color-bg: #fbf8f4;
   --color-surface: #ffffff;
-  --color-surface-alt: #f7f1ea;    /* alternating section background */
-  --color-border: #ece2d6;
+  --color-surface-alt: #efe6da;    /* sand */
+  --color-border: #e4d9cb;
 
-  --color-text: #33261c;
-  --color-text-bright: #1d130b;    /* headings */
-  --color-muted: #786858;          /* secondary text (AA contrast) */
+  --color-text: #2a211b;
+  --color-text-bright: #1f1712;    /* headings */
+  --color-muted: #6f6155;          /* secondary text (AA on white, sand and warm white) */
 
   --color-success: #2e7d32;
   --color-success-soft: #e9f4ea;
   --color-error: #c0392b;
   --color-error-soft: #fceae7;
 
-  /* Typography: Outfit for titles and the wordmark, Mona Sans for everything else */
-  --font-base: 'Mona Sans Variable', 'Mona Sans', -apple-system,
-    BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
-  --font-display: 'Outfit', 'Mona Sans Variable', -apple-system,
-    BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Typography: the system face — SF Pro on Apple devices (as on apple.com,
+     without hosting it, which its licence forbids), Inter elsewhere. */
+  --font-base: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter',
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter',
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-title: var(--font-display);
 
-  /* Shapes: moderate corners, closer to a professional tool */
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  /* Shapes: generous, rounded corners */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 980px;
 
-  /* Diffuse shadows: they separate elements better than borders */
-  --shadow-sm: 0 1px 2px rgba(51, 38, 28, 0.04),
-               0 2px 8px rgba(51, 38, 28, 0.04);
-  --shadow: 0 2px 4px rgba(51, 38, 28, 0.04),
-            0 12px 32px rgba(51, 38, 28, 0.07);
-  --shadow-lg: 0 4px 8px rgba(51, 38, 28, 0.05),
-               0 24px 56px rgba(51, 38, 28, 0.10);
+  /* Very soft shadows: separation comes from space and colour */
+  --shadow-sm: 0 1px 2px rgba(31, 23, 18, 0.04),
+               0 2px 10px rgba(31, 23, 18, 0.04);
+  --shadow: 0 2px 6px rgba(31, 23, 18, 0.05),
+            0 14px 36px rgba(31, 23, 18, 0.08);
+  --shadow-lg: 0 4px 10px rgba(31, 23, 18, 0.06),
+               0 28px 60px rgba(31, 23, 18, 0.12);
 
-  /* Vertical rhythm */
-  --space-section: 72px;
-  --space-section-sm: 52px;
+  /* Vertical rhythm: more air */
+  --space-section: 96px;
+  --space-section-sm: 64px;
 
   /* Loading (skeleton effect) */
-  --skeleton-base: #efe7dd;
-  --skeleton-shine: #f8f3ec;
+  --skeleton-base: #ece3d7;
+  --skeleton-shine: #f7f2eb;
 
   color-scheme: light;
 }
@@ -75,24 +76,29 @@
 body {
   margin: 0;
   font-family: var(--font-base);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
   background: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Titles use the brand display face */
-h1, h2 {
+/* Titles: semibold, slightly tightened, as on apple.com */
+h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: var(--color-text-bright);
 }
 
-/* Signature motif band (see --motif-band) */
-.motif-band {
-  height: 10px;
-  background-image: var(--motif-band);
-  background-size: 12.5px 10px;
-  background-repeat: repeat-x;
+/* Pill buttons everywhere */
+.auth-button, .nav-button, .lp-btn, .hero-search__btn, .act-btn, .as-btn,
+.bd-btn, .bd-back-btn, .bd-submit-btn, .nf-btn, .edit-button, .save-button {
+  border-radius: var(--radius-pill) !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 code {

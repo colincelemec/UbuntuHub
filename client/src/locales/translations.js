@@ -21,7 +21,60 @@ export const translations = {
         en: "Restaurants, hairdressers, shops and services, city by city: address, opening hours, contact details and reviews from people who have been there.",
         fr: "Restaurants, coiffeurs, boutiques et services, ville par ville : adresse, horaires, coordonnées et avis de ceux qui y sont allés.",
         it: "Ristoranti, parrucchieri, negozi e servizi, città per città: indirizzo, orari, contatti e recensioni di chi ci è stato."
+      },
+      // Short display headline (the page title above stays descriptive for search engines)
+      headline: {
+        en: "The African diaspora. All over Italy.",
+        fr: "La diaspora africaine. Partout en Italie.",
+        it: "La diaspora africana. In tutta Italia."
+      },
+      lead: {
+        en: "Restaurants, hairdressers, shops and services: address, opening hours and reviews, city by city.",
+        fr: "Restaurants, coiffeurs, boutiques et services : adresse, horaires et avis, ville par ville.",
+        it: "Ristoranti, parrucchieri, negozi e servizi: indirizzo, orari e recensioni, città per città."
+      },
+      photoAlt: {
+        en: "A smiling shopkeeper in her grocery store",
+        fr: "Une commerçante souriante dans son épicerie",
+        it: "Una commerciante sorridente nel suo negozio di alimentari"
       }
+    },
+    // ── "Run a business?" block, photo beside the text ──
+    split: {
+      title: {
+        en: "Run a business? Get found.",
+        fr: "Vous avez une activité ? Faites-vous trouver.",
+        it: "Hai un'attività? Fatti trovare."
+      },
+      description: {
+        en: "Publish your listing for free: photos, opening hours, contacts and location on the map. Nobody pays to be on top.",
+        fr: "Publiez votre fiche gratuitement : photos, horaires, contacts et position sur la carte. Personne ne paie pour être en haut.",
+        it: "Pubblica la tua scheda gratis: foto, orari, contatti e posizione sulla mappa. Nessuno paga per stare in alto."
+      },
+      howLink: { en: "How it works", fr: "Comment ça marche", it: "Come funziona" },
+      photoAlt: {
+        en: "A young woman preparing a coffee in her shop",
+        fr: "Une jeune femme prépare un café dans sa boutique",
+        it: "Una giovane donna prepara un caffè nel suo negozio"
+      }
+    },
+    // ── Photo mosaic of trades ──
+    mosaic: {
+      title: { en: "A community at work.", fr: "Une communauté qui travaille.", it: "Una comunità che lavora." },
+      subtitle: {
+        en: "Kitchens, salons, workshops: the businesses you find on UbuntuHub.",
+        fr: "Cuisines, salons, boutiques : les activités que vous trouvez sur UbuntuHub.",
+        it: "Cucine, saloni, botteghe: le attività che trovi su UbuntuHub."
+      },
+      allTile: { en: "All businesses", fr: "Toutes les activités", it: "Tutte le attività" }
+    },
+    // ── Dark band with live figures ──
+    stats: {
+      title: { en: "A growing community.", fr: "Une communauté qui grandit.", it: "Una comunità che cresce." },
+      subtitle: { en: "Free, for everyone.", fr: "Gratuit, pour tous.", it: "Gratuito, per tutti." },
+      businesses: { en: "businesses", fr: "activités", it: "attività" },
+      cities: { en: "cities", fr: "villes", it: "città" },
+      verified: { en: "verified by the team", fr: "vérifiées par l'équipe", it: "verificate dal team" }
     },
     // ── Search, straight from the home page ──
     search: {
@@ -41,11 +94,12 @@ export const translations = {
       seeAllResults: { en: "See all results for", fr: "Voir tous les résultats pour", it: "Vedi tutti i risultati per" }
     },
     categories: {
-      title: { en: "Browse by category", fr: "Explorer par catégorie", it: "Esplora per categoria" }
+      title: { en: "Browse by category.", fr: "Explorer par catégorie.", it: "Esplora per categoria." },
+      subtitle: { en: "Everything you are looking for, near you.", fr: "Tout ce que vous cherchez, près de chez vous.", it: "Tutto quello che cerchi, vicino a te." }
     },
     // ── Real figures and the latest listings (data from the API) ──
     latest: {
-      title: { en: "Top rated", fr: "Les mieux notées", it: "Le più apprezzate" },
+      title: { en: "Top rated.", fr: "Les mieux notées.", it: "Le più apprezzate." },
       subtitle: {
         en: "Ordered by visitors' ratings only. Nobody pays to appear here.",
         fr: "Classées uniquement selon les notes des visiteurs. Personne ne paie pour apparaître ici.",
@@ -58,9 +112,9 @@ export const translations = {
     mission: {
       eyebrow: { en: "Our principles", fr: "Nos principes", it: "I nostri principi" },
       title: {
-        en: "Why UbuntuHub",
-        fr: "Pourquoi UbuntuHub",
-        it: "Perché UbuntuHub"
+        en: "Why UbuntuHub.",
+        fr: "Pourquoi UbuntuHub.",
+        it: "Perché UbuntuHub."
       },
       card1: {
         title: {
@@ -102,9 +156,9 @@ export const translations = {
     howItWorks: {
       eyebrow: { en: "In three steps", fr: "En trois étapes", it: "In tre passi" },
       title: {
-        en: "How it works",
-        fr: "Comment ça marche",
-        it: "Come funziona"
+        en: "How it works.",
+        fr: "Comment ça marche.",
+        it: "Come funziona."
       },
       step1: {
         title: {
@@ -145,9 +199,9 @@ export const translations = {
     },
     finalCta: {
       title: {
-        en: "Find them, or make yourself findable",
-        fr: "Trouvez-les, ou faites-vous trouver",
-        it: "Trovali, o fatti trovare"
+        en: "Find them. Or get found.",
+        fr: "Trouvez-les. Ou faites-vous trouver.",
+        it: "Trovali. O fatti trovare."
       },
       description: {
         en: "UbuntuHub grows city by city. Browse the directory, or put your own business on the map.",
@@ -395,7 +449,8 @@ export const translations = {
       fr: "S'inscrire",
       it: "Registrati"
     },
-    contact: { en: "Contact", fr: "Contact", it: "Contatti" }
+    contact: { en: "Contact", fr: "Contact", it: "Contatti" },
+    photos: { en: "Photos: Unsplash and Pexels", fr: "Photos : Unsplash et Pexels", it: "Foto: Unsplash e Pexels" }
   },
 
   // EMAIL CONFIRMATION (6-digit code or link)

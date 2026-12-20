@@ -17,12 +17,12 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      {/* Signature motif: the only decorative element shared by every page */}
-      <div className="motif-band" aria-hidden="true" />
       <div className="footer-inner">
         <span>© {new Date().getFullYear()} UbuntuHub</span>
         <nav className="footer-links" aria-label="Footer">
           <a href={`mailto:${CONTACT_EMAIL}`}>{t('footer.contact')}</a>
+          {/* Free-licence photos (details in public/photos/CREDITS.md) */}
+          <span className="footer-credit">{t('footer.photos')}</span>
         </nav>
       </div>
     </footer>

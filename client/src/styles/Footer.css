@@ -1,19 +1,18 @@
 /* ============================================
-   Footer — a single discreet line
+   Footer — one discreet line, Apple-style
    ============================================ */
 
 .footer {
   margin-top: auto;
-  background: var(--color-bg);
+  background: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0;
 }
 
-/* The motif band replaces the top border */
-.footer .motif-band { height: 8px; background-size: 10px 8px; }
-
 .footer-inner {
-  max-width: 1100px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 18px 24px;
   display: flex;
@@ -26,11 +25,12 @@
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px 20px;
 }
 
 .footer-links a {
-  color: var(--color-muted);
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -38,6 +38,8 @@
   color: var(--color-primary);
   text-decoration: underline;
 }
+
+.footer-credit { color: var(--color-muted); }
 
 @media (max-width: 560px) {
   .footer-inner { justify-content: center; text-align: center; }

@@ -46,6 +46,7 @@ const LandingPage = () => {
   const [top, setTop] = useState([]);
   const [total, setTotal] = useState(null);
   const [catCounts, setCatCounts] = useState({});
+  const [figures, setFigures] = useState(null); // { cities, verified }
 
   useEffect(() => {
     let active = true;
@@ -62,6 +63,10 @@ const LandingPage = () => {
         const counts = {};
         list.forEach(b => { const s = b.category?.slug; if (s) counts[s] = (counts[s] || 0) + 1; });
         setCatCounts(counts);
+        setFigures({
+          cities: new Set(list.map(b => b.city?.slug).filter(Boolean)).size,
+          verified: list.filter(b => b.isVerified).length,
+        });
       } catch {
         if (active) { setTop([]); setTotal(null); }
       }
@@ -144,20 +149,46 @@ const LandingPage = () => {
     description: t('landing.hero.description'),
   });
 
+  // Trades shown in the photo mosaic (each tile opens its category)
+  const mosaic = [
+    { photo: 'chef', slug: 'restaurant', label: t('app.activities.catRestaurants') },
+    { photo: 'parrucchiera', slug: 'coiffeur', label: t('app.activities.catHair') },
+    { photo: 'tessuti-wax', slug: 'mode', label: t('app.activities.catFashion') },
+    { photo: 'finestra', slug: null, label: t('landing.mosaic.allTile') },
+  ];
+
+  const photo = (name) => ({
+    src: `/photos/${name}-1920.webp`,
+    srcSet: `/photos/${name}-960.webp 960w, /photos/${name}-1920.webp 1920w`,
+  });
+
   return (
     <div className="landing-page">
 
-      {/* ════════ HERO ════════ */}
+      {/* ════════ HERO: full-bleed photo, headline bottom-left ════════ */}
       <section className="lp-hero">
-        <div className="lp-container">
-          <span className="lp-eyebrow">{t('landing.hero.eyebrow')}</span>
-          <h1 className="lp-hero__title">{t('landing.hero.title')}</h1>
-          <p className="lp-hero__desc">{t('landing.hero.description')}</p>
+        <img
+          className="lp-hero__photo"
+          {...photo('epicerie')}
+          sizes="100vw"
+          alt={t('landing.hero.photoAlt')}
+          fetchpriority="high"
+        />
+        <div className="lp-hero__shade" aria-hidden="true" />
+        <div className="lp-container lp-hero__inner">
+          <span className="lp-eyebrow lp-eyebrow--light">{t('landing.hero.eyebrow')}</span>
+          {/* "La diaspora africana. In tutta Italia." → one sentence per line */}
+          <h1 className="lp-hero__title">
+            {t('landing.hero.headline').split(/(?<=\.)\s+/).map((line, i) => (
+              <span key={i} className="lp-hero__line">{line}</span>
+            ))}
+          </h1>
+          <p className="lp-hero__desc">{t('landing.hero.lead')}</p>
 
           {/* Search: the home page's primary action, no account needed */}
           <div className="hero-search-wrap" ref={searchRef}>
             <form className="hero-search" onSubmit={submitSearch} role="search">
-              <Icon name="search" size={20} className="hero-search__icon" />
+              <Icon name="search" size={19} className="hero-search__icon" />
               <input
                 type="search"
                 value={query}
@@ -230,27 +261,30 @@ const LandingPage = () => {
                 <strong>{total}</strong> {t('landing.latest.inCatalog')}
               </span>
             )}
-            <Link to="/activities" className="lp-link">
-              {t('landing.search.browseAll')} <Icon name="arrowR" size={15} />
+            <Link to="/activities" className="lp-link lp-link--light">
+              {t('landing.search.browseAll')} ›
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ════════ BROWSE BY CATEGORY ════════ */}
-      <section className="lp-cats-section">
+      {/* ════════ BROWSE BY CATEGORY (sand) ════════ */}
+      <section className="lp-section lp-section--sand lp-cats-section">
         <div className="lp-container">
-          <h2 className="lp-cats__title">{t('landing.categories.title')}</h2>
+          <div className="lp-section__head lp-section__head--center">
+            <h2 className="lp-title">{t('landing.categories.title')}</h2>
+            <p className="lp-subtitle">{t('landing.categories.subtitle')}</p>
+          </div>
           <div className="lp-cats">
             {CATEGORIES.filter(c => c.slug !== 'all').map(c => (
               <Link key={c.slug} to={`/activities?category=${c.slug}`} className="lp-cat">
-                <span className="lp-cat__img"><CategoryImage slug={c.slug} size={88} /></span>
+                <span className="lp-cat__img"><CategoryImage slug={c.slug} size={80} /></span>
                 <span className="lp-cat__label">{t(c.labelKey)}</span>
                 {total !== null && <span className="lp-cat__count">{catCounts[c.slug] || 0}</span>}
               </Link>
             ))}
             <Link to="/activities" className="lp-cat">
-              <span className="lp-cat__img"><CategoryImage slug="all" size={88} /></span>
+              <span className="lp-cat__img"><CategoryImage slug="all" size={80} /></span>
               <span className="lp-cat__label">{t('app.activities.catAll')}</span>
               {total !== null && <span className="lp-cat__count">{total}</span>}
             </Link>
@@ -262,14 +296,12 @@ const LandingPage = () => {
       {top.length > 0 && (
         <section className="lp-section">
           <div className="lp-container">
-            <div className="lp-section__head lp-section__head--row">
-              <div>
-                <h2 className="lp-title">{t('landing.latest.title')}</h2>
-                <p className="lp-subtitle">{t('landing.latest.subtitle')}</p>
-              </div>
-              <Link to="/activities" className="lp-link">
-                {t('landing.latest.seeAll')} <Icon name="arrowR" size={15} />
-              </Link>
+            <div className="lp-section__head lp-section__head--center">
+              <h2 className="lp-title">{t('landing.latest.title')}</h2>
+              <p className="lp-subtitle">
+                {t('landing.latest.subtitle')}{' '}
+                <Link to="/activities" className="lp-link">{t('landing.latest.seeAll')} ›</Link>
+              </p>
             </div>
 
             <div className="lp-grid">
@@ -309,10 +341,55 @@ const LandingPage = () => {
         </section>
       )}
 
-      {/* ════════ PRINCIPLES ════════ */}
-      <section className="lp-section lp-section--alt">
+      {/* ════════ "RUN A BUSINESS?" — photo beside the text (savanna) ════════ */}
+      <section className="lp-split">
+        <img
+          className="lp-split__photo"
+          {...photo('caffe')}
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt={t('landing.split.photoAlt')}
+          loading="lazy"
+        />
+        <div className="lp-split__text">
+          <h2 className="lp-title">{t('landing.split.title')}</h2>
+          <p>{t('landing.split.description')}</p>
+          <div className="lp-split__actions">
+            <Link to="/add-service" className="lp-btn lp-btn--primary">
+              {t('landing.finalCta.publishButton')}
+            </Link>
+            <a href="#come-funziona" className="lp-link lp-link--ink">
+              {t('landing.split.howLink')} ›
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════ PHOTO MOSAIC OF TRADES ════════ */}
+      <section className="lp-section">
         <div className="lp-container">
-          <div className="lp-section__head">
+          <div className="lp-section__head lp-section__head--center">
+            <h2 className="lp-title">{t('landing.mosaic.title')}</h2>
+            <p className="lp-subtitle">{t('landing.mosaic.subtitle')}</p>
+          </div>
+          <div className="lp-mosaic">
+            {mosaic.map(m => (
+              <Link
+                key={m.photo}
+                to={m.slug ? `/activities?category=${m.slug}` : '/activities'}
+                className={`lp-tile lp-tile--${m.photo}`}
+              >
+                <img {...photo(m.photo)} sizes="(max-width: 760px) 100vw, 50vw" alt="" loading="lazy" />
+                <span className="lp-tile__label">{m.label} ›</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════ PRINCIPLES (sand) ════════ */}
+      <section className="lp-section lp-section--sand">
+        <div className="lp-container">
+          <div className="lp-section__head lp-section__head--center">
             <span className="lp-eyebrow">{t('landing.mission.eyebrow')}</span>
             <h2 className="lp-title">{t('landing.mission.title')}</h2>
           </div>
@@ -333,9 +410,9 @@ const LandingPage = () => {
       </section>
 
       {/* ════════ HOW IT WORKS ════════ */}
-      <section className="lp-section">
+      <section className="lp-section" id="come-funziona">
         <div className="lp-container">
-          <div className="lp-section__head">
+          <div className="lp-section__head lp-section__head--center">
             <span className="lp-eyebrow">{t('landing.howItWorks.eyebrow')}</span>
             <h2 className="lp-title">{t('landing.howItWorks.title')}</h2>
           </div>
@@ -351,6 +428,21 @@ const LandingPage = () => {
         </div>
       </section>
 
+      {/* ════════ LIVE FIGURES (ebony) ════════ */}
+      {total !== null && total > 0 && (
+        <section className="lp-stats">
+          <div className="lp-container">
+            <h2 className="lp-title">{t('landing.stats.title')}</h2>
+            <p className="lp-subtitle">{t('landing.stats.subtitle')}</p>
+            <dl className="lp-stats__grid">
+              <div><dt>{t('landing.stats.businesses')}</dt><dd>{total}</dd></div>
+              {figures && <div><dt>{t('landing.stats.cities')}</dt><dd>{figures.cities}</dd></div>}
+              {figures && <div><dt>{t('landing.stats.verified')}</dt><dd>{figures.verified}</dd></div>}
+            </dl>
+          </div>
+        </section>
+      )}
+
       {/* ════════ FINAL CALL TO ACTION ════════ */}
       <section className="lp-cta">
         <div className="lp-container">
@@ -360,7 +452,6 @@ const LandingPage = () => {
           <div className="lp-cta__buttons">
             <Link to="/activities" className="lp-btn lp-btn--primary">
               {t('landing.finalCta.exploreButton')}
-              <Icon name="arrowR" size={16} />
             </Link>
             <Link to="/add-service" className="lp-btn lp-btn--secondary">
               {t('landing.finalCta.publishButton')}
